@@ -108,10 +108,6 @@ static bool endpoint_is_output(uint8_t endpoint) {
     return (endpoint & LIBUSB_ENDPOINT_DIR_MASK) == LIBUSB_ENDPOINT_OUT;
 }
 
-static bool should_perform_zero_transfer(size_t write_length, uint16_t zero_mask) {
-    return write_length != 0 && zero_mask != 0 && (write_length & zero_mask) == 0;
-}
-
 struct LibusbConnection : public Connection {
     struct ReadBlock {
         LibusbConnection* self = nullptr;
@@ -309,6 +305,10 @@ struct LibusbConnection : public Connection {
         if (!write->transfer) {
             LOG(FATAL) << "failed to allocate libusb_transfer for write";
         }
+        // LIBUSB_TRANSFER_ADD_ZERO_PACKET flag when set it terminates
+        // transfers that are a multiple of the endpoint's wMaxPacketSize
+        // with an extra zero length packet (ZLP)
+        write->transfer->flags = LIBUSB_TRANSFER_ADD_ZERO_PACKET;
 
         libusb_fill_bulk_transfer(write->transfer, device_handle_.get(), write_endpoint_,
                                   reinterpret_cast<unsigned char*>(write->block.data()),
@@ -339,16 +339,7 @@ struct LibusbConnection : public Connection {
 
         SubmitWrite(std::move(header));
         if (!packet->payload.empty()) {
-            size_t payload_length = packet->payload.size();
             SubmitWrite(std::move(packet->payload));
-
-            // If the payload is a multiple of the endpoint packet size, we
-            // need an explicit zero-sized transfer.
-            if (should_perform_zero_transfer(payload_length, zero_mask_)) {
-                VLOG(USB) << "submitting zero transfer for payload length " << payload_length;
-                Block empty;
-                SubmitWrite(std::move(empty));
-            }
         }
 
         return true;
@@ -384,7 +375,6 @@ struct LibusbConnection : public Connection {
 
         // Use size_t for interface_num so <iostream>s don't mangle it.
         size_t interface_num;
-        uint16_t zero_mask = 0;
         uint8_t bulk_in = 0, bulk_out = 0;
         size_t packet_size = 0;
         bool found_adb = false;
@@ -432,7 +422,6 @@ struct LibusbConnection : public Connection {
                 if (endpoint_is_output(endpoint_addr) && !found_out) {
                     found_out = true;
                     bulk_out = endpoint_addr;
-                    zero_mask = endpoint_desc.wMaxPacketSize - 1;
                 } else if (!endpoint_is_output(endpoint_addr) && !found_in) {
                     found_in = true;
                     bulk_in = endpoint_addr;
@@ -464,7 +453,6 @@ struct LibusbConnection : public Connection {
         interface_num_ = interface_num;
         write_endpoint_ = bulk_out;
         read_endpoint_ = bulk_in;
-        zero_mask_ = zero_mask;
         return true;
     }
 
@@ -886,8 +874,6 @@ struct LibusbConnection : public Connection {
     std::atomic<bool> terminated_ = false;
     std::atomic<bool> detached_ = false;
     std::condition_variable destruction_cv_;
-
-    size_t zero_mask_ = 0;
 
     uint64_t negotiated_speed_ = 0;
     uint64_t max_speed_ = 0;
