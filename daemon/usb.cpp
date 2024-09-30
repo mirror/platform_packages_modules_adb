@@ -413,7 +413,9 @@ struct UsbFfsConnection : public Connection {
 
             while (!stopped_) {
                 uint64_t dummy;
+                VLOG(USB) << "Parking Worker";
                 ssize_t rc = adb_read(worker_event_fd_.get(), &dummy, sizeof(dummy));
+                VLOG(USB) << "Worker awakened!";
                 if (rc == -1) {
                     PLOG(FATAL) << "failed to read from eventfd";
                 } else if (rc == 0) {

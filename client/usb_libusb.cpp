@@ -46,6 +46,7 @@
 
 #include "adb.h"
 #include "adb_utils.h"
+#include "apacket_reader.h"
 #include "fdevent/fdevent.h"
 #include "transfer_id.h"
 #include "transport.h"
@@ -162,12 +163,12 @@ struct LibusbConnection : public Connection {
         return false;
     }
 
-    static void LIBUSB_CALL header_read_cb(libusb_transfer* transfer) {
+    static void LIBUSB_CALL read_cb(libusb_transfer* transfer) {
         auto read_block = static_cast<ReadBlock*>(transfer->user_data);
         auto self = read_block->self;
 
         std::lock_guard<std::mutex> lock(self->read_mutex_);
-        CHECK_EQ(read_block, &self->header_read_);
+        CHECK_EQ(read_block, &self->read_block_);
         if (self->MaybeCleanup(read_block)) {
             return;
         }
@@ -183,72 +184,21 @@ struct LibusbConnection : public Connection {
             return;
         }
 
-        if (transfer->actual_length != sizeof(amessage)) {
-            std::string msg = StringPrintf("usb read: invalid length for header: %d",
-                                           transfer->actual_length);
-            LOG(ERROR) << msg;
-            self->OnError(msg);
-            self->Cleanup(read_block);
+        read_block->block.resize(transfer->actual_length);
+
+        if (APacketReader::ERROR ==
+            self->a_packet_reader_.add_bytes(std::move(read_block->block))) {
+            self->OnError("APackeReader encountered an error");
             return;
         }
 
-        CHECK(!self->incoming_header_);
-        amessage& amsg = self->incoming_header_.emplace();
-        memcpy(&amsg, transfer->buffer, sizeof(amsg));
-
-        if (amsg.data_length > MAX_PAYLOAD) {
-            std::string msg =
-                    StringPrintf("usb read: payload length too long: %d", amsg.data_length);
-            LOG(ERROR) << msg;
-            self->OnError(msg);
-            self->Cleanup(&self->header_read_);
-            return;
-        } else if (amsg.data_length == 0) {
-            self->HandlePacket(amsg, std::nullopt);
-            self->incoming_header_.reset();
-            self->SubmitRead(read_block, sizeof(amessage));
-        } else {
-            read_block->active = false;
-            self->SubmitRead(&self->payload_read_, amsg.data_length);
+        auto packets = self->a_packet_reader_.get_packets();
+        for (auto& packet : packets) {
+            self->HandlePacket(packet->msg, std::move(packet->payload));
         }
-    }
-
-    static void LIBUSB_CALL payload_read_cb(libusb_transfer* transfer) {
-        auto read_block = static_cast<ReadBlock*>(transfer->user_data);
-        auto self = read_block->self;
-        std::lock_guard<std::mutex> lock(self->read_mutex_);
-
-        if (self->MaybeCleanup(&self->payload_read_)) {
-            return;
-        }
-
-        if (transfer->status != LIBUSB_TRANSFER_COMPLETED) {
-            std::string msg =
-                    StringPrintf("usb read failed: '%s'", libusb_error_name(transfer->status));
-            LOG(ERROR) << msg;
-            if (!self->detached_) {
-                self->OnError(msg);
-            }
-            self->Cleanup(&self->payload_read_);
-            return;
-        }
-
-        if (transfer->actual_length != transfer->length) {
-            std::string msg =
-                    StringPrintf("usb read: unexpected length for payload: wanted %d, got %d",
-                                 transfer->length, transfer->actual_length);
-            LOG(ERROR) << msg;
-            self->OnError(msg);
-            self->Cleanup(&self->payload_read_);
-            return;
-        }
-
-        CHECK(self->incoming_header_.has_value());
-        self->HandlePacket(*self->incoming_header_, std::move(read_block->block));
-        self->incoming_header_.reset();
 
         read_block->active = false;
-        self->SubmitRead(&self->header_read_, sizeof(amessage));
+        self->SubmitRead(&self->read_block_);
     }
 
     static void LIBUSB_CALL write_cb(libusb_transfer* transfer) {
@@ -277,20 +227,21 @@ struct LibusbConnection : public Connection {
         return false;
     }
 
-    void CreateRead(ReadBlock* read, bool header) {
+    void CreateRead(ReadBlock* read) {
         read->self = this;
         read->transfer = libusb_alloc_transfer(0);
         if (!read->transfer) {
             LOG(FATAL) << "failed to allocate libusb_transfer for read";
         }
         libusb_fill_bulk_transfer(read->transfer, device_handle_.get(), read_endpoint_, nullptr, 0,
-                                  header ? header_read_cb : payload_read_cb, read, 0);
+                                  read_cb, read, 0);
     }
 
-    void SubmitRead(ReadBlock* read, size_t length) {
-        read->block.resize(length);
+    void SubmitRead(ReadBlock* read) {
+        read->block.clear();
+        read->block.resize(MAX_PAYLOAD);
         read->transfer->buffer = reinterpret_cast<unsigned char*>(read->block.data());
-        read->transfer->length = length;
+        read->transfer->length = read->block.size();
         read->active = true;
         int rc = libusb_submit_transfer(read->transfer);
         if (rc != 0) {
@@ -715,15 +666,14 @@ struct LibusbConnection : public Connection {
             std::unique_lock<std::mutex> lock(read_mutex_);
             ScopedLockAssertion assumed_locked(read_mutex_);
 
-            CancelReadTransfer(&header_read_);
-            CancelReadTransfer(&payload_read_);
+            CancelReadTransfer(&read_block_);
 
             destruction_cv_.wait(lock, [this]() {
                 ScopedLockAssertion assumed_locked(read_mutex_);
-                return !header_read_.active && !payload_read_.active;
+                return !read_block_.active;
             });
 
-            incoming_header_.reset();
+            a_packet_reader_.prepare_for_next_packet();
         }
 
         if (device_handle_) {
@@ -743,9 +693,8 @@ struct LibusbConnection : public Connection {
 
         VLOG(USB) << "registered new usb device '" << serial_ << "'";
         std::lock_guard lock(read_mutex_);
-        CreateRead(&header_read_, true);
-        CreateRead(&payload_read_, false);
-        SubmitRead(&header_read_, sizeof(amessage));
+        CreateRead(&read_block_);
+        SubmitRead(&read_block_);
 
         return true;
     }
@@ -874,9 +823,8 @@ struct LibusbConnection : public Connection {
     uint8_t read_endpoint_;
 
     std::mutex read_mutex_;
-    ReadBlock header_read_ GUARDED_BY(read_mutex_);
-    ReadBlock payload_read_ GUARDED_BY(read_mutex_);
-    std::optional<amessage> incoming_header_ GUARDED_BY(read_mutex_);
+    APacketReader a_packet_reader_ GUARDED_BY(read_mutex_);
+    ReadBlock read_block_ GUARDED_BY(read_mutex_);
 
     std::mutex write_mutex_;
     std::unordered_map<TransferId, std::unique_ptr<WriteBlock>> writes_ GUARDED_BY(write_mutex_);
