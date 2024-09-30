@@ -22,6 +22,8 @@
 #include <type_traits>
 #include <utility>
 
+#include "adb_trace.h"
+#include "apacket_reader.h"
 #include "fdevent/fdevent_test.h"
 
 static IOVector::block_type create_block(const std::string& string) {
@@ -216,3 +218,239 @@ TEST_F(weak_ptr_test, smoke) {
 
     TerminateThread();
 }
+
+TEST(APacketReader, initial_state) {
+    APacketReader reader;
+    auto packets = reader.get_packets();
+    ASSERT_EQ(packets.size(), (size_t)0);
+}
+
+TEST(APacketReader, one_packet) {
+    APacketReader reader;
+
+    Block header(sizeof(amessage));
+    amessage message;
+    message.data_length = 1;
+    memcpy(header.data(), (char*)&message, sizeof(message));
+    reader.add_bytes(std::move(header));
+    ASSERT_TRUE(header.remaining() == 0);
+
+    Block payload(1);
+    reader.add_bytes(std::move(payload));
+    ASSERT_TRUE(payload.remaining() == 0);
+
+    auto packets = reader.get_packets();
+    ASSERT_EQ(packets.size(), (size_t)1);
+}
+
+TEST(APacketReader, no_payload) {
+    APacketReader reader;
+
+    Block header(sizeof(amessage));
+    amessage message;
+    message.data_length = 0;
+    memcpy(header.data(), (char*)&message, sizeof(message));
+    reader.add_bytes(std::move(header));
+    ASSERT_TRUE(header.remaining() == 0);
+
+    auto packets = reader.get_packets();
+    ASSERT_EQ(packets.size(), (size_t)1);
+}
+
+TEST(APacketReader, payload_overflow) {
+    APacketReader reader;
+
+    Block header(sizeof(amessage));
+    amessage message;
+    message.data_length = 1;
+    memcpy(header.data(), (char*)&message, sizeof(message));
+    reader.add_bytes(std::move(header));
+    ASSERT_TRUE(header.remaining() == 0);
+
+    Block payload(10);
+    reader.add_bytes(std::move(payload));
+    ASSERT_TRUE(payload.remaining() == 0);
+
+    auto packets = reader.get_packets();
+    ASSERT_EQ(packets.size(), (size_t)1);
+}
+
+TEST(APacketReader, several_packets_sequence) {
+    APacketReader reader;
+
+    for (int i = 0; i < 10; i++) {
+        Block header(sizeof(amessage));
+        amessage message;
+        message.data_length = 1;
+        memcpy(header.data(), (char*)&message, sizeof(message));
+        reader.add_bytes(std::move(header));
+        ASSERT_TRUE(header.remaining() == 0);
+
+        Block payload(1);
+        reader.add_bytes(std::move(payload));
+        ASSERT_TRUE(payload.remaining() == 0);
+    }
+
+    auto packets = reader.get_packets();
+
+    ASSERT_EQ(packets.size(), (size_t)10);
+}
+
+TEST(APacketReader, split_header) {
+    APacketReader reader;
+
+    amessage message;
+    message.data_length = 1;
+
+    // Send first half of header
+    Block header1(sizeof(amessage) / 2);
+    memcpy(header1.data(), (char*)&message, sizeof(message) / 2);
+    reader.add_bytes(std::move(header1));
+    ASSERT_TRUE(header1.remaining() == 0);
+
+    // Send second half of header
+    Block header2(sizeof(amessage) / 2);
+    header2.position(0);
+    memcpy(header2.data(), ((char*)&message) + sizeof(amessage) / 2, sizeof(message) / 2);
+    reader.add_bytes(std::move(header2));
+    ASSERT_TRUE(header2.remaining() == 0);
+
+    Block payload(1);
+    reader.add_bytes(std::move(payload));
+    ASSERT_TRUE(payload.remaining() == 0);
+
+    auto packets = reader.get_packets();
+    ASSERT_EQ(packets.size(), (size_t)1);
+}
+
+TEST(APacketReader, payload_and_next_header_merged) {
+    APacketReader reader;
+
+    Block header(sizeof(amessage));
+    amessage message;
+    message.data_length = 1;
+    memcpy(header.data(), (char*)&message, sizeof(message));
+    reader.add_bytes(std::move(header));
+    ASSERT_TRUE(header.remaining() == 0);
+
+    Block payload_and_header(25);
+    message.data_length = 4;
+    memcpy(payload_and_header.data() + 1, (char*)&message, sizeof(message));
+    reader.add_bytes(std::move(payload_and_header));
+    ASSERT_TRUE(payload_and_header.remaining() == 0);
+
+    Block payload(4);
+    reader.add_bytes(std::move(payload));
+    ASSERT_TRUE(payload.remaining() == 0);
+
+    auto packets = reader.get_packets();
+    ASSERT_EQ(packets.size(), (size_t)2);
+}
+
+TEST(APacketReader, header_and_payload_merged) {
+    APacketReader reader;
+    amessage message;
+    message.data_length = 10;
+
+    for (int i = 0; i < 10; i++) {
+        Block packet(sizeof(amessage) + 10);
+        memcpy(packet.data(), (char*)&message, sizeof(message));
+        reader.add_bytes(std::move(packet));
+        ASSERT_TRUE(packet.remaining() == 0);
+    }
+
+    auto packets = reader.get_packets();
+    ASSERT_EQ(packets.size(), (size_t)10);
+}
+
+TEST(APacketReader, two_packets_fully_merged) {
+    adb_trace_enable(USB);
+    APacketReader reader;
+    amessage message;
+    message.data_length = 10;
+
+    Block packet((sizeof(amessage) + 10) * 2);
+    memcpy(packet.data(), (char*)&message, sizeof(message));
+    memcpy(packet.data() + sizeof(message) + 10, (char*)&message, sizeof(message));
+    reader.add_bytes(std::move(packet));
+
+    auto packets = reader.get_packets();
+    ASSERT_EQ(packets.size(), (size_t)2);
+}
+
+TEST(APacketReader, fragmented_payload) {
+    APacketReader reader;
+
+    Block header(sizeof(amessage));
+    amessage message;
+    message.data_length = 10;
+    memcpy(header.data(), (char*)&message, sizeof(message));
+    reader.add_bytes(std::move(header));
+    ASSERT_TRUE(header.remaining() == 0);
+
+    Block payload1(6);
+    reader.add_bytes(std::move(payload1));
+    ASSERT_TRUE(payload1.remaining() == 0);
+
+    Block payload2(4);
+    reader.add_bytes(std::move(payload2));
+    ASSERT_TRUE(payload2.remaining() == 0);
+
+    auto packets = reader.get_packets();
+    ASSERT_EQ(packets.size(), (size_t)1);
+}
+
+TEST(APacketReader, packet_one_byte_at_a_time) {
+    APacketReader reader;
+    amessage message;
+    message.data_length = 10;
+
+    for (size_t i = 0; i < sizeof(message); i++) {
+        Block h(1);
+        memcpy(h.data(), (char*)&message + i, 1);
+        reader.add_bytes(std::move(h));
+        ASSERT_TRUE(h.remaining() == 0);
+    }
+
+    Block payload(10);
+    for (size_t i = 0; i < payload.size(); i++) {
+        Block p(1);
+        memcpy(p.data(), payload.data() + i, 1);
+        reader.add_bytes(std::move(p));
+        ASSERT_TRUE(p.remaining() == 0);
+    }
+
+    auto packets = reader.get_packets();
+    ASSERT_EQ(packets.size(), (size_t)1);
+}
+
+TEST(APacketReader, empty_blocks_before_after_and_between) {
+    APacketReader reader;
+
+    Block empty(0);
+    reader.add_bytes(std::move(empty));
+
+    Block header(sizeof(amessage));
+    amessage message;
+    message.data_length = 1;
+    memcpy(header.data(), (char*)&message, sizeof(message));
+    reader.add_bytes(std::move(header));
+    ASSERT_TRUE(header.remaining() == 0);
+
+    empty.clear();
+    empty.resize(0);
+    reader.add_bytes(std::move(empty));
+
+    Block payload(1);
+    reader.add_bytes(std::move(payload));
+    ASSERT_TRUE(payload.remaining() == 0);
+
+    empty.clear();
+    empty.resize(0);
+    reader.add_bytes(std::move(empty));
+
+    auto packets = reader.get_packets();
+    ASSERT_EQ(packets.size(), (size_t)1);
+}
+
+// TODO: Add test checking FAST/SLOW path
