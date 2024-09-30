@@ -217,6 +217,7 @@ libadb_srcs = [
     "adb_trace.cpp",
     "adb_unique_fd.cpp",
     "adb_utils.cpp",
+    "apacket_reader.cpp",
     "fdevent/fdevent.cpp",
     "services.cpp",
     "sockets.cpp",
@@ -401,6 +402,14 @@ cc_test_host {
             ldflags: ["-municode"],
             shared_libs: ["AdbWinApi"],
         },
+        darwin: {
+            sanitize: {
+                address: true,
+            },
+            strip: {
+                none: true,
+            },
+        }
     },
 
     test_options: {

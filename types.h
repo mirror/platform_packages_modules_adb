@@ -30,6 +30,7 @@
 #include "sysdeps/uio.h"
 
 // Essentially std::vector<char>, except without zero initialization or reallocation.
+// Features a position attributes to allow sequential read/writes for copy between Blocks.
 struct Block {
     using iterator = char*;
 
@@ -79,7 +80,22 @@ struct Block {
         data_.reset();
         capacity_ = 0;
         size_ = 0;
+        position_ = 0;
     }
+
+    bool is_full() const { return remaining() == 0; }
+
+    size_t remaining() const { return size_ - position_; }
+
+    size_t fill(Block& from) {
+        size_t size = std::min(remaining(), from.remaining());
+        memcpy(&data_[position_], &from.data_[from.position_], size);
+        position_ += size;
+        from.position_ += size;
+        return size;
+    }
+
+    void position(size_t p) { position_ = p; }
 
     size_t capacity() const { return capacity_; }
     size_t size() const { return size_; }
@@ -120,6 +136,7 @@ struct Block {
     std::unique_ptr<char[]> data_;
     size_t capacity_ = 0;
     size_t size_ = 0;
+    size_t position_ = 0;
 };
 
 struct amessage {

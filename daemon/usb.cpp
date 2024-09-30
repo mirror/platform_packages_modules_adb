@@ -413,7 +413,9 @@ struct UsbFfsConnection : public Connection {
 
             while (!stopped_) {
                 uint64_t dummy;
+                VLOG(USB) << "Parking Worker";
                 ssize_t rc = adb_read(worker_event_fd_.get(), &dummy, sizeof(dummy));
+                VLOG(USB) << "Worker awakened!";
                 if (rc == -1) {
                     PLOG(FATAL) << "failed to read from eventfd";
                 } else if (rc == 0) {
@@ -491,6 +493,7 @@ struct UsbFfsConnection : public Connection {
             return;
         }
 
+        VOG(USB) << "Got " << rc << "events";
         for (int event_idx = 0; event_idx < rc; ++event_idx) {
             auto& event = events[event_idx];
             TransferId id = TransferId::from_value(event.data);
@@ -529,6 +532,7 @@ struct UsbFfsConnection : public Connection {
     }
 
     bool HandleRead(TransferId id, int64_t size) {
+        VLOG(USB) << "HandleRead size=" << size;
         uint64_t read_idx = id.id % kUsbReadQueueDepth;
         IoReadBlock* block = &read_requests_[read_idx];
         block->pending = false;
@@ -560,7 +564,12 @@ struct UsbFfsConnection : public Connection {
         if (!block->payload.empty()) {
             if (!incoming_header_.has_value()) {
                 if (block->payload.size() != sizeof(amessage)) {
-                    HandleError("received packet of unexpected length while reading header");
+                    HandleError(
+                            StringPrintf("received packet of unexpected length while reading "
+                                         "header got=%zu, expected=%zu",
+                                         block->payload.size(), sizeof(amessage)));
+                    //                    HandleError("received packet of unexpected length while
+                    //                    reading header");
                     return false;
                 }
                 amessage& msg = incoming_header_.emplace();
@@ -573,8 +582,15 @@ struct UsbFfsConnection : public Connection {
                 }
             } else {
                 size_t bytes_left = incoming_header_->data_length - incoming_payload_.size();
+                VLOG(USB) << "Received block=" << block->payload;
                 if (block->payload.size() > bytes_left) {
-                    HandleError("received too many bytes while waiting for payload");
+                    HandleError(
+                            StringPrintf("received too many bytes while waiting for payload "
+                                         "block=%zu, gotten=%zu, expected=%u",
+                                         block->payload.size(), incoming_payload_.size(),
+                                         incoming_header_->data_length));
+                    //                    HandleError("received too many bytes while waiting for
+                    //                    payload");
                     return false;
                 }
                 incoming_payload_.append(std::move(block->payload));
@@ -614,6 +630,7 @@ struct UsbFfsConnection : public Connection {
     }
 
     void HandleWrite(TransferId id) {
+        VLOG(USB) << "HandleWrite";
         std::lock_guard<std::mutex> lock(write_mutex_);
         auto it =
                 std::find_if(write_requests_.begin(), write_requests_.end(), [id](const auto& req) {
@@ -623,7 +640,7 @@ struct UsbFfsConnection : public Connection {
 
         write_requests_.erase(it);
         size_t outstanding_writes = --writes_submitted_;
-        LOG(DEBUG) << "USB write: reaped, down to " << outstanding_writes;
+        VLOG(USB) << "USB write: reaped, down to " << outstanding_writes;
     }
 
     IoWriteBlock CreateWriteBlock(std::shared_ptr<Block> payload, size_t offset, size_t len,
