@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55f7d304_7b93c6c1",
+        "filename": "daemon/tradeinmode.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-10-03T17:47:12Z",
+      "side": 1,
+      "message": "`static` so it is built only once?",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e2a48884_7b7cd052",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "daemon/tradeinmode.cpp",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "    static std::regex tim_pattern(\"shell[^:]*:tradeinmode[A-Za-z0-9_\\\\-\\\\s]*\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1cf920f3de3d006e95c53d868a354f0b43ce7a71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
