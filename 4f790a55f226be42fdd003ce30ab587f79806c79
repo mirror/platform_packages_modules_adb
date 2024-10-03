@@ -199,6 +199,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7378aab0_8064f28f",
+        "filename": "apex/adbd.rc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-03T13:34:13Z",
+      "side": 1,
+      "message": "aiui the concern is \"if something goes wrong starting TIM, we might end up burning the battery as init keeps restarting adbd and adbd exits immediately\"? probably worth a comment here to that effect, since that\u0027s been non-obvious to multiple people.\n\n(i think we could get a similar effect from just exiting with non-zero status if something goes wrong starting TIM, and having init\u0027s usual backoff stuff handle it ... except that\u0027s even more subtle. though we could always add a comment next to the exit(1) explaining why it\u0027s important you don\u0027t change it.)",
+      "parentUuid": "ab3ceafe_f9d599ae",
+      "revId": "4f790a55f226be42fdd003ce30ab587f79806c79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b72928e_2d4a0791",
         "filename": "daemon/services.cpp",
         "patchSetId": 3
