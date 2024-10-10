@@ -1094,6 +1094,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3969c105_11d410b1",
+        "filename": "docs/dev/delayed_ack.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-10-10T21:07:55Z",
+      "side": 1,
+      "message": "Good point. Since the code uses available send bytes, I went with `ASB`.",
+      "parentUuid": "6631f247_62c96d64",
+      "range": {
+        "startLine": 21,
+        "startChar": 24,
+        "endLine": 21,
+        "endChar": 87
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cb4f77d_63c42691",
