@@ -1,0 +1,860 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e70eede_2dde9796",
+        "filename": "docs/dev/asocket.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "directional",
+      "range": {
+        "startLine": 20,
+        "startChar": 19,
+        "endLine": 20,
+        "endChar": 31
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da534abc_45321e3f",
+        "filename": "docs/dev/asocket.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "differs",
+      "range": {
+        "startLine": 33,
+        "startChar": 53,
+        "endLine": 33,
+        "endChar": 59
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecfacb9c_6765ccef",
+        "filename": "docs/dev/asocket.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "whose",
+      "range": {
+        "startLine": 33,
+        "startChar": 38,
+        "endLine": 33,
+        "endChar": 43
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "716f9a3d_0cece21b",
+        "filename": "docs/dev/asocket.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "allows/forbids",
+      "range": {
+        "startLine": 68,
+        "startChar": 66,
+        "endLine": 68,
+        "endChar": 78
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "862ccc3d_711c4738",
+        "filename": "docs/dev/asocket.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "checks",
+      "range": {
+        "startLine": 125,
+        "startChar": 64,
+        "endLine": 125,
+        "endChar": 69
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7adc830_b7b692b5",
+        "filename": "docs/dev/asocket.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "with",
+      "range": {
+        "startLine": 126,
+        "startChar": 3,
+        "endLine": 126,
+        "endChar": 7
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "330d6a2c_48bb30a5",
+        "filename": "docs/dev/asocket.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": ". If",
+      "range": {
+        "startLine": 126,
+        "startChar": 30,
+        "endLine": 126,
+        "endChar": 32
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8849f171_1d1fdb79",
+        "filename": "docs/dev/asocket.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "Smart sockets",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 13
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "214b5fda_904ea01a",
+        "filename": "docs/dev/asocket.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "strategies",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 8
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a60c22ea_38a50d8d",
+        "filename": "docs/dev/asocket.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "streaming",
+      "range": {
+        "startLine": 156,
+        "startChar": 48,
+        "endLine": 156,
+        "endChar": 54
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b649edc1_39961537",
+        "filename": "docs/dev/asocket.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "lets",
+      "range": {
+        "startLine": 197,
+        "startChar": 41,
+        "endLine": 197,
+        "endChar": 44
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3abb5510_c6a97b23",
+        "filename": "docs/dev/asocket.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "to the",
+      "range": {
+        "startLine": 202,
+        "startChar": 12,
+        "endLine": 202,
+        "endChar": 14
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e823d9e_750223f9",
+        "filename": "docs/dev/debugging.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "i think the important point to make here is \"When you built adb, you also got an adb_asan for free\".",
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56a155e8_7903288d",
+        "filename": "docs/dev/debugging.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "not any more --- you need the trunk unstable stuff too now.",
+      "range": {
+        "startLine": 12,
+        "startChar": 39,
+        "endLine": 12,
+        "endChar": 67
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9502e9c_aacee80a",
+        "filename": "docs/dev/debugging.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "restarting",
+      "range": {
+        "startLine": 28,
+        "startChar": 81,
+        "endLine": 28,
+        "endChar": 88
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7a3b40e_b4cfe4fe",
+        "filename": "docs/dev/debugging.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "any guidance on what the numbers mean? something we can link to in the libusb docs/headers?",
+      "range": {
+        "startLine": 28,
+        "startChar": 73,
+        "endLine": 28,
+        "endChar": 74
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f769ed6_9f502f99",
+        "filename": "docs/dev/debugging.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "guidance on what the mask means?",
+      "range": {
+        "startLine": 35,
+        "startChar": 48,
+        "endLine": 35,
+        "endChar": 49
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e7dc521_36d635e4",
+        "filename": "docs/dev/debugging.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "write",
+      "range": {
+        "startLine": 39,
+        "startChar": 12,
+        "endLine": 39,
+        "endChar": 18
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e304c30_30ac3334",
+        "filename": "docs/dev/debugging.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "give the filename rather than the directory?",
+      "range": {
+        "startLine": 39,
+        "startChar": 28,
+        "endLine": 39,
+        "endChar": 37
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba7dbf31_c841d4ac",
+        "filename": "docs/dev/delayed_ack.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "checksums",
+      "range": {
+        "startLine": 12,
+        "startChar": 87,
+        "endLine": 12,
+        "endChar": 95
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74800b38_08152fc3",
+        "filename": "docs/dev/delayed_ack.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "the environment",
+      "range": {
+        "startLine": 15,
+        "startChar": 38,
+        "endLine": 15,
+        "endChar": 41
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "005b9ec7_f90bc71b",
+        "filename": "docs/dev/delayed_ack.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "i think this is so strongly associated with \"undefined behavior\" that trying to reuse it is a bad idea. i think \"count\" works fine if you want something shorted than \"unacknowledged byte count\".",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 12
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea7ff221_dfeda81b",
+        "filename": "docs/dev/delayed_ack.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "oh, so it\u0027s not how many are unacknowledged, it\u0027s how many more we\u0027re prepared to send without acknowledgement? maybe be more explicit about that in the first sentence?",
+      "range": {
+        "startLine": 21,
+        "startChar": 24,
+        "endLine": 21,
+        "endChar": 87
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cb4f77d_63c42691",
+        "filename": "docs/dev/delayed_ack.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "(might be clearest to have separate \"before\" and \"after\" diagrams?)",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 4
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f4f4c46_328933d6",
+        "filename": "docs/dev/delayed_ack.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "missing space here",
+      "range": {
+        "startLine": 48,
+        "startChar": 43,
+        "endLine": 48,
+        "endChar": 44
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccc40fa7_51ae35bf",
+        "filename": "docs/dev/delayed_ack.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "requests",
+      "range": {
+        "startLine": 52,
+        "startChar": 18,
+        "endLine": 52,
+        "endChar": 25
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5485c52e_e58a334c",
+        "filename": "docs/dev/internals.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "(note that i didn\u0027t really read this one --- i\u0027m assuming this is \"what used to be README.md\", so explicitly say if you actually wanted any of this reviewed!)",
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b400eba_aede5b55",
+        "filename": "docs/dev/root.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "How does",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 5
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e26cdd83_ebef9bab",
+        "filename": "docs/dev/root.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "(lol)",
+      "range": {
+        "startLine": 3,
+        "startChar": 61,
+        "endLine": 3,
+        "endChar": 91
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "010ee5ed_82dc01f9",
+        "filename": "docs/dev/root.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "things",
+      "range": {
+        "startLine": 8,
+        "startChar": 63,
+        "endLine": 8,
+        "endChar": 68
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff3a8e86_ea63cbe9",
+        "filename": "docs/dev/root.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": ".",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 3
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc830900_3b6cf3f5",
+        "filename": "docs/dev/root.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "a",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 5
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa63ad49_5fc301ae",
+        "filename": "docs/dev/root.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "by the",
+      "range": {
+        "startLine": 19,
+        "startChar": 101,
+        "endLine": 19,
+        "endChar": 103
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "536353a3_71d58885",
+        "filename": "docs/dev/root.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "(but probably more to the point here is _why_. maybe move this paragraph into the next section?)",
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cac1a21_012f0cd4",
+        "filename": "docs/dev/root.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "commands",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 7
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49dd058b_d680adff",
+        "filename": "docs/dev/root.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "restarts",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 18
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa752714_38c845ed",
+        "filename": "docs/dev/root.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "restarts",
+      "range": {
+        "startLine": 36,
+        "startChar": 9,
+        "endLine": 36,
+        "endChar": 16
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00166070_e805f229",
+        "filename": "socket.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-10T16:53:24Z",
+      "side": 1,
+      "message": "spell all these out in full for searchability?",
+      "range": {
+        "startLine": 37,
+        "startChar": 14,
+        "endLine": 37,
+        "endChar": 16
+      },
+      "revId": "09b50a475369156f69f405a1e331237a2f3cb103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
