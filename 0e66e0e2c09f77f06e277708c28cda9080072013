@@ -81,6 +81,30 @@
       ],
       "revId": "0e66e0e2c09f77f06e277708c28cda9080072013",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a83c5e4_ce977c77",
+        "filename": "docs/dev/adb_tradeinmode.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2024-10-11T21:14:45Z",
+      "side": 1,
+      "message": "The reason for two different modes is that one mode is _on by default_. It is always there on SUW, so it is limited privilege. Entering the second mode forces a factory reset later to prevent other kinds of abuse. These are two separate use cases (and represent different parts of most automation pipelines).\n\nThis was discussed in the doc quite a bit. tl;dr there are two totally distinct parts of the pipeline here:\n\n1. Intake, where adb access is granted and devices are initially scanned.\n2. Evaluation, where \"adb install\" is used to run diagnostic tools.\n\n\"adb shell tradeinmode\" solves (1). Evaluation mode (\"tradeinmode enter\") is how we make (2) secure.",
+      "parentUuid": "f82ba703_8bd69579",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 18
+      },
+      "revId": "0e66e0e2c09f77f06e277708c28cda9080072013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
