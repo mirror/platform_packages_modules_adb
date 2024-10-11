@@ -1,0 +1,109 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d37c013a_1cd710b7",
+        "filename": "docs/dev/adb_tradeinmode.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-10-11T21:54:58Z",
+      "side": 1,
+      "message": "Delete (that made it more explicit there are two modes)",
+      "range": {
+        "startLine": 41,
+        "startChar": 16,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "39021959_f0331985",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/dev/adb_tradeinmode.md",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "## Trade-In Mode command\n"
+            }
+          ]
+        }
+      ],
+      "revId": "536eb81e5f5705aa1c6bbde74c7065627dd74f7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17d34ddd_f9a18c63",
+        "filename": "docs/dev/adb_tradeinmode.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-10-11T21:54:58Z",
+      "side": 1,
+      "message": "Add: When ADB is in trade-in mode (the default in SUW)",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 28
+      },
+      "revId": "536eb81e5f5705aa1c6bbde74c7065627dd74f7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b866c13_b9c875a1",
+        "filename": "docs/dev/adb_tradeinmode.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-10-11T21:54:58Z",
+      "side": 1,
+      "message": "Add: `. This mode allows to run further diagnostic than `getstatus` command via `adb install`.`",
+      "range": {
+        "startLine": 54,
+        "startChar": 60,
+        "endLine": 54,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "babecf03_e849603a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/dev/adb_tradeinmode.md",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "mode restrictions. However, authorization is disabled. This mode allows further diagnostics via\n`adb install`. The device is factory reset on next boot.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "536eb81e5f5705aa1c6bbde74c7065627dd74f7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
