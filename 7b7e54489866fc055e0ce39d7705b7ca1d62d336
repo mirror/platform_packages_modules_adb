@@ -16,6 +16,230 @@
       "message": "This is ready for review.",
       "revId": "7b7e54489866fc055e0ce39d7705b7ca1d62d336",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "381b10fc_6bba8c2f",
+        "filename": "daemon/tradeinmode.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-10-11T19:53:32Z",
+      "side": 1,
+      "message": "nit: Could using an enum make the code clearer?",
+      "range": {
+        "startLine": 69,
+        "startChar": 65,
+        "endLine": 69,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1c9d8ec2_91cfc13f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "daemon/tradeinmode.cpp",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "enum TradeInMode {\n    kTradeInModeDisabled \u003d 0,\n    kTradeInModeEnabled \u003d 1,\n    kTradeInModeEvaluation \u003d 2,\n};\n\n"
+            },
+            {
+              "path": "daemon/tradeinmode.cpp",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "    return android::base::GetIntProperty(kTradeInModeProp, 0) \u003d\u003d\n           kTradeInModeEnabled;\n"
+            },
+            {
+              "path": "daemon/tradeinmode.cpp",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "    return android::base::GetIntProperty(kTradeInModeProp, 0) \u003d\u003d\n           kTradeInModeEvaluation;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7b7e54489866fc055e0ce39d7705b7ca1d62d336",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2052e188_e3ce6c40",
+        "filename": "daemon/tradeinmode.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-10-11T19:53:32Z",
+      "side": 1,
+      "message": "All these functions should have a minimal documentation.\n\nIn particular `tradein_evaluation_mode`. I have no idea what it means.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ca9ebe83_b7ec76f3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "daemon/tradeinmode.h",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "// Enter tradeinmode.\n//\n// This function will set the process\u0027s security label to the given seclabel.\n// This function will also set the process\u0027s tradeinmode to true.\n"
+            },
+            {
+              "path": "daemon/tradeinmode.h",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "\n// Check if the process should enter tradeinmode.\n//\n// This function will check if the process\u0027s security label is set to\n// \"tradeinmode\".\n"
+            },
+            {
+              "path": "daemon/tradeinmode.h",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "\n// Check if the process is allowed to run the given command.\n//\n// This function will check if the given command is allowed to run in\n// tradeinmode.\n"
+            },
+            {
+              "path": "daemon/tradeinmode.h",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "\n// Check if the process is in tradeinmode.\n//\n// This function will check if the process\u0027s tradeinmode is set to true.\n"
+            },
+            {
+              "path": "daemon/tradeinmode.h",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "\n// Check if the process is in tradein evaluation mode.\n//\n// This function will check if the process\u0027s tradein_evaluation_mode is set to\n// true.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7b7e54489866fc055e0ce39d7705b7ca1d62d336",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79d2f749_bfbec22a",
+        "filename": "docs/dev/README.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-10-11T19:53:32Z",
+      "side": 1,
+      "message": "Needs a link to `adb_tradeinmode.md`.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "169ad7e1_b089fb44",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/dev/README.md",
+              "range": {
+                "startLine": 3,
+                "startChar": 0,
+                "endLine": 3,
+                "endChar": 0
+              },
+              "replacement": "go/adb-docs\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7b7e54489866fc055e0ce39d7705b7ca1d62d336",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a0e45d8_c215a38f",
+        "filename": "docs/dev/adb_tradeinmode.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-10-11T19:53:32Z",
+      "side": 1,
+      "message": "Can we add a short explanation of what \"evaluation mode\" is?",
+      "range": {
+        "startLine": 1,
+        "startChar": 22,
+        "endLine": 1,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dc473f60_9b565321",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/dev/adb_tradeinmode.md",
+              "range": {
+                "startLine": 3,
+                "startChar": 0,
+                "endLine": 5,
+                "endChar": 0
+              },
+              "replacement": "ADB can run in a specialized \"trade-in mode\" (TIM). This is a highly restricted\nADB designed to faciliate automated diagnostics. It is only activated during the\nSetUp Wizard (SUW) on user builds.\n\n## Background\n\nThe trade-in mode is designed to allow a third-party to run automated diagnostics\non a device without having to interact with the device. This is important for\ntrade-in, where the device is shipped to a third-party and the user has no\ncontrol over the device.\n\nThe trade-in mode is only activated during the SetUp Wizard (SUW). This is\nbecause the third-party needs to be able to run the diagnostics without\ninteracting with the device. The SUW is the perfect place for this because it\nis the first time the device is set up and the user is forced to interact with\nthe device.\n\nThe trade-in mode is only activated on user builds. This is because the\ntrade-in mode is designed to be used by third-parties. Userdebug and eng builds\nare not suitable for this because they have root access and can be used by\ndevelopers to run arbitrary commands.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7b7e54489866fc055e0ce39d7705b7ca1d62d336",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
