@@ -215,6 +215,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9eb5735_14aedfb8",
+        "filename": "apex/adbd.rc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2024-10-11T19:02:20Z",
+      "side": 1,
+      "message": "Turns out we can\u0027t do this here anyway, APEX .rc files don\u0027t support triggers.\n\nI\u0027ve changed the _exit to 1, and moved the trigger to the framework with a comment.",
+      "parentUuid": "7378aab0_8064f28f",
+      "revId": "4f790a55f226be42fdd003ce30ab587f79806c79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b72928e_2d4a0791",

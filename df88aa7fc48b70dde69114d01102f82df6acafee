@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93bcc4bb_31e9eb1b",
+        "filename": "daemon/tradeinmode.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2024-10-11T19:02:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea8e85f2_690934fb",
+      "range": {
+        "startLine": 29,
+        "startChar": 37,
+        "endLine": 29,
+        "endChar": 57
+      },
+      "revId": "df88aa7fc48b70dde69114d01102f82df6acafee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00270a95_7b14a590",
@@ -93,6 +117,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf848e0e_1cfec6c8",
+        "filename": "daemon/tradeinmode.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2024-10-11T19:02:20Z",
+      "side": 1,
+      "message": "It doesn\u0027t really matter. It\u0027s okay to let the \"root\" command through no matter what ro.secure is, since it will fail if it needs to fail. It\u0027s more just convenience for debuggable builds.",
+      "parentUuid": "00270a95_7b14a590",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 81
+      },
+      "revId": "df88aa7fc48b70dde69114d01102f82df6acafee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37ac7be3_9f9247c4",
@@ -106,6 +154,30 @@
       "writtenOn": "2024-10-03T17:47:12Z",
       "side": 1,
       "message": "Would `static` avoid recompiling the regex on each function call?",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 14
+      },
+      "revId": "df88aa7fc48b70dde69114d01102f82df6acafee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "256afb5b_1afc5b29",
+        "filename": "daemon/tradeinmode.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2024-10-11T19:02:20Z",
+      "side": 1,
+      "message": "packages/modules/adb/daemon/tradeinmode.cpp:75:23: error: declaration requires an exit-time destructor [-Werror,-Wexit-time-destructors]\n\nProbably simpler to just keep it local. It\u0027s not a bottleneck.",
+      "parentUuid": "37ac7be3_9f9247c4",
       "range": {
         "startLine": 74,
         "startChar": 4,
@@ -153,6 +225,30 @@
           ]
         }
       ],
+      "revId": "df88aa7fc48b70dde69114d01102f82df6acafee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bab1c19_caa77021",
+        "filename": "daemon/tradeinmode.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2024-10-11T19:02:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdabf101_810824bb",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 27
+      },
       "revId": "df88aa7fc48b70dde69114d01102f82df6acafee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

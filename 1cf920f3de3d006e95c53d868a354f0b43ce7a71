@@ -40,6 +40,30 @@
       ],
       "revId": "1cf920f3de3d006e95c53d868a354f0b43ce7a71",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e80974e_1c90f06c",
+        "filename": "daemon/tradeinmode.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2024-10-11T19:02:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55f7d304_7b93c6c1",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 14
+      },
+      "revId": "1cf920f3de3d006e95c53d868a354f0b43ce7a71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
