@@ -127,6 +127,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be8e60ff_dee1ff94",
+        "filename": "daemon/tradeinmode.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2024-10-11T21:20:45Z",
+      "side": 1,
+      "message": "Whoops sorry. enum is hard without casts because GetIntProperty is templated. I did constexprs instead.",
+      "parentUuid": "3694f77e_8db04acf",
+      "range": {
+        "startLine": 69,
+        "startChar": 65,
+        "endLine": 69,
+        "endChar": 66
+      },
+      "revId": "7b7e54489866fc055e0ce39d7705b7ca1d62d336",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2052e188_e3ce6c40",

@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d160a34_5e0665a9",
+        "filename": "daemon/main.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2024-10-11T21:20:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2170f0ef_bd3b4334",
+      "range": {
+        "startLine": 172,
+        "startChar": 8,
+        "endLine": 172,
+        "endChar": 33
+      },
+      "revId": "0e66e0e2c09f77f06e277708c28cda9080072013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f82ba703_8bd69579",
