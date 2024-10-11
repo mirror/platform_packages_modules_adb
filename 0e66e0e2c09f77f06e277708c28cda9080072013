@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2170f0ef_bd3b4334",
+        "filename": "daemon/main.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-10-11T20:44:47Z",
+      "side": 1,
+      "message": "Delete",
+      "range": {
+        "startLine": 172,
+        "startChar": 8,
+        "endLine": 172,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3e45d981_8cd70a4a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "daemon/main.cpp",
+              "range": {
+                "startLine": 172,
+                "startChar": 0,
+                "endLine": 173,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "0e66e0e2c09f77f06e277708c28cda9080072013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f82ba703_8bd69579",
+        "filename": "docs/dev/adb_tradeinmode.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-10-11T20:44:47Z",
+      "side": 1,
+      "message": "Would help a great deal the review to state the purpose of this mode. I see user can already run `shell tradeinmode getstatus` command. Is it to allow automated tools to do something you did not forecast in `getstatus`?\n\nIf there is this evaluation mode where there is no authentication and all commands are allowed, why bother with `tradeinmode` shell?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0cbd4e83_15e6d39b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/dev/adb_tradeinmode.md",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "Evaluation mode is entered via `adb shell tradeinmode enter`. This is intended\nfor automated diagnostics. It changes `persist.adb.tradeinmode` to `2` and\nrestarts adbd. adbd then starts normally, without trade-in mode restrictions.\nHowever, authorization is disabled. The device is factory reset on next boot.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0e66e0e2c09f77f06e277708c28cda9080072013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

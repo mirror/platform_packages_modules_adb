@@ -105,6 +105,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3694f77e_8db04acf",
+        "filename": "daemon/tradeinmode.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-10-11T20:44:47Z",
+      "side": 1,
+      "message": "Not done? Did you mean ACK?",
+      "parentUuid": "4c7c5b52_009b7169",
+      "range": {
+        "startLine": 69,
+        "startChar": 65,
+        "endLine": 69,
+        "endChar": 66
+      },
+      "revId": "7b7e54489866fc055e0ce39d7705b7ca1d62d336",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2052e188_e3ce6c40",
         "filename": "daemon/tradeinmode.h",
         "patchSetId": 8
