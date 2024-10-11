@@ -79,6 +79,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c7c5b52_009b7169",
+        "filename": "daemon/tradeinmode.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2024-10-11T20:12:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "381b10fc_6bba8c2f",
+      "range": {
+        "startLine": 69,
+        "startChar": 65,
+        "endLine": 69,
+        "endChar": 66
+      },
+      "revId": "7b7e54489866fc055e0ce39d7705b7ca1d62d336",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2052e188_e3ce6c40",
@@ -160,6 +184,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51884391_932ea8a5",
+        "filename": "daemon/tradeinmode.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2024-10-11T20:12:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2052e188_e3ce6c40",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 37
+      },
+      "revId": "7b7e54489866fc055e0ce39d7705b7ca1d62d336",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79d2f749_bfbec22a",
@@ -201,6 +249,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd2b3816_69b9aff7",
+        "filename": "docs/dev/README.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2024-10-11T20:12:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79d2f749_bfbec22a",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 29
+      },
+      "revId": "7b7e54489866fc055e0ce39d7705b7ca1d62d336",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a0e45d8_c215a38f",
@@ -238,6 +310,30 @@
           ]
         }
       ],
+      "revId": "7b7e54489866fc055e0ce39d7705b7ca1d62d336",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb4e8fd0_16f77580",
+        "filename": "docs/dev/adb_tradeinmode.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2024-10-11T20:12:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a0e45d8_c215a38f",
+      "range": {
+        "startLine": 1,
+        "startChar": 22,
+        "endLine": 1,
+        "endChar": 36
+      },
       "revId": "7b7e54489866fc055e0ce39d7705b7ca1d62d336",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
