@@ -177,6 +177,30 @@
       },
       "revId": "0e66e0e2c09f77f06e277708c28cda9080072013",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "208f6fa4_dfcc445d",
+        "filename": "docs/dev/adb_tradeinmode.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-10-12T02:52:35Z",
+      "side": 1,
+      "message": "Ideally :P ! Realistically, I can forecast people filing tradein bugs in a few years against adb (is there even a tradein public component?) and have no idea how this works :P !",
+      "parentUuid": "a8b971ce_e158e3e8",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 18
+      },
+      "revId": "0e66e0e2c09f77f06e277708c28cda9080072013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
