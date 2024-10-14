@@ -218,6 +218,30 @@
       },
       "revId": "d56318314cb4fa365fc83d32eb6f8aed8810c454",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ba7bc4d_a45f0346",
+        "filename": "test_device.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 3524514
+      },
+      "writtenOn": "2024-10-14T10:03:32Z",
+      "side": 1,
+      "message": "Hi @sanglardf@google.com @enh@google.com, any updates on this change? Thanks",
+      "parentUuid": "14eafcb8_054596b9",
+      "range": {
+        "startLine": 302,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 38
+      },
+      "revId": "d56318314cb4fa365fc83d32eb6f8aed8810c454",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
