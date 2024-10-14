@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a416893a_294a12d7",
+        "filename": "client/auth.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-10-14T20:38:30Z",
+      "side": 1,
+      "message": "Oops. Thank you.",
+      "parentUuid": "928858e3_e0a88350",
+      "range": {
+        "startLine": 338,
+        "startChar": 9,
+        "endLine": 338,
+        "endChar": 12
+      },
+      "revId": "fbe110dd29c70eeada8d48e7235b1a27079c5884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d96998b_5e6487b4",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcafb771_c96ff48b",
+        "filename": "client/auth.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-10-14T20:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d96998b_5e6487b4",
+      "range": {
+        "startLine": 389,
+        "startChar": 9,
+        "endLine": 389,
+        "endChar": 13
+      },
+      "revId": "fbe110dd29c70eeada8d48e7235b1a27079c5884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83e3013b_db3731f4",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-10-14T19:51:02Z",
       "side": 1,
       "message": "...and here?",
+      "range": {
+        "startLine": 414,
+        "startChar": 9,
+        "endLine": 414,
+        "endChar": 13
+      },
+      "revId": "fbe110dd29c70eeada8d48e7235b1a27079c5884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c6773b3_a06cb451",
+        "filename": "client/auth.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-10-14T20:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83e3013b_db3731f4",
       "range": {
         "startLine": 414,
         "startChar": 9,
