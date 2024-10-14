@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a53b9f7_d03bf76a",
+        "filename": "docs/dev/adb_tradeinmode.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2024-10-14T03:25:34Z",
+      "side": 1,
+      "message": "There is one trade-in mode binary but it has two primary commands.",
+      "parentUuid": "d37c013a_1cd710b7",
+      "range": {
+        "startLine": 41,
+        "startChar": 16,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "536eb81e5f5705aa1c6bbde74c7065627dd74f7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17d34ddd_f9a18c63",
@@ -55,6 +79,30 @@
       "writtenOn": "2024-10-11T21:54:58Z",
       "side": 1,
       "message": "Add: When ADB is in trade-in mode (the default in SUW)",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 28
+      },
+      "revId": "536eb81e5f5705aa1c6bbde74c7065627dd74f7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dc89f5f_3149b130",
+        "filename": "docs/dev/adb_tradeinmode.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2024-10-14T03:25:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17d34ddd_f9a18c63",
       "range": {
         "startLine": 43,
         "startChar": 0,
@@ -102,6 +150,30 @@
           ]
         }
       ],
+      "revId": "536eb81e5f5705aa1c6bbde74c7065627dd74f7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72e4b3c3_31484f49",
+        "filename": "docs/dev/adb_tradeinmode.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2024-10-14T03:25:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b866c13_b9c875a1",
+      "range": {
+        "startLine": 54,
+        "startChar": 60,
+        "endLine": 54,
+        "endChar": 61
+      },
       "revId": "536eb81e5f5705aa1c6bbde74c7065627dd74f7a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
