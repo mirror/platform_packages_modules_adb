@@ -16,6 +16,24 @@
       "message": "there\u0027s so little shared between emulator and non-emulator in here, and the callers all seemed to have hard-coded trues and falses, that i\u0027d be tempted to just have two separate functions and lose the argument completely?",
       "revId": "01cbbf505e3348a70cd846b26fae603bdf44b3c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "219b2ed5_d962fd90",
+        "filename": "client/transport_local.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-10-15T17:26:20Z",
+      "side": 1,
+      "message": "I thought about that and I would have done it but `init_socket_transport` is used in `register_socket_transport` with the linker making things behave differently on device and host. I cannot think of a way to achieve what you suggest without making the code worse. \n\nWould be happy to do it if you have an idea (but in next CL to reduce the amount of mess to review).",
+      "parentUuid": "a17bf9ab_7c66ab45",
+      "revId": "01cbbf505e3348a70cd846b26fae603bdf44b3c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
