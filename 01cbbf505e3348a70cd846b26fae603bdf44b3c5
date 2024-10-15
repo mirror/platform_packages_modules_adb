@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a17bf9ab_7c66ab45",
+        "filename": "client/transport_local.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-15T13:16:20Z",
+      "side": 1,
+      "message": "there\u0027s so little shared between emulator and non-emulator in here, and the callers all seemed to have hard-coded trues and falses, that i\u0027d be tempted to just have two separate functions and lose the argument completely?",
+      "revId": "01cbbf505e3348a70cd846b26fae603bdf44b3c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
