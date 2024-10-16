@@ -1888,6 +1888,23 @@ class ServerStatus(unittest.TestCase):
             self.assertTrue("executable_absolute_path" in lines[4])
             self.assertTrue("log_absolute_path" in lines[5])
 
+class OneDevice(unittest.TestCase):
+
+    serial = subprocess.check_output(['adb', 'get-serialno']).strip().decode("utf-8")
+    owner_server_port = "14424"
+
+    def test_one_device(self):
+        subprocess.check_output(["adb",  "kill-server"]).strip().decode("utf-8")
+        subprocess.check_output(["adb", "--one-device", self.serial, "-P", self.owner_server_port, "start-server"]).strip().decode("utf-8")
+        devices = subprocess.check_output(["adb", "devices"]).strip().decode("utf-8")
+        owned_devices = subprocess.check_output(["adb",  "-P", "14424", "devices"]).strip().decode("utf-8")
+        self.assertTrue(self.serial in owned_devices)
+        self.assertFalse(self.serial in devices)
+      
+    def tearDown(self):
+        subprocess.check_output(["adb",  "-P", self.owner_server_port, "kill-server"]).strip().decode("utf-8")
+        subprocess.check_output(["adb",  "kill-server"]).strip().decode("utf-8")
+      
 if __name__ == '__main__':
     random.seed(0)
     unittest.main()
