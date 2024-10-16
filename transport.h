@@ -501,8 +501,9 @@ void register_transport(atransport* transport);
 #if ADB_HOST
 void init_usb_transport(atransport* t, usb_handle* usb);
 
-void register_usb_transport(std::shared_ptr<Connection> connection, const char* serial,
-                            const char* devpath, unsigned writeable);
+void register_libusb_transport(std::shared_ptr<Connection> connection, const char* serial,
+                               const char* devpath, ConnectionState connection_state);
+
 void register_usb_transport(usb_handle* h, const char* serial, const char* devpath,
                             unsigned writeable);
 

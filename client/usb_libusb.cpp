@@ -588,6 +588,7 @@ struct LibusbConnection : public Connection {
     }
 
     bool OpenDevice(std::string* error) {
+        VLOG(USB) << "OpenDevice=" << serial_;
         if (device_handle_) {
             LOG_ERR(error, "device already open");
             return false;
@@ -603,20 +604,6 @@ struct LibusbConnection : public Connection {
 
         unique_device_handle handle(handle_raw);
         device_handle_ = std::move(handle);
-
-        auto device_desc = GetDeviceDescriptor();
-        if (!device_desc) {
-            LOG_ERR(error, "failed to get device descriptor");
-            device_handle_.reset();
-            return false;
-        }
-
-        if (!FindInterface(&device_desc.value())) {
-            LOG_ERR(error, "failed to find adb interface");
-            device_handle_.reset();
-            return false;
-        }
-
         serial_ = GetSerial();
 
         VLOG(USB) << "successfully opened adb device at " << device_address_ << ", "
@@ -667,6 +654,7 @@ struct LibusbConnection : public Connection {
     }
 
     void CloseDevice() {
+        VLOG(USB) << "CloseDevice=" << serial_;
         // This is rather messy, because of the lifecyle of libusb_transfers.
         //
         // We can't call libusb_free_transfer for a submitted transfer, we have to cancel it
@@ -736,12 +724,13 @@ struct LibusbConnection : public Connection {
     }
 
     bool StartImpl(std::string* error) {
+        VLOG(USB) << "StartImpl=" << serial_;
+        ;
         if (!device_handle_) {
             *error = "device not opened";
             return false;
         }
 
-        VLOG(USB) << "registered new usb device '" << serial_ << "'";
         std::lock_guard lock(read_mutex_);
         CreateRead(&header_read_, true);
         CreateRead(&payload_read_, false);
@@ -759,6 +748,7 @@ struct LibusbConnection : public Connection {
     }
 
     virtual bool Attach(std::string* error) override final {
+        VLOG(USB) << "Attach=" << serial_;
         terminated_ = false;
         detached_ = false;
 
@@ -775,6 +765,8 @@ struct LibusbConnection : public Connection {
     }
 
     virtual bool Detach(std::string* error) override final {
+        VLOG(USB) << "Detach=" << serial_;
+        ;
         detached_ = true;
         CloseDevice();
         return true;
@@ -918,7 +910,21 @@ static void process_device(libusb_device* device_raw) {
     VLOG(USB) << "constructed LibusbConnection for device " << connection->serial_ << " ("
               << device_address << ")";
 
-    register_usb_transport(connection, connection->serial_.c_str(), device_address.c_str(), true);
+    // Before registering, make sure will be able to claim the ADB interface. This could fail if
+    // something else has already claimed it (Pontis, another adb server). If we can't OpenDevice
+    // we still register but mark the device "detached" so users see it and can attempt to attach.
+    ConnectionState connection_state;
+    std::string error;
+    if (connection->OpenDevice(&error)) {
+        connection->CloseDevice();
+        connection_state = kCsOffline;
+        VLOG(USB) << "registered new usb device '" << connection->serial_ << "'";
+    } else {
+        connection_state = kCsDetached;
+        VLOG(USB) << "Unable to open device '" << connection->serial_ << "'";
+    }
+    register_libusb_transport(connection, connection->serial_.c_str(), device_address.c_str(),
+                              connection_state);
 }
 
 static void device_connected(libusb_device* device) {
