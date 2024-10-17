@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "accc4c2b_b12dfb78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-17T19:26:56Z",
+      "side": 1,
+      "message": "part of me thinks this deep magic should be explained in the .bp file ... but another part of me thinks no-one who isn\u0027t a soong maintainer will ever touch this again anyway, so...\n\n(this makes me realize we won\u0027t be able to use #embed as widely as i\u0027d hoped --- while we could get rid of the other genrule that way, we won\u0027t be able to use it for stuff like this where the thing-to-be-embedded is itself something built by the build system :-( )",
+      "revId": "8db94779d20d781a00fe653b562700eb0f2ff11c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
