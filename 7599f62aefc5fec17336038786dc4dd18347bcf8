@@ -148,6 +148,30 @@
       },
       "revId": "7599f62aefc5fec17336038786dc4dd18347bcf8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52db1310_8377c87c",
+        "filename": "client/usb_libusb.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-10-17T18:48:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "913b9c5d_448dd953",
+      "range": {
+        "startLine": 339,
+        "startChar": 8,
+        "endLine": 339,
+        "endChar": 78
+      },
+      "revId": "7599f62aefc5fec17336038786dc4dd18347bcf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

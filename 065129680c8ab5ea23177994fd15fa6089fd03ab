@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81641e6b_c172ae47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-10-17T18:48:32Z",
+      "side": 1,
+      "message": "nit: An even better test would have been to send a file with size \u003d `wMaxPacketSize - 24 ` and make sure the ZLP is there with a Beagle but that is a big ask :P !",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "065129680c8ab5ea23177994fd15fa6089fd03ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57e811c8_d4914365",
+        "filename": "client/usb_libusb.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-10-17T18:48:32Z",
+      "side": 1,
+      "message": "You can delete this comment, the documentation for this enum in `libusb` is pretty explicit (as well as the enum name).",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "12fea4db_a8c47cdc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/usb_libusb.cpp",
+              "range": {
+                "startLine": 308,
+                "startChar": 0,
+                "endLine": 311,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "065129680c8ab5ea23177994fd15fa6089fd03ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
