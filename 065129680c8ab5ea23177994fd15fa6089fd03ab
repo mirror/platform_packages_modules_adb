@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d9871e8_0fb08cfa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1881538
+      },
+      "writtenOn": "2024-10-18T13:38:49Z",
+      "side": 1,
+      "message": "I took a shortcut here. I commented out line \n```\nwrite-\u003etransfer-\u003eflags \u003d LIBUSB_TRANSFER_ADD_ZERO_PACKET;\n```\n\nThen saw that every few pushes adb stalled at 0%\n```\n./adb push random.bin /tmp\n[  0%] /tmp/random.bin^\n```\n\nWith the line \n```\nwrite-\u003etransfer-\u003eflags \u003d LIBUSB_TRANSFER_ADD_ZERO_PACKET;\n```\nback there are not stalls at all.",
+      "parentUuid": "81641e6b_c172ae47",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "065129680c8ab5ea23177994fd15fa6089fd03ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57e811c8_d4914365",
         "filename": "client/usb_libusb.cpp",
         "patchSetId": 4
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "065129680c8ab5ea23177994fd15fa6089fd03ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26ca7fe2_e4c4f70f",
+        "filename": "client/usb_libusb.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1881538
+      },
+      "writtenOn": "2024-10-18T13:38:49Z",
+      "side": 1,
+      "message": "I removed the comment",
+      "parentUuid": "57e811c8_d4914365",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 49
+      },
       "revId": "065129680c8ab5ea23177994fd15fa6089fd03ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
