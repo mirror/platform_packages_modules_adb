@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64115259_94943908",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-10-18T23:26:06Z",
+      "side": 1,
+      "message": "I tested the patch. It works very well on Linux, I even tried to do 3 simultaneous push of 10Gb and it worked.\n\nHowever on Macos it is crashing `adbd`.\n\n```\ntransport.cpp:1153 UsbFfs: connection terminated: received too many bytes while waiting for payload\n```\n\nI am unable to repro this issue on HEAD so it is likely this ZLP feature which is the culprit. I do not have a USB analyzer to see what is happening on the wire unfortunately.",
+      "revId": "d2f6e052013c6e5d14ef741a7ca4259a321a3def",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
