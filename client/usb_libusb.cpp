@@ -299,12 +299,16 @@ struct LibusbConnection : public Connection {
     }
 
     void SubmitWrite(Block&& block) REQUIRES(write_mutex_) {
+        int transferred = 0;
+
         // TODO: Reuse write blocks.
         auto write = std::make_unique<WriteBlock>();
 
         write->self = this;
         write->id = TransferId::write(next_write_id_++);
         write->block = std::move(block);
+
+        /*
         write->transfer = libusb_alloc_transfer(0);
         if (!write->transfer) {
             LOG(FATAL) << "failed to allocate libusb_transfer for write";
@@ -313,14 +317,39 @@ struct LibusbConnection : public Connection {
         libusb_fill_bulk_transfer(write->transfer, device_handle_.get(), write_endpoint_,
                                   reinterpret_cast<unsigned char*>(write->block.data()),
                                   write->block.size(), &write_cb, write.get(), 0);
-        int rc = libusb_submit_transfer(write->transfer);
-        if (rc == 0) {
-            writes_[write->id] = std::move(write);
+        */
+
+        int rc = libusb_bulk_transfer(device_handle_.get(), write_endpoint_,
+				      reinterpret_cast<unsigned char*>(write->block.data()),
+				      write->block.size(), &transferred, 0);
+        if (rc == LIBUSB_SUCCESS) {
+            //writes_[write->id] = std::move(write);
         } else {
-            LOG(ERROR) << "libusb_submit_transfer failed: " << libusb_strerror(rc);
-            libusb_free_transfer(write->transfer);
+            LOG(ERROR) << "libusb_bulk_transfer failed: " << libusb_strerror(rc);
+            //libusb_free_transfer(write->transfer);
         }
     }
+
+/*
+    static void LIBUSB_CALL write_cb(libusb_transfer* transfer) {
+
+        bool succeeded = transfer->status == LIBUSB_TRANSFER_COMPLETED;
+
+        {
+            std::lock_guard<std::mutex> lock(self->write_mutex_);
+            libusb_free_transfer(transfer);
+            self->writes_.erase(write_block->id);
+
+            if (self->terminated_ && self->writes_.empty()) {
+                self->destruction_cv_.notify_one();
+            }
+        }
+
+        if (!succeeded && !self->detached_) {
+            self->OnError("libusb write failed");
+        }
+    }
+*/
 
     bool Write(std::unique_ptr<apacket> packet) final {
         VLOG(USB) << "USB write: " << dump_header(&packet->msg);
