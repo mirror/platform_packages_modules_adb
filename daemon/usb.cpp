@@ -777,6 +777,7 @@ static void usb_ffs_open_thread() {
         }
 
         atransport* transport = new atransport();
+        transport->type = kTransportUsb;
         transport->serial = "UsbFfs";
         std::promise<void> destruction_notifier;
         std::future<void> future = destruction_notifier.get_future();

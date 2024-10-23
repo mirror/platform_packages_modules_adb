@@ -778,13 +778,8 @@ static void fdevent_register_transport(atransport* t) {
             }
         }
 #else
-        if (t->type == kTransportUsb) {
-            VLOG(TRANSPORT) << "Force-detaching transport:" << t->serial;
-            t->SetConnectionState(kCsDetached);
-        } else {
-            VLOG(TRANSPORT) << "Starting transport:" << t->serial;
-            t->connection()->Start();
-        }
+        VLOG(TRANSPORT) << "Starting transport:" << t->serial;
+        t->connection()->Start();
 #endif
     }
 
