@@ -16,6 +16,24 @@
       "message": "seems like these should all be error_exit()s (or in this case perror_exit()) like earlier in this function?",
       "revId": "aa8a0a2b9ae44fe5baecd5943c9efc5fc152a724",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6ed464f_e6d2f7e8",
+        "filename": "client/adb_install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1272573
+      },
+      "writtenOn": "2024-10-29T01:56:01Z",
+      "side": 1,
+      "message": "I don\u0027t know. It looks like this function returns some values. Is anywhere using this as a library and would be surprised by the change in exit vs return? I just thought I\u0027d fix the little uncontroversial issue.\n\nI suppose the function is static so it\u0027ll only be used from in here... it\u0027s only called from install_app, which has some error_exits... OK, I think you\u0027re right. I\u0027ll change it to use error_exit if that\u0027s preferred",
+      "parentUuid": "8c202a34_bf2ba655",
+      "revId": "aa8a0a2b9ae44fe5baecd5943c9efc5fc152a724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
