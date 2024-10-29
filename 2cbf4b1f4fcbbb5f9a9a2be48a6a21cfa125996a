@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60e83fc9_00a2ea9f",
+        "filename": "client/adb_install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-29T22:43:26Z",
+      "side": 1,
+      "message": "perror_exit() is like perror() --- it\u0027ll automatically append the `: %s\\n` part. it\u0027ll also add the \"adb: \" prefix. so this should just be:\n```\n        perror_exit(\"failed to stat %s\", file);\n```",
+      "revId": "2cbf4b1f4fcbbb5f9a9a2be48a6a21cfa125996a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25cce73b_301fd3ac",
+        "filename": "client/adb_install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-29T22:43:26Z",
+      "side": 1,
+      "message": "this one should just be `error_exit()` (and you should drop the explicit `\\n`)",
+      "revId": "2cbf4b1f4fcbbb5f9a9a2be48a6a21cfa125996a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9afcdddc_6e3e702e",
+        "filename": "client/adb_install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-29T22:43:26Z",
+      "side": 1,
+      "message": "(`error_exit()` again)",
+      "revId": "2cbf4b1f4fcbbb5f9a9a2be48a6a21cfa125996a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -52,6 +52,24 @@
       "parentUuid": "a6ed464f_e6d2f7e8",
       "revId": "aa8a0a2b9ae44fe5baecd5943c9efc5fc152a724",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6f42822_dea72a09",
+        "filename": "client/adb_install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-29T22:43:26Z",
+      "side": 1,
+      "message": "oh, yeah, sorry --- i only meant the two that were annoying you, and i\u0027d come back and do the rest :-)",
+      "parentUuid": "b29ed52f_fdfde419",
+      "revId": "aa8a0a2b9ae44fe5baecd5943c9efc5fc152a724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
