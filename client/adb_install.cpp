@@ -237,14 +237,14 @@ static int install_app_streamed(int argc, const char** argv, bool use_fastdeploy
     }
 
     if (!copy_to_file(local_fd.get(), remote_fd.get())) {
-        fprintf(stderr, "adb: failed to install: copy_to_file: %s: %s", file, strerror(errno));
+        fprintf(stderr, "adb: failed to install: copy_to_file: %s: %s\n", file, strerror(errno));
         return 1;
     }
 
     char buf[BUFSIZ];
     read_status_line(remote_fd.get(), buf, sizeof(buf));
     if (strncmp("Success", buf, 7) != 0) {
-        fprintf(stderr, "adb: failed to install %s: %s", file, buf);
+        fprintf(stderr, "adb: failed to install %s: %s\n", file, buf);
         return 1;
     }
 
@@ -396,7 +396,7 @@ static std::pair<InstallMode, std::optional<InstallMode>> calculate_install_mode
                                          "enable_adb_incremental_install_default"};
         auto fd = send_abb_exec_command(args, &error);
         if (!fd.ok()) {
-            fprintf(stderr, "adb: retrieving the default device installation mode failed: %s",
+            fprintf(stderr, "adb: retrieving the default device installation mode failed: %s\n",
                     error.c_str());
         } else {
             char buf[BUFSIZ] = {};
