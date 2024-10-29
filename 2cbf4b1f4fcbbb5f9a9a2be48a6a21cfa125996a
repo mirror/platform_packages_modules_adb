@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3804c02e_7dbf1de4",
+        "filename": "client/adb_install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-29T22:44:53Z",
+      "side": 1,
+      "message": "(btw, in the hopes of teaching you something useful in amongst all the time i wasted, this is also the difference between `LOG(ERROR)` and `PLOG(ERROR)` in google3/Android/chrome logging --- the \"P\" means \"like perror(), add strerror(errno) to the end\".)",
+      "parentUuid": "60e83fc9_00a2ea9f",
+      "revId": "2cbf4b1f4fcbbb5f9a9a2be48a6a21cfa125996a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25cce73b_301fd3ac",
         "filename": "client/adb_install.cpp",
         "patchSetId": 2
