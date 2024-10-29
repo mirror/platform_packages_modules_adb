@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c202a34_bf2ba655",
+        "filename": "client/adb_install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-29T01:21:25Z",
+      "side": 1,
+      "message": "seems like these should all be error_exit()s (or in this case perror_exit()) like earlier in this function?",
+      "revId": "aa8a0a2b9ae44fe5baecd5943c9efc5fc152a724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
