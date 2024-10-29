@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7038f192_0499b93f",
+        "filename": "client/adb_install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1272573
+      },
+      "writtenOn": "2024-10-29T23:35:17Z",
+      "side": 1,
+      "message": "oh, i see, it\u0027s emulating the perror libc function. OK, neat, hadn\u0027t come across that before. https://man7.org/linux/man-pages/man3/perror.3.html",
+      "parentUuid": "e2839817_228d42a9",
+      "revId": "2cbf4b1f4fcbbb5f9a9a2be48a6a21cfa125996a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25cce73b_301fd3ac",
