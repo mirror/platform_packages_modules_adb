@@ -90,6 +90,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "850db17a_1d985854",
+        "filename": "client/adb_install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1272573
+      },
+      "writtenOn": "2024-10-30T00:26:30Z",
+      "side": 1,
+      "message": "Ah, thanks! Indeed I was only looking at the .cpp not the .h. I appreciate your patience explaining this to me, it\u0027s outside my normal wheelhouse. TIL about %m too.",
+      "parentUuid": "2dc138bb_e9729120",
+      "revId": "2cbf4b1f4fcbbb5f9a9a2be48a6a21cfa125996a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25cce73b_301fd3ac",
