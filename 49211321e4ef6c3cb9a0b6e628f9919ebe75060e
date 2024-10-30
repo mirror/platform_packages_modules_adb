@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91ebbb7a_467b1e7c",
+        "filename": "client/adb_install.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-30T00:09:58Z",
+      "side": 1,
+      "message": "(this one has an extra \"adb: \" and \": %s\\n\" too.)",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 75
+      },
+      "revId": "49211321e4ef6c3cb9a0b6e628f9919ebe75060e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c1926e9_8a543408",
+        "filename": "client/adb_install.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-30T00:09:58Z",
+      "side": 1,
+      "message": "stray \"adb: \" and \"\\n\"",
+      "range": {
+        "startLine": 576,
+        "startChar": 58,
+        "endLine": 576,
+        "endChar": 60
+      },
+      "revId": "49211321e4ef6c3cb9a0b6e628f9919ebe75060e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

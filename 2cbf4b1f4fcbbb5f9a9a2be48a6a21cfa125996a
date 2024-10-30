@@ -72,6 +72,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dc138bb_e9729120",
+        "filename": "client/adb_install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-30T00:09:58Z",
+      "side": 1,
+      "message": "\u003e have to admit I\u0027m a bit skeptical of these helper functions \n\nit was certainly possible that we\u0027d missed that (since this code is very much \"evolved\" rather than \"designed\"), but i checked and that\u0027s already there:\n```\n[[noreturn]] void error_exit(const char* _Nonnull fmt, ...) __attribute__((__format__(__printf__, 1, 2)));\n[[noreturn]] void perror_exit(const char* _Nonnull fmt, ...) __attribute__((__format__(__printf__, 1, 2)));\n```\n(if you looked at the _definition_, the attribute doesn\u0027t go there, because the compiler doesn\u0027t need it there [and couldn\u0027t use it there] --- it needs it with the _declaration_, because that\u0027s all the compiler will have seen when it\u0027s checking the call sites.)\n\n\u003e oh, i see, it\u0027s emulating the perror libc function. OK, neat, hadn\u0027t come across that before. https://man7.org/linux/man-pages/man3/perror.3.html\n\naye, that\u0027s the problem with these beardy old unix types using that \"handy\" similarity --- almost no-one has used perror() in about 30 years.\n\nfwiw, the _other_ convenience you can use is %m in a format string. that means \"insert strerror(errno) here\". unfortunately it doesn\u0027t mean that on Windows, so for code like this that runs on the host you have to be a bit careful. handy for code that runs on the device though, or that you know will only be used on Linux.",
+      "parentUuid": "7038f192_0499b93f",
+      "revId": "2cbf4b1f4fcbbb5f9a9a2be48a6a21cfa125996a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25cce73b_301fd3ac",
