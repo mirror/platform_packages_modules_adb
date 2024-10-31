@@ -294,18 +294,51 @@ std::string Connection::Serial() const {
     return transport_ ? transport_->serial_name() : "<unknown>";
 }
 
+#if ADB_HOST
+static bool usb_devices_start_detached() {
+    static const char* env = getenv("ADB_LIBUSB_START_DETACHED");
+    static bool result = env && strcmp("1", env) == 0;
+    return is_libusb_enabled() && result;
+}
+#endif
+
 BlockingConnectionAdapter::BlockingConnectionAdapter(std::unique_ptr<BlockingConnection> connection)
-    : underlying_(std::move(connection)) {}
+    : underlying_(std::move(connection)) {
+    detached_ = usb_devices_start_detached();
+}
 
 BlockingConnectionAdapter::~BlockingConnectionAdapter() {
     LOG(INFO) << "BlockingConnectionAdapter(" << Serial() << "): destructing";
     Stop();
 }
 
+void BlockingConnectionAdapter::ReportError(const std::string& reason) {
+    VLOG(TRANSPORT) << "BlockingConnectionAdapter::HandleError : '" << reason << "'";
+    std::call_once(this->error_flag_, [this, reason]() { transport_->HandleError(reason); });
+}
+
+void BlockingConnectionAdapter::HandleError(const std::string& reason) {
+    // This is called when:
+    // - The read  thread exits.
+    // - The write thread exits.
+    // - Stop() is called.
+    // But if the connection is detached, we should not report an error condition to the transport
+    // layer. If a connection is detached it has merely been requested to stop transmitting and
+    // release its resources.
+    if (detached_) {
+        VLOG(TRANSPORT) << "Not reporting error '" << reason << "' because device "
+                        << transport_->serial << " is detached";
+        return;
+    }
+
+    ReportError(reason);
+}
+
 bool BlockingConnectionAdapter::Start() {
+    VLOG(TRANSPORT) << "BlockingConnectionAdapter::Start()";
     std::lock_guard<std::mutex> lock(mutex_);
     if (started_) {
-        LOG(FATAL) << "BlockingConnectionAdapter(" << Serial() << "): started multiple times";
+        VLOG(TRANSPORT) << "BlockingConnectionAdapter(" << Serial() << "): already started";
     }
 
     StartReadThread();
@@ -320,7 +353,7 @@ bool BlockingConnectionAdapter::Start() {
             });
 
             if (this->stopped_) {
-                return;
+                break;
             }
 
             std::unique_ptr<apacket> packet = std::move(this->write_queue_.front());
@@ -331,10 +364,11 @@ bool BlockingConnectionAdapter::Start() {
                 break;
             }
         }
-        std::call_once(this->error_flag_, [this]() { transport_->HandleError("write failed"); });
+        HandleError("write thread stopped");
     });
 
     started_ = true;
+    stopped_ = false;
     return true;
 }
 
@@ -360,10 +394,10 @@ void BlockingConnectionAdapter::StartReadThread() {
             // handshake completes otherwise this will interfere in the process.
             if (got_stls_cmd) {
                 LOG(INFO) << Serial() << ": Received STLS packet. Stopping read thread.";
-                return;
+                break;
             }
         }
-        std::call_once(this->error_flag_, [this]() { transport_->HandleError("read failed"); });
+        HandleError("read thread stopped");
     });
 }
 
@@ -399,17 +433,19 @@ void BlockingConnectionAdapter::Reset() {
 void BlockingConnectionAdapter::Stop() {
     {
         std::lock_guard<std::mutex> lock(mutex_);
+
         if (!started_) {
-            LOG(INFO) << "BlockingConnectionAdapter(" << Serial() << "): not started";
+            LOG(INFO) << "BlockingConnectionAdapter(" << Serial() << ") Stop: not started";
             return;
         }
 
         if (stopped_) {
-            LOG(INFO) << "BlockingConnectionAdapter(" << Serial() << "): already stopped";
+            LOG(INFO) << "BlockingConnectionAdapter(" << Serial() << ") Stop: already stopped";
             return;
         }
 
         stopped_ = true;
+        started_ = false;
     }
 
     LOG(INFO) << "BlockingConnectionAdapter(" << Serial() << "): stopping";
@@ -430,8 +466,11 @@ void BlockingConnectionAdapter::Stop() {
     read_thread.join();
     write_thread.join();
 
-    LOG(INFO) << "BlockingConnectionAdapter(" << Serial() << "): stopped";
-    std::call_once(this->error_flag_, [this]() { transport_->HandleError("requested stop"); });
+    HandleError("Stop requested");
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        write_queue_.clear();
+    }
 }
 
 bool BlockingConnectionAdapter::Write(std::unique_ptr<apacket> packet) {
@@ -729,14 +768,6 @@ void update_transports() {
 }
 
 #endif  // ADB_HOST
-
-#if ADB_HOST
-static bool usb_devices_start_detached() {
-    static const char* env = getenv("ADB_LIBUSB_START_DETACHED");
-    static bool result = env && strcmp("1", env) == 0;
-    return is_libusb_enabled() && result;
-}
-#endif
 
 static void fdevent_unregister_transport(atransport* t) {
     VLOG(TRANSPORT) << "unregistering transport: " << t->serial;
@@ -1089,9 +1120,12 @@ bool atransport::Attach(std::string* error) {
     D("%s: attach", serial.c_str());
     fdevent_check_looper();
 
-    if (!is_libusb_enabled()) {
-        *error = "attach/detach only implemented for libusb backend";
-        return false;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!connection_->SupportsDetach()) {
+            *error = "attach/detach not supported";
+            return false;
+        }
     }
 
     if (GetConnectionState() != ConnectionState::kCsDetached) {
@@ -1116,9 +1150,12 @@ bool atransport::Detach(std::string* error) {
     D("%s: detach", serial.c_str());
     fdevent_check_looper();
 
-    if (!is_libusb_enabled()) {
-        *error = "attach/detach only implemented for libusb backend";
-        return false;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!connection_->SupportsDetach()) {
+            *error = "attach/detach not supported!";
+            return false;
+        }
     }
 
     if (GetConnectionState() == ConnectionState::kCsDetached) {
@@ -1580,8 +1617,8 @@ void kick_all_tcp_devices() {
 }
 
 #if ADB_HOST
-void register_libusb_transport(std::shared_ptr<Connection> connection, const char* serial,
-                               const char* devpath, unsigned writeable) {
+void register_libusb_transport(std::shared_ptr<BlockingConnectionAdapter> connection,
+                               const char* serial, const char* devpath, unsigned writeable) {
     atransport* t = new atransport(kTransportUsb, writeable ? kCsOffline : kCsNoPerm);
     if (serial) {
         t->serial = serial;

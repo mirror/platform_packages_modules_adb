@@ -124,11 +124,15 @@ struct Connection {
     // Stop, and reset the device if it's a USB connection.
     virtual void Reset();
 
+    virtual bool SupportsDetach() { return false; }
+
+    // Re-acquire resources and start transmitting
     virtual bool Attach(std::string* error) {
         *error = "transport type doesn't support attach";
         return false;
     }
 
+    // Stop transmitting and release resources.
     virtual bool Detach(std::string* error) {
         *error = "transport type doesn't support detach";
         return false;
@@ -167,6 +171,22 @@ struct BlockingConnection {
 
     // Terminate a connection, and reset it.
     virtual void Reset() = 0;
+
+    virtual uint64_t NegotiatedSpeedMbps() { return 0; }
+    virtual uint64_t MaxSpeedMbps() { return 0; }
+
+    virtual bool SupportsDetach() { return false; }
+
+    virtual bool Attach(std::string* error) {
+        *error = "unsupported";
+        return false;
+    };
+
+    // Stop transmitting and release resources.
+    virtual bool Detach(std::string* error) {
+        *error = "unsupported";
+        return false;
+    };
 };
 
 struct BlockingConnectionAdapter : public Connection {
@@ -182,7 +202,49 @@ struct BlockingConnectionAdapter : public Connection {
 
     virtual void Reset() override final;
 
+    virtual uint64_t NegotiatedSpeedMbps() { return underlying_->NegotiatedSpeedMbps(); }
+    virtual uint64_t MaxSpeedMbps() { return underlying_->MaxSpeedMbps(); }
+    bool SupportsDetach() override { return underlying_->SupportsDetach(); }
+
+    bool Attach(std::string* error) override {
+        VLOG(TRANSPORT) << "BlockingConnectionAdapter::Attach";
+        if (!detached_) {
+            VLOG(TRANSPORT) << "Already attached";
+            return true;
+        }
+        detached_ = false;
+        if (!underlying_->Attach(error)) {
+            return false;
+        }
+        Start();
+        return true;
+    }
+
+    bool Detach(std::string* error) override {
+        VLOG(TRANSPORT) << "BlockingConnectionAdapter::Detach";
+        if (detached_) {
+            VLOG(TRANSPORT) << "Already detached";
+            return true;
+        }
+        detached_ = true;
+        Stop();
+        underlying_->Detach(error);
+        return true;
+    }
+
+    bool IsDetached() { return detached_; }
+
+    // Report an error condition to the transport system
+    void ReportError(const std::string& error);
+
   private:
+    // In detached mode:
+    // - The read and write threads are not running.
+    // - Exclusive resources of `underlying_` are released to allow other connections to use them.
+    std::atomic<bool> detached_ = false;
+
+    void HandleError(const std::string& reason);
+
     void StartReadThread() REQUIRES(mutex_);
     bool started_ GUARDED_BY(mutex_) = false;
     bool stopped_ GUARDED_BY(mutex_) = false;
@@ -503,8 +565,8 @@ void register_transport(atransport* transport);
 #if ADB_HOST
 void init_usb_transport(atransport* t, usb_handle* usb);
 
-void register_libusb_transport(std::shared_ptr<Connection> connection, const char* serial,
-                               const char* devpath, unsigned writable);
+void register_libusb_transport(std::shared_ptr<BlockingConnectionAdapter> connection,
+                               const char* serial, const char* devpath, unsigned writable);
 
 void register_usb_transport(usb_handle* h, const char* serial, const char* devpath,
                             unsigned writeable);
