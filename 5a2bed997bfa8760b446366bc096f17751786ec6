@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7454cf14_987848a3",
+        "filename": "daemon/usb.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-31T13:58:07Z",
+      "side": 1,
+      "message": "should we make the constructor have arguments, if callers are supposed to set both fields?",
+      "range": {
+        "startLine": 779,
+        "startChar": 36,
+        "endLine": 779,
+        "endChar": 46
+      },
+      "revId": "5a2bed997bfa8760b446366bc096f17751786ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
