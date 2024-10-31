@@ -124,6 +124,8 @@ struct Connection {
     // Stop, and reset the device if it's a USB connection.
     virtual void Reset();
 
+    virtual bool supportsAttach() { return false; }
+
     virtual bool Attach(std::string* error) {
         *error = "transport type doesn't support attach";
         return false;
@@ -167,6 +169,19 @@ struct BlockingConnection {
 
     // Terminate a connection, and reset it.
     virtual void Reset() = 0;
+
+    virtual uint64_t NegotiatedSpeedMbps() { return 0; }
+    virtual uint64_t MaxSpeedMbps() { return 0; }
+
+    virtual bool supportsDetach() { return false; }
+    virtual bool Attach(std::string* error) {
+        *error = "unsupported";
+        return false;
+    };
+    virtual bool Detach(std::string* error) {
+        *error = "unsupported";
+        return false;
+    };
 };
 
 struct BlockingConnectionAdapter : public Connection {
@@ -182,8 +197,36 @@ struct BlockingConnectionAdapter : public Connection {
 
     virtual void Reset() override final;
 
+    virtual uint64_t NegotiatedSpeedMbps() { return underlying_->NegotiatedSpeedMbps(); }
+    virtual uint64_t MaxSpeedMbps() { return underlying_->MaxSpeedMbps(); }
+    virtual bool supportsAttach() { return underlying_->supportsDetach(); }
+    virtual bool Attach(std::string* error) {
+        if (!detached_) {
+            return true;
+        }
+        detached_ = false;
+        if (!underlying_->Attach(error)) {
+            return false;
+        }
+        Start();
+        return true;
+    }
+    virtual bool Detach(std::string* error) {
+        if (detached_) {
+            return true;
+        }
+        detached_ = true;
+        Stop();
+        underlying_->Detach(error);
+        return true;
+    }
+
   private:
+    std::atomic<bool> detached_ = false;
+    void HandleError(const std::string& reason);
+
     void StartReadThread() REQUIRES(mutex_);
+
     bool started_ GUARDED_BY(mutex_) = false;
     bool stopped_ GUARDED_BY(mutex_) = false;
 

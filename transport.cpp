@@ -302,6 +302,20 @@ BlockingConnectionAdapter::~BlockingConnectionAdapter() {
     Stop();
 }
 
+void BlockingConnectionAdapter::HandleError(const std::string& reason) {
+    // This is called when the read thread, write thread, or Stop is called. If the connection is
+    // detached, we should not report this as an error to the transport layer. The device has only
+    // stopped communication but the transport may be attached by user later.
+    if (detached_) {
+        VLOG(TRANSPORT) << "Not reporting error '" << reason << "' because device "
+                        << transport_->serial << "is detached";
+        return;
+    }
+
+    VLOG(TRANSPORT) << "BlockingConnectionAdapter::HandleError : '" << reason << "'";
+    std::call_once(this->error_flag_, [this, reason]() { transport_->HandleError(reason); });
+}
+
 bool BlockingConnectionAdapter::Start() {
     std::lock_guard<std::mutex> lock(mutex_);
     if (started_) {
@@ -320,7 +334,7 @@ bool BlockingConnectionAdapter::Start() {
             });
 
             if (this->stopped_) {
-                return;
+                break;
             }
 
             std::unique_ptr<apacket> packet = std::move(this->write_queue_.front());
@@ -331,10 +345,11 @@ bool BlockingConnectionAdapter::Start() {
                 break;
             }
         }
-        std::call_once(this->error_flag_, [this]() { transport_->HandleError("write failed"); });
+        HandleError("write thread stopped");
     });
 
     started_ = true;
+    stopped_ = false;
     return true;
 }
 
@@ -360,10 +375,10 @@ void BlockingConnectionAdapter::StartReadThread() {
             // handshake completes otherwise this will interfere in the process.
             if (got_stls_cmd) {
                 LOG(INFO) << Serial() << ": Received STLS packet. Stopping read thread.";
-                return;
+                break;
             }
         }
-        std::call_once(this->error_flag_, [this]() { transport_->HandleError("read failed"); });
+        HandleError("read thread stopped");
     });
 }
 
@@ -410,6 +425,7 @@ void BlockingConnectionAdapter::Stop() {
         }
 
         stopped_ = true;
+        started_ = false;
     }
 
     LOG(INFO) << "BlockingConnectionAdapter(" << Serial() << "): stopping";
@@ -430,8 +446,11 @@ void BlockingConnectionAdapter::Stop() {
     read_thread.join();
     write_thread.join();
 
-    LOG(INFO) << "BlockingConnectionAdapter(" << Serial() << "): stopped";
-    std::call_once(this->error_flag_, [this]() { transport_->HandleError("requested stop"); });
+    HandleError("Stop requested");
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        write_queue_.clear();
+    }
 }
 
 bool BlockingConnectionAdapter::Write(std::unique_ptr<apacket> packet) {
