@@ -294,8 +294,18 @@ std::string Connection::Serial() const {
     return transport_ ? transport_->serial_name() : "<unknown>";
 }
 
+#if ADB_HOST
+static bool usb_devices_start_detached() {
+    static const char* env = getenv("ADB_LIBUSB_START_DETACHED");
+    static bool result = env && strcmp("1", env) == 0;
+    return is_libusb_enabled() && result;
+}
+#endif
+
 BlockingConnectionAdapter::BlockingConnectionAdapter(std::unique_ptr<BlockingConnection> connection)
-    : underlying_(std::move(connection)) {}
+    : underlying_(std::move(connection)) {
+    detached_ = usb_devices_start_detached();
+}
 
 BlockingConnectionAdapter::~BlockingConnectionAdapter() {
     LOG(INFO) << "BlockingConnectionAdapter(" << Serial() << "): destructing";
@@ -303,9 +313,10 @@ BlockingConnectionAdapter::~BlockingConnectionAdapter() {
 }
 
 bool BlockingConnectionAdapter::Start() {
+    VLOG(TRANSPORT) << "BlockingConnectionAdapter::Start()";
     std::lock_guard<std::mutex> lock(mutex_);
     if (started_) {
-        LOG(FATAL) << "BlockingConnectionAdapter(" << Serial() << "): started multiple times";
+        VLOG(TRANSPORT) << "BlockingConnectionAdapter(" << Serial() << "): already started";
     }
 
     StartReadThread();
@@ -320,7 +331,7 @@ bool BlockingConnectionAdapter::Start() {
             });
 
             if (this->stopped_) {
-                return;
+                break;
             }
 
             std::unique_ptr<apacket> packet = std::move(this->write_queue_.front());
@@ -335,6 +346,7 @@ bool BlockingConnectionAdapter::Start() {
     });
 
     started_ = true;
+    stopped_ = false;
     return true;
 }
 
@@ -360,7 +372,7 @@ void BlockingConnectionAdapter::StartReadThread() {
             // handshake completes otherwise this will interfere in the process.
             if (got_stls_cmd) {
                 LOG(INFO) << Serial() << ": Received STLS packet. Stopping read thread.";
-                return;
+                break;
             }
         }
         std::call_once(this->error_flag_, [this]() { transport_->HandleError("read failed"); });
@@ -399,13 +411,14 @@ void BlockingConnectionAdapter::Reset() {
 void BlockingConnectionAdapter::Stop() {
     {
         std::lock_guard<std::mutex> lock(mutex_);
+
         if (!started_) {
-            LOG(INFO) << "BlockingConnectionAdapter(" << Serial() << "): not started";
+            LOG(INFO) << "BlockingConnectionAdapter(" << Serial() << ") Stop: not started";
             return;
         }
 
         if (stopped_) {
-            LOG(INFO) << "BlockingConnectionAdapter(" << Serial() << "): already stopped";
+            LOG(INFO) << "BlockingConnectionAdapter(" << Serial() << ") Stop: already stopped";
             return;
         }
 
@@ -729,14 +742,6 @@ void update_transports() {
 }
 
 #endif  // ADB_HOST
-
-#if ADB_HOST
-static bool usb_devices_start_detached() {
-    static const char* env = getenv("ADB_LIBUSB_START_DETACHED");
-    static bool result = env && strcmp("1", env) == 0;
-    return is_libusb_enabled() && result;
-}
-#endif
 
 static void fdevent_unregister_transport(atransport* t) {
     VLOG(TRANSPORT) << "unregistering transport: " << t->serial;
@@ -1089,9 +1094,12 @@ bool atransport::Attach(std::string* error) {
     D("%s: attach", serial.c_str());
     fdevent_check_looper();
 
-    if (!is_libusb_enabled()) {
-        *error = "attach/detach only implemented for libusb backend";
-        return false;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!connection_->SupportsDetach()) {
+            *error = "attach/detach not supported";
+            return false;
+        }
     }
 
     if (GetConnectionState() != ConnectionState::kCsDetached) {
@@ -1116,9 +1124,12 @@ bool atransport::Detach(std::string* error) {
     D("%s: detach", serial.c_str());
     fdevent_check_looper();
 
-    if (!is_libusb_enabled()) {
-        *error = "attach/detach only implemented for libusb backend";
-        return false;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!connection_->SupportsDetach()) {
+            *error = "attach/detach not supported!";
+            return false;
+        }
     }
 
     if (GetConnectionState() == ConnectionState::kCsDetached) {

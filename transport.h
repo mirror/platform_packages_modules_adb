@@ -124,6 +124,8 @@ struct Connection {
     // Stop, and reset the device if it's a USB connection.
     virtual void Reset();
 
+    virtual bool SupportsDetach() { return false; }
+
     virtual bool Attach(std::string* error) {
         *error = "transport type doesn't support attach";
         return false;
@@ -182,7 +184,16 @@ struct BlockingConnectionAdapter : public Connection {
 
     virtual void Reset() override final;
 
+    bool SupportsDetach() override { return false; }
+
   private:
+    // In detached mode:
+    // - The read and write threads are not running.
+    // - Exclusive resources of `underlying_` are released to allow other connections to use them.
+    std::atomic<bool> detached_ = false;
+
+    void HandleError(const std::string& reason);
+
     void StartReadThread() REQUIRES(mutex_);
     bool started_ GUARDED_BY(mutex_) = false;
     bool stopped_ GUARDED_BY(mutex_) = false;
