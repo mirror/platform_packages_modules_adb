@@ -58,6 +58,7 @@
 #if ADB_HOST
 #include <google/protobuf/text_format.h>
 #include "adb_host.pb.h"
+#include "client/detach.h"
 #include "client/usb.h"
 #endif
 
@@ -294,6 +295,10 @@ std::string Connection::Serial() const {
     return transport_ ? transport_->serial_name() : "<unknown>";
 }
 
+#if ADB_HOST
+
+#endif
+
 BlockingConnectionAdapter::BlockingConnectionAdapter(std::unique_ptr<BlockingConnection> connection)
     : underlying_(std::move(connection)) {}
 
@@ -303,6 +308,7 @@ BlockingConnectionAdapter::~BlockingConnectionAdapter() {
 }
 
 bool BlockingConnectionAdapter::Start() {
+    VLOG(TRANSPORT) << "BlockingConnectionAdapter::Start()";
     std::lock_guard<std::mutex> lock(mutex_);
     if (started_) {
         LOG(FATAL) << "BlockingConnectionAdapter(" << Serial() << "): started multiple times";
@@ -582,6 +588,7 @@ void send_packet(apacket* p, atransport* t) {
 }
 
 void kick_transport(atransport* t, bool reset) {
+    VLOG(TRANSPORT) << "Kick " << t->serial << " reset=" << reset;
     std::lock_guard<std::recursive_mutex> lock(transport_lock);
     // As kick_transport() can be called from threads without guarantee that t is valid,
     // check if the transport is in transport_list first.
@@ -730,14 +737,6 @@ void update_transports() {
 
 #endif  // ADB_HOST
 
-#if ADB_HOST
-static bool usb_devices_start_detached() {
-    static const char* env = getenv("ADB_LIBUSB_START_DETACHED");
-    static bool result = env && strcmp("1", env) == 0;
-    return is_libusb_enabled() && result;
-}
-#endif
-
 static void fdevent_unregister_transport(atransport* t) {
     VLOG(TRANSPORT) << "unregistering transport: " << t->serial;
 
@@ -762,7 +761,8 @@ static void fdevent_register_transport(atransport* t) {
         t->connection()->SetTransport(t);
 
 #if ADB_HOST
-        if (t->type == kTransportUsb && usb_devices_start_detached()) {
+        auto c = t->connection();
+        if (t->type == kTransportUsb && Detach::start_detached(c->Serial(), c->SupportsDetach())) {
             VLOG(TRANSPORT) << "Force-detaching transport:" << t->serial;
             t->SetConnectionState(kCsDetached);
         }
@@ -1089,9 +1089,12 @@ bool atransport::Attach(std::string* error) {
     D("%s: attach", serial.c_str());
     fdevent_check_looper();
 
-    if (!is_libusb_enabled()) {
-        *error = "attach/detach only implemented for libusb backend";
-        return false;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!connection_->SupportsDetach()) {
+            *error = "attach/detach not supported";
+            return false;
+        }
     }
 
     if (GetConnectionState() != ConnectionState::kCsDetached) {
@@ -1116,9 +1119,12 @@ bool atransport::Detach(std::string* error) {
     D("%s: detach", serial.c_str());
     fdevent_check_looper();
 
-    if (!is_libusb_enabled()) {
-        *error = "attach/detach only implemented for libusb backend";
-        return false;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!connection_->SupportsDetach()) {
+            *error = "attach/detach not supported!";
+            return false;
+        }
     }
 
     if (GetConnectionState() == ConnectionState::kCsDetached) {

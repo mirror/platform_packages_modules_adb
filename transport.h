@@ -124,6 +124,8 @@ struct Connection {
     // Stop, and reset the device if it's a USB connection.
     virtual void Reset();
 
+    virtual bool SupportsDetach() { return false; }
+
     virtual bool Attach(std::string* error) {
         *error = "transport type doesn't support attach";
         return false;
@@ -181,6 +183,8 @@ struct BlockingConnectionAdapter : public Connection {
     virtual bool DoTlsHandshake(RSA* key, std::string* auth_key) override final;
 
     virtual void Reset() override final;
+
+    bool SupportsDetach() override { return false; }
 
   private:
     void StartReadThread() REQUIRES(mutex_);
