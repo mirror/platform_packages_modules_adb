@@ -167,6 +167,9 @@ struct BlockingConnection {
 
     // Terminate a connection, and reset it.
     virtual void Reset() = 0;
+
+    virtual uint64_t NegotiatedSpeedMbps() { return 0; }
+    virtual uint64_t MaxSpeedMbps() { return 0; }
 };
 
 struct BlockingConnectionAdapter : public Connection {
@@ -181,6 +184,9 @@ struct BlockingConnectionAdapter : public Connection {
     virtual bool DoTlsHandshake(RSA* key, std::string* auth_key) override final;
 
     virtual void Reset() override final;
+
+    virtual uint64_t NegotiatedSpeedMbps() { return underlying_->NegotiatedSpeedMbps(); }
+    virtual uint64_t MaxSpeedMbps() { return underlying_->MaxSpeedMbps(); }
 
   private:
     void StartReadThread() REQUIRES(mutex_);
