@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca7f82a2_529e3763",
+        "filename": "test_device.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 1893,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-31T13:57:15Z",
+      "side": 1,
+      "message": "(it it worth having a function for this \"backquote\" incantation?)",
+      "range": {
+        "startLine": 1893,
+        "startChar": 13,
+        "endLine": 1893,
+        "endChar": 85
+      },
+      "revId": "7484b7afca0fcdd606d7176bdc2c0c31a6eed0ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0b82bf5_d8314837",
+        "filename": "transport.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-31T13:57:15Z",
+      "side": 1,
+      "message": "missing closing )",
+      "range": {
+        "startLine": 74,
+        "startChar": 53,
+        "endLine": 74,
+        "endChar": 54
+      },
+      "revId": "7484b7afca0fcdd606d7176bdc2c0c31a6eed0ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c828ea8_69da8307",
+        "filename": "transport.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-31T13:57:15Z",
+      "side": 1,
+      "message": "transports",
+      "range": {
+        "startLine": 75,
+        "startChar": 28,
+        "endLine": 75,
+        "endChar": 37
+      },
+      "revId": "7484b7afca0fcdd606d7176bdc2c0c31a6eed0ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd374878_313e7806",
+        "filename": "transport.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-10-31T13:57:15Z",
+      "side": 1,
+      "message": "staged",
+      "range": {
+        "startLine": 75,
+        "startChar": 42,
+        "endLine": 75,
+        "endChar": 49
+      },
+      "revId": "7484b7afca0fcdd606d7176bdc2c0c31a6eed0ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
