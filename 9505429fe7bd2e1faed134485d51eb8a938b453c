@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35e37ead_3fb3cfd8",
+        "filename": "client/adb_install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-05T20:02:24Z",
+      "side": 1,
+      "message": "Add a comment so we know there are v4 signature.\n\n```\nandroid::base::EndsWithIgnoreCase(file, \".idsig\")) { // v4signature\n```\n\nAny idea what `fsv_sig` is btw? We could add a comment for that too. And `dm` is `baseline/startup profile` right?",
+      "range": {
+        "startLine": 543,
+        "startChar": 54,
+        "endLine": 543,
+        "endChar": 59
+      },
+      "revId": "9505429fe7bd2e1faed134485d51eb8a938b453c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
