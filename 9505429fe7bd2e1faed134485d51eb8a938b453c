@@ -46,6 +46,30 @@
       },
       "revId": "9505429fe7bd2e1faed134485d51eb8a938b453c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc44f088_9da5e454",
+        "filename": "client/adb_install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2024-11-05T20:11:14Z",
+      "side": 1,
+      "message": "added it where I know exactly what the file is",
+      "parentUuid": "e92b5c2b_3d07d082",
+      "range": {
+        "startLine": 543,
+        "startChar": 54,
+        "endLine": 543,
+        "endChar": 59
+      },
+      "revId": "9505429fe7bd2e1faed134485d51eb8a938b453c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
