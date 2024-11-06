@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eb18d3a_273d9804",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-11-06T13:34:46Z",
+      "side": 1,
+      "message": "did you measure throughput before and after?",
+      "revId": "eaa0ead33cecc7313d60fb0665946ab0454259ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb15906d_a5fcd512",
+        "filename": "adb.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-11-06T13:34:46Z",
+      "side": 1,
+      "message": "return std::to_string(cmd)?",
+      "revId": "eaa0ead33cecc7313d60fb0665946ab0454259ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "036f39a7_1ae94d90",
+        "filename": "adb.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-11-06T13:34:46Z",
+      "side": 1,
+      "message": "and here?\n\n(either that, or delete the default and rely on the \"oops, you changed the enum but forgot to change a switch\" compiler error. which is probably okay for this internal-only state, but not a good idea for the other \"we get this off the wire\" state!)",
+      "revId": "eaa0ead33cecc7313d60fb0665946ab0454259ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11b7333d_8eda8bad",
+        "filename": "apacket_reader.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-11-06T13:34:46Z",
+      "side": 1,
+      "message": "#pragma once",
+      "revId": "eaa0ead33cecc7313d60fb0665946ab0454259ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a87eacd_8ee6229a",
+        "filename": "apacket_reader.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-11-06T13:34:46Z",
+      "side": 1,
+      "message": "you mean the opposite, right? \"each part of the apacket being in a separate Block\"?",
+      "range": {
+        "startLine": 23,
+        "startChar": 64,
+        "endLine": 23,
+        "endChar": 96
+      },
+      "revId": "eaa0ead33cecc7313d60fb0665946ab0454259ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23bd2877_c374e058",
+        "filename": "daemon/usb.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-11-06T13:34:46Z",
+      "side": 1,
+      "message": "(here\u0027s an example that skips the default...)",
+      "revId": "eaa0ead33cecc7313d60fb0665946ab0454259ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8b2a28a_8da92257",
+        "filename": "types.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-11-06T13:34:46Z",
+      "side": 1,
+      "message": "attribute",
+      "range": {
+        "startLine": 34,
+        "startChar": 23,
+        "endLine": 34,
+        "endChar": 33
+      },
+      "revId": "eaa0ead33cecc7313d60fb0665946ab0454259ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20a5ab39_5d008479",
+        "filename": "types.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-11-06T13:34:46Z",
+      "side": 1,
+      "message": "copying",
+      "range": {
+        "startLine": 34,
+        "startChar": 70,
+        "endLine": 34,
+        "endChar": 74
+      },
+      "revId": "eaa0ead33cecc7313d60fb0665946ab0454259ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
