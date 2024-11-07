@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fce7e9b5_037d8a69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-07T19:43:21Z",
+      "side": 1,
+      "message": "We push 10% faster now.\n\n```\nBEFORE:\n$ adb push ~/files /data/local/tmp\n3890 files pushed, 0 skipped. 236.9 MB/s (77,171,966,810 bytes in 310.644s)\n$ adb push ~/files /data/local/tmp\n3890 files pushed, 0 skipped. 236.7 MB/s (77,171,966,810 bytes in 310.903s)\nadb push ~/files /data/local/tmp\n3890 files pushed, 0 skipped. 236.7 MB/s (77,171,966,810 bytes in 310.984s)\n\nAFTER:\n$ adb push ~/files /data/local/tmp\n3890 files pushed, 0 skipped. 257.3 MB/s (77,171,966,810 bytes in 286.031s)\n$ adb push ~/files /data/local/tmp\n3890 files pushed, 0 skipped. 255.9 MB/s (77,171,966,810 bytes in 287.655s)\n$ adb push ~/files /data/local/tmp\n3890 files pushed, 0 skipped. 257.4 MB/s (77,171,966,810 bytes in 285.871s)\n```\nThe difference likely comes from `IOVector.coalesce` which used to be called every time. Which means copy up to 1MiB every time. APacketReader uses a std::move (see \"Zero-copy\" line) most of the time (when there is no merge detected). There is actually a TODO from 2018 about it. `// TODO: Make apacket contain an IOVector so we don\u0027t have to coalesce.`.",
+      "parentUuid": "1eb18d3a_273d9804",
+      "revId": "eaa0ead33cecc7313d60fb0665946ab0454259ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb15906d_a5fcd512",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-11-06T13:34:46Z",
       "side": 1,
       "message": "return std::to_string(cmd)?",
+      "revId": "eaa0ead33cecc7313d60fb0665946ab0454259ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83cdf3ca_521e7796",
+        "filename": "adb.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-07T19:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb15906d_a5fcd512",
       "revId": "eaa0ead33cecc7313d60fb0665946ab0454259ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf26c964_654b894a",
+        "filename": "adb.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-07T19:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "036f39a7_1ae94d90",
+      "revId": "eaa0ead33cecc7313d60fb0665946ab0454259ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11b7333d_8eda8bad",
@@ -69,6 +123,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fece76aa_18a8c2c8",
+        "filename": "apacket_reader.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-07T19:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11b7333d_8eda8bad",
+      "revId": "eaa0ead33cecc7313d60fb0665946ab0454259ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a87eacd_8ee6229a",
@@ -82,6 +154,30 @@
       "writtenOn": "2024-11-06T13:34:46Z",
       "side": 1,
       "message": "you mean the opposite, right? \"each part of the apacket being in a separate Block\"?",
+      "range": {
+        "startLine": 23,
+        "startChar": 64,
+        "endLine": 23,
+        "endChar": 96
+      },
+      "revId": "eaa0ead33cecc7313d60fb0665946ab0454259ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10692ddb_3c3461f5",
+        "filename": "apacket_reader.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-07T19:43:21Z",
+      "side": 1,
+      "message": "Sorry, that was terrible phrasing.",
+      "parentUuid": "1a87eacd_8ee6229a",
       "range": {
         "startLine": 23,
         "startChar": 64,
@@ -145,6 +241,54 @@
       "writtenOn": "2024-11-06T13:34:46Z",
       "side": 1,
       "message": "copying",
+      "range": {
+        "startLine": 34,
+        "startChar": 70,
+        "endLine": 34,
+        "endChar": 74
+      },
+      "revId": "eaa0ead33cecc7313d60fb0665946ab0454259ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b63c75ab_59bd323a",
+        "filename": "types.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-07T19:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8b2a28a_8da92257",
+      "range": {
+        "startLine": 34,
+        "startChar": 23,
+        "endLine": 34,
+        "endChar": 33
+      },
+      "revId": "eaa0ead33cecc7313d60fb0665946ab0454259ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acb54ef3_883c371d",
+        "filename": "types.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-07T19:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20a5ab39_5d008479",
       "range": {
         "startLine": 34,
         "startChar": 70,
