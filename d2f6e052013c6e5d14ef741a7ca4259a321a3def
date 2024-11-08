@@ -34,6 +34,23 @@
       "parentUuid": "64115259_94943908",
       "revId": "d2f6e052013c6e5d14ef741a7ca4259a321a3def",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "238cb4be_6fa29d8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-08T00:59:33Z",
+      "side": 1,
+      "message": "I tried to repro locally the error I orginally got (on Macos) but I can\u0027t. Do you have anybody on your side with a Mac to confirm this is working?",
+      "revId": "d2f6e052013c6e5d14ef741a7ca4259a321a3def",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
