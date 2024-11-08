@@ -51,6 +51,24 @@
       "message": "I tried to repro locally the error I orginally got (on Macos) but I can\u0027t. Do you have anybody on your side with a Mac to confirm this is working?",
       "revId": "d2f6e052013c6e5d14ef741a7ca4259a321a3def",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a745a7e8_d68445e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-08T01:03:53Z",
+      "side": 1,
+      "message": "Of course 10s after I poster this message, I managed to repro. Transfering a 10GiB file ends up locking the device. It seems easier to replicate with a pull disabling compression.\n\n```\nadb push -Z ~/Desktop/10GB_file /data/local/tmp\n```",
+      "parentUuid": "238cb4be_6fa29d8a",
+      "revId": "d2f6e052013c6e5d14ef741a7ca4259a321a3def",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
