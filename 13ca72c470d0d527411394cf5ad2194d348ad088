@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d66d50c7_ff91b009",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64eb216a_6fb0d798",
+      "range": {
+        "startLine": 5,
+        "startChar": 104,
+        "endLine": 5,
+        "endChar": 107
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57b0260b_78a8e611",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-12T17:29:05Z",
       "side": 1,
       "message": "ZLPs are",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f10cb5a_b0b74594",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57b0260b_78a8e611",
       "range": {
         "startLine": 7,
         "startChar": 5,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2984ec50_7f1f8f78",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4758bea9_20e917ec",
+      "range": {
+        "startLine": 13,
+        "startChar": 38,
+        "endLine": 13,
+        "endChar": 39
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6508b72c_7b8d3998",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-11-12T17:29:05Z",
       "side": 1,
       "message": "pair",
+      "range": {
+        "startLine": 27,
+        "startChar": 52,
+        "endLine": 27,
+        "endChar": 53
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d47d526d_9551d215",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6508b72c_7b8d3998",
       "range": {
         "startLine": 27,
         "startChar": 52,
@@ -139,6 +235,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ecd6197_fd8793ad",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "432d4747_afe02a58",
+      "range": {
+        "startLine": 28,
+        "startChar": 65,
+        "endLine": 28,
+        "endChar": 71
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bec9b654_01638488",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f001efce_06186150",
+      "range": {
+        "startLine": 28,
+        "startChar": 100,
+        "endLine": 28,
+        "endChar": 106
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b496b84d_894ac428",
@@ -185,6 +329,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e63bc20_421d8dc5",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21793f82_439f74ab",
+      "range": {
+        "startLine": 32,
+        "startChar": 38,
+        "endLine": 32,
+        "endChar": 48
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7766991_c10e5ff0",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "In 2012 `USBDEVFS_CAP_NO_PACKET_SIZE_LIM` capability flag was introduced in 3.3 to lift requirement to check `MAX_USBFS_BUFFER_SIZE` macro. I updated the document.",
+      "parentUuid": "b496b84d_894ac428",
+      "range": {
+        "startLine": 32,
+        "startChar": 68,
+        "endLine": 32,
+        "endChar": 71
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da1c3f8e_f4cc1a5e",
@@ -198,6 +390,30 @@
       "writtenOn": "2024-11-12T17:29:05Z",
       "side": 1,
       "message": "what part of USB? why not?",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 13
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1baa6738_9bbf5c53",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "My understanding is that the limit is the size of the endpoint buffer.",
+      "parentUuid": "da1c3f8e_f4cc1a5e",
       "range": {
         "startLine": 33,
         "startChar": 6,
@@ -231,6 +447,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6677b257_aaeefdee",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b086006f_040d0894",
+      "range": {
+        "startLine": 34,
+        "startChar": 54,
+        "endLine": 34,
+        "endChar": 58
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afb8f55d_1b047331",
@@ -248,6 +488,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c67053d4_b9c11245",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Yes. Added \"equal to\"",
+      "parentUuid": "afb8f55d_1b047331",
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52c6fd39_a92f75eb",
@@ -261,6 +519,30 @@
       "writtenOn": "2024-11-12T17:29:05Z",
       "side": 1,
       "message": "one",
+      "range": {
+        "startLine": 54,
+        "startChar": 72,
+        "endLine": 54,
+        "endChar": 73
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a6fb462_3cd86432",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52c6fd39_a92f75eb",
       "range": {
         "startLine": 54,
         "startChar": 72,
@@ -294,6 +576,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "452837c8_3bbb22f6",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c8d9066_624a820c",
+      "range": {
+        "startLine": 60,
+        "startChar": 72,
+        "endLine": 60,
+        "endChar": 84
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d548afe7_128d17c6",
@@ -307,6 +613,24 @@
       "writtenOn": "2024-11-12T17:29:05Z",
       "side": 1,
       "message": "should this go at the top then, as a TL;DR: \"there is no USB mechanism that lets a sender announce the size of a transfer, so our protocol uses zero length packets to mark the boundaries\"?",
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daf57b4f_6aaf3161",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d548afe7_128d17c6",
       "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -334,6 +658,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5978ea99_a030ca6c",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "801b86e9_f3411101",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 9
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d8e486e_3dfe44b9",
@@ -351,6 +699,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "284d120e_2a1b7004",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Exactly. I added a note below the list to clarify the meaning of short-packet.",
+      "parentUuid": "6d8e486e_3dfe44b9",
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24b2a36e_b8c4d441",
@@ -364,6 +730,30 @@
       "writtenOn": "2024-11-12T17:29:05Z",
       "side": 1,
       "message": "For a USB3 bulk pipe,",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 29
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8790c0e3_9832f422",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24b2a36e_b8c4d441",
       "range": {
         "startLine": 75,
         "startChar": 0,
@@ -397,6 +787,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "607976bb_9c520384",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3377afcb_48a9b2b4",
+      "range": {
+        "startLine": 78,
+        "startChar": 55,
+        "endLine": 78,
+        "endChar": 57
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1ab9555_cf398814",
@@ -410,6 +824,30 @@
       "writtenOn": "2024-11-12T17:29:05Z",
       "side": 1,
       "message": "calls whatever callback the",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 12
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d79fe4b_4740a387",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1ab9555_cf398814",
       "range": {
         "startLine": 87,
         "startChar": 4,
@@ -466,6 +904,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d62058ce_d54a7e3c",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fe4a6ee_d3673b7f",
+      "range": {
+        "startLine": 93,
+        "startChar": 58,
+        "endLine": 93,
+        "endChar": 60
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0745b3e4_34cd7c1a",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2386488e_0392bb48",
+      "range": {
+        "startLine": 93,
+        "startChar": 68,
+        "endLine": 93,
+        "endChar": 72
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c505f57c_eb8615dc",
@@ -489,6 +975,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f9ba3ef_ab021319",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c505f57c_eb8615dc",
+      "range": {
+        "startLine": 102,
+        "startChar": 68,
+        "endLine": 102,
+        "endChar": 69
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "326515f6_a31f4381",
@@ -502,6 +1012,30 @@
       "writtenOn": "2024-11-12T17:29:05Z",
       "side": 1,
       "message": "byte",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 5
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b112152f_23034bf7",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "326515f6_a31f4381",
       "range": {
         "startLine": 103,
         "startChar": 0,
@@ -558,6 +1092,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7f658f5_cb4f8f28",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03934b4f_ac42eb51",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 8
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff095e04_3e352be6",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3617534_16b80b18",
+      "range": {
+        "startLine": 110,
+        "startChar": 61,
+        "endLine": 110,
+        "endChar": 65
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d522f3de_f1331144",
@@ -571,6 +1153,30 @@
       "writtenOn": "2024-11-12T17:29:05Z",
       "side": 1,
       "message": "need",
+      "range": {
+        "startLine": 123,
+        "startChar": 31,
+        "endLine": 123,
+        "endChar": 36
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff412786_bc71d4f5",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d522f3de_f1331144",
       "range": {
         "startLine": 123,
         "startChar": 31,
@@ -604,6 +1210,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "902db28b_43a9f738",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3a65625_5abf00d1",
+      "range": {
+        "startLine": 132,
+        "startChar": 32,
+        "endLine": 132,
+        "endChar": 33
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a8f9234_ba21fa0f",
@@ -617,6 +1247,30 @@
       "writtenOn": "2024-11-12T17:29:05Z",
       "side": 1,
       "message": "knows",
+      "range": {
+        "startLine": 133,
+        "startChar": 71,
+        "endLine": 133,
+        "endChar": 75
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dae03d9_75ce5a1b",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a8f9234_ba21fa0f",
       "range": {
         "startLine": 133,
         "startChar": 71,
@@ -673,6 +1327,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aa3d90f_06bad345",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75b9661c_8980f979",
+      "range": {
+        "startLine": 134,
+        "startChar": 74,
+        "endLine": 134,
+        "endChar": 79
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d96d162_96a809ba",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9ec911d_a9be9ffb",
+      "range": {
+        "startLine": 134,
+        "startChar": 51,
+        "endLine": 134,
+        "endChar": 53
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddcb065d_cb8efb33",
@@ -719,6 +1421,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d9e1cd2_ce5cc8db",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddcb065d_cb8efb33",
+      "range": {
+        "startLine": 135,
+        "startChar": 44,
+        "endLine": 135,
+        "endChar": 49
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "810618fb_2642cf42",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d87c6568_5bf59d46",
+      "range": {
+        "startLine": 135,
+        "startChar": 6,
+        "endLine": 135,
+        "endChar": 13
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2665222c_1f2579a7",
@@ -732,6 +1482,30 @@
       "writtenOn": "2024-11-12T17:29:05Z",
       "side": 1,
       "message": "(maybe \"extracted\" here too, just to drive that point home?)",
+      "range": {
+        "startLine": 136,
+        "startChar": 9,
+        "endLine": 136,
+        "endChar": 17
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b1193a4_c3a76b94",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2665222c_1f2579a7",
       "range": {
         "startLine": 136,
         "startChar": 9,
@@ -765,6 +1539,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4474ea45_1503ddfb",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "1x would kill perf because of the many round-trips requested with 1KiB. I elaborated on it in the doc.",
+      "parentUuid": "e5b263c9_6ab2b325",
+      "range": {
+        "startLine": 141,
+        "startChar": 18,
+        "endLine": 141,
+        "endChar": 26
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fffed14_37c78aee",
@@ -778,6 +1576,30 @@
       "writtenOn": "2024-11-12T17:29:05Z",
       "side": 1,
       "message": "a",
+      "range": {
+        "startLine": 146,
+        "startChar": 74,
+        "endLine": 146,
+        "endChar": 76
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a8df77f_249221c1",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fffed14_37c78aee",
       "range": {
         "startLine": 146,
         "startChar": 74,
@@ -811,6 +1633,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e6ca4bc_6e51d2a2",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57666312_16f55a65",
+      "range": {
+        "startLine": 162,
+        "startChar": 23,
+        "endLine": 162,
+        "endChar": 32
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b881dd7b_a8b9724f",
@@ -824,6 +1670,30 @@
       "writtenOn": "2024-11-12T17:29:05Z",
       "side": 1,
       "message": "bytes, no?\n\n(in which case \"are still ... bytes unused\")",
+      "range": {
+        "startLine": 163,
+        "startChar": 21,
+        "endLine": 163,
+        "endChar": 28
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "587f0732_32abcd2a",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b881dd7b_a8b9724f",
       "range": {
         "startLine": 163,
         "startChar": 21,
@@ -880,6 +1750,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d95f6f71_46acf2ab",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03cd3d9d_5da98334",
+      "range": {
+        "startLine": 164,
+        "startChar": 21,
+        "endLine": 164,
+        "endChar": 25
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a018088_9ef12b88",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08002526_08d96171",
+      "range": {
+        "startLine": 164,
+        "startChar": 7,
+        "endLine": 164,
+        "endChar": 17
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82b7db5d_aabee273",
@@ -893,6 +1811,30 @@
       "writtenOn": "2024-11-12T17:29:05Z",
       "side": 1,
       "message": "requests",
+      "range": {
+        "startLine": 204,
+        "startChar": 28,
+        "endLine": 204,
+        "endChar": 35
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d645b5f8_7f204448",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82b7db5d_aabee273",
       "range": {
         "startLine": 204,
         "startChar": 28,
@@ -926,6 +1868,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb0fb45f_1fb4bf27",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f9cbdf2_0774d382",
+      "range": {
+        "startLine": 206,
+        "startChar": 63,
+        "endLine": 206,
+        "endChar": 64
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87904769_b4cc8197",
@@ -939,6 +1905,30 @@
       "writtenOn": "2024-11-12T17:29:05Z",
       "side": 1,
       "message": "ZLPs",
+      "range": {
+        "startLine": 220,
+        "startChar": 34,
+        "endLine": 220,
+        "endChar": 38
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "207b6e7f_10f4400f",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87904769_b4cc8197",
       "range": {
         "startLine": 220,
         "startChar": 34,
@@ -995,6 +1985,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6dd10ab_996edea8",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "580fc31b_2ff2a547",
+      "range": {
+        "startLine": 221,
+        "startChar": 33,
+        "endLine": 221,
+        "endChar": 38
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44ea2d6d_aeffcbb9",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Yes. I changed the section name below so reader can see right away this is explained.",
+      "parentUuid": "174a938d_62767265",
+      "range": {
+        "startLine": 221,
+        "startChar": 69,
+        "endLine": 221,
+        "endChar": 82
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1b69b90_92d09f65",
@@ -1008,6 +2046,30 @@
       "writtenOn": "2024-11-12T17:29:05Z",
       "side": 1,
       "message": "\"layer\"?",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 6
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16474a5c_cc4ee8c8",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1b69b90_92d09f65",
       "range": {
         "startLine": 224,
         "startChar": 0,
@@ -1035,6 +2097,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b988c54_ec994259",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Reformatted to show full commands (generate randon file and push with compression disabled).",
+      "parentUuid": "7bc81ffd_1749f737",
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4877f6bb_1ab4f002",
@@ -1052,6 +2132,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "846b88cd_0fb26a63",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4877f6bb_1ab4f002",
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd2eece4_7b7f2718",
@@ -1065,6 +2163,30 @@
       "writtenOn": "2024-11-12T17:29:05Z",
       "side": 1,
       "message": "later",
+      "range": {
+        "startLine": 230,
+        "startChar": 79,
+        "endLine": 230,
+        "endChar": 83
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f26cb817_3670c643",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd2eece4_7b7f2718",
       "range": {
         "startLine": 230,
         "startChar": 79,
@@ -1098,6 +2220,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "666523ed_0d896fb6",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "I wanted to point out that it is almost normal to fail to repro because the issue requires a lot of condition to complete. But that seems more confusing than having nothing. Deleted.",
+      "parentUuid": "36eb8b08_719e7056",
+      "range": {
+        "startLine": 230,
+        "startChar": 85,
+        "endLine": 231,
+        "endChar": 21
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55d12a30_c970fe76",
@@ -1111,6 +2257,30 @@
       "writtenOn": "2024-11-12T17:29:05Z",
       "side": 1,
       "message": "of a size that\u0027s a multiple of",
+      "range": {
+        "startLine": 235,
+        "startChar": 10,
+        "endLine": 235,
+        "endChar": 26
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2164f04_31d0db9b",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55d12a30_c970fe76",
       "range": {
         "startLine": 235,
         "startChar": 10,
@@ -1144,6 +2314,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbadae73_21026f5b",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "If you asked, likely not :P ! Deleted.",
+      "parentUuid": "9fc29a4b_bf4a440e",
+      "range": {
+        "startLine": 236,
+        "startChar": 41,
+        "endLine": 237,
+        "endChar": 53
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70c308c6_41c9c9a4",
@@ -1157,6 +2351,30 @@
       "writtenOn": "2024-11-12T17:29:05Z",
       "side": 1,
       "message": "stalls",
+      "range": {
+        "startLine": 242,
+        "startChar": 87,
+        "endLine": 242,
+        "endChar": 97
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b17d92ba_5fc7ae95",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70c308c6_41c9c9a4",
       "range": {
         "startLine": 242,
         "startChar": 87,
@@ -1190,6 +2408,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ac7d9da_0421c4f3",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4226016_523b2572",
+      "range": {
+        "startLine": 243,
+        "startChar": 24,
+        "endLine": 243,
+        "endChar": 28
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55230426_c7eb385b",
@@ -1203,6 +2445,30 @@
       "writtenOn": "2024-11-12T17:29:05Z",
       "side": 1,
       "message": "an",
+      "range": {
+        "startLine": 245,
+        "startChar": 41,
+        "endLine": 245,
+        "endChar": 42
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6ab927f_53876594",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55230426_c7eb385b",
       "range": {
         "startLine": 245,
         "startChar": 41,
@@ -1236,6 +2502,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4cbbd36_2e1131ca",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbd4b435_04e01a63",
+      "range": {
+        "startLine": 248,
+        "startChar": 30,
+        "endLine": 248,
+        "endChar": 36
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ddc359b_bafb6ea5",
@@ -1249,6 +2539,30 @@
       "writtenOn": "2024-11-12T17:29:05Z",
       "side": 1,
       "message": "by whom?\n\nmaybe just delete \"This error is called merged packet because \"?",
+      "range": {
+        "startLine": 260,
+        "startChar": 14,
+        "endLine": 260,
+        "endChar": 20
+      },
+      "revId": "13ca72c470d0d527411394cf5ad2194d348ad088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4ebcdaf_786c8e14",
+        "filename": "docs/dev/zero_length_packet.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-11-14T16:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ddc359b_bafb6ea5",
       "range": {
         "startLine": 260,
         "startChar": 14,
