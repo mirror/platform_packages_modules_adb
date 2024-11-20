@@ -22,6 +22,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <algorithm>
+#include <ranges>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -250,22 +251,38 @@ static int install_app_streamed(int argc, const char** argv, bool use_fastdeploy
 static int install_app_legacy(int argc, const char** argv, bool use_fastdeploy) {
     printf("Performing Push Install\n");
 
-    // Find last APK argument.
-    // All other arguments passed through verbatim.
-    int last_apk = -1;
+    std::vector<int> apks;
     for (int i = argc - 1; i >= 0; i--) {
         if (android::base::EndsWithIgnoreCase(argv[i], ".apex")) {
             error_exit("APEX packages are only compatible with Streamed Install");
         }
         if (android::base::EndsWithIgnoreCase(argv[i], ".apk")) {
-            last_apk = i;
-            break;
+            apks.push_back(i);
         }
     }
 
-    if (last_apk == -1) error_exit("need APK file on command line");
+    //    for(auto& apk_index: std::ranges::reverse_view(apks)) {
+    //        fprintf(stderr, "FAB    %s\n", argv[apk_index]);
+    //    }
+
+    if (apks.empty()) {
+        error_exit("need APK file on command line");
+    }
+
+    if (apks.size() > 1) {
+        fprintf(stderr, "Error: Multiple apks detected in command arguments:\n");
+        for (auto& apk_index : std::ranges::reverse_view(apks)) {
+            fprintf(stderr, "    %s\n", argv[apk_index]);
+        }
+        fprintf(stderr,
+                "To install multiple apps, each made of a single apk, use command "
+                "'install-multi-package'.\n");
+        fprintf(stderr, "To install an app made of several aks, use command 'install-multiple'.\n");
+        return -1;
+    }
 
     int result = -1;
+    int last_apk = apks[0];
     std::vector<const char*> apk_file = {argv[last_apk]};
     std::string apk_dest = "/data/local/tmp/" + android::base::Basename(argv[last_apk]);
     argv[last_apk] = apk_dest.c_str(); /* destination name, not source location */
