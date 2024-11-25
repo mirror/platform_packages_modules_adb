@@ -417,6 +417,9 @@ struct LibusbConnection : public Connection {
             }
 
             const libusb_interface_descriptor& interface_desc = interface.altsetting[0];
+            if (device_desc->idVendor == 0x18D1 && device_desc->idProduct == 0x506D)
+                goto omit_next_step;
+
             if (!is_adb_interface(interface_desc.bInterfaceClass, interface_desc.bInterfaceSubClass,
                                   interface_desc.bInterfaceProtocol)) {
                 VLOG(USB) << "skipping non-adb interface at " << device_address_ << " (interface "
@@ -424,6 +427,7 @@ struct LibusbConnection : public Connection {
                 continue;
             }
 
+omit_next_step:
             if (interface.num_altsetting != 1) {
                 // Assume that interfaces with alternate settings aren't adb interfaces.
                 // TODO: Is this assumption valid?
