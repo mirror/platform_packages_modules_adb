@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65a79999_abc4cd11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1881538
+      },
+      "writtenOn": "2024-11-27T15:54:26Z",
+      "side": 1,
+      "message": "Switch to libusb\u0027s sync API fixes error with memory exhaustion.\n\nI have a scripts which does push/pull of files. Then it compares if file sha is the same after push/pull. Here is result of the script\u0027s 45 iterations:\n```\nIteration 45\nRandom file size : 4838129664 B (4614 MB)\nOrig sha1 : 622c1474ce4a99b5a56ce23d2ba4602d29927a2a\nPull sha1 : 622c1474ce4a99b5a56ce23d2ba4602d29927a2a\nSHA check OK\nPush rate : 104 MB/s\nPull rate : 125 MB/s\n--------------------------------\nMax/min push rate 160/84 MB/s\nMax/min pull rate 163/101 MB/s\nTotal 169565 MB (165 GB) pushed\nTotal iterations 45\n--------------------------------\n```",
+      "revId": "8fe1141c21d7ac70211c48c3189966487556625d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
