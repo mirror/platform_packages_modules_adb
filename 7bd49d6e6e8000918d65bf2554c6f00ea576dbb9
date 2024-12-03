@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ea48de5_b5cc3fc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1076798
+      },
+      "writtenOn": "2024-12-03T03:17:46Z",
+      "side": 1,
+      "message": "FWIW: I implemented the async API as an attempt to sidestep deadlock issues :-)\n\nIIRC, the main problem with the old synchronous API that I ran into was that the reader thread was always in a libusb_bulk_transfer with locks held, and there were scenarios where we could deadlock ourselves upon device disconnection if another thread held the libusb lock (I think this happened on very fast temporary disconnect/reconnects, e.g. if something outside of adb issued a device reset)\n\nWith the async API, in theory we can avoid holding any locks inside of libusb while blocking.",
+      "revId": "7bd49d6e6e8000918d65bf2554c6f00ea576dbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
