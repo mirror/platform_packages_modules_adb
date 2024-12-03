@@ -16,6 +16,24 @@
       "message": "FWIW: I implemented the async API as an attempt to sidestep deadlock issues :-)\n\nIIRC, the main problem with the old synchronous API that I ran into was that the reader thread was always in a libusb_bulk_transfer with locks held, and there were scenarios where we could deadlock ourselves upon device disconnection if another thread held the libusb lock (I think this happened on very fast temporary disconnect/reconnects, e.g. if something outside of adb issued a device reset)\n\nWith the async API, in theory we can avoid holding any locks inside of libusb while blocking.",
       "revId": "7bd49d6e6e8000918d65bf2554c6f00ea576dbb9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40432ba0_86838ec9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-12-03T17:21:13Z",
+      "side": 1,
+      "message": "The problem of using the async API (beside saturating usbcore on Linux) is that it is a complicated, error-prone design. The many edge cases require stuff like `MaybeCleanUp` or [this is rather messy](https://cs.android.com/android/platform/superproject/+/android14-qpr3-release:packages/modules/adb/client/usb_libusb.cpp;l\u003d641?q\u003dusb_libusb). We still have reports of `use-after-free`, `double-free`, and crashes which are difficult to replicate and solve. To this day, we still have many developers still putting `ADB_LIBUSB\u003d0` in their .rc.\n\nIn comparison, we have the `BlockingConnectionAdapter`/sync API which, as far as I know, is rock-solid. It has a proven track record and I am more confident we can fix the deadlock issues you mention than making the async API approach stable.\n\nDo you have more details about the issue you mention? If a reset occurs on a device, I would expect the call to `libusb_bulk_transfer` to return with an error. If you don\u0027t have more details, perhaps you remember tests that you ran locally to repro the issue?",
+      "parentUuid": "4ea48de5_b5cc3fc6",
+      "revId": "7bd49d6e6e8000918d65bf2554c6f00ea576dbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
