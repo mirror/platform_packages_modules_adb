@@ -34,6 +34,24 @@
       "parentUuid": "4ea48de5_b5cc3fc6",
       "revId": "7bd49d6e6e8000918d65bf2554c6f00ea576dbb9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0597dabc_1c1cbcf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1076798
+      },
+      "writtenOn": "2024-12-04T20:17:35Z",
+      "side": 1,
+      "message": "Try checking http://b/186595076? The commit message from the reimplementation commit:\n\n    Reimplement libusb client in terms of the nonblocking API.\n\n    We were never able to switch over to libusb with the previous\n    implementation, because of deadlocks that happened when reads and\n    writes were dispatched simultaneously from different threads.\n    \n    Switch over to using libusb\u0027s asynchronous API, which maps cleanly\n    onto the \"new\" nonblocking interface for connections.\n\n    Bug: http://b/186595076",
+      "parentUuid": "40432ba0_86838ec9",
+      "revId": "7bd49d6e6e8000918d65bf2554c6f00ea576dbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
