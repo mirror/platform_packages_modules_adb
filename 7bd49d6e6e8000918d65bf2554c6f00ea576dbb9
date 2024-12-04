@@ -52,6 +52,24 @@
       "parentUuid": "40432ba0_86838ec9",
       "revId": "7bd49d6e6e8000918d65bf2554c6f00ea576dbb9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88f03a23_20f1abb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1076798
+      },
+      "writtenOn": "2024-12-04T20:18:51Z",
+      "side": 1,
+      "message": "(which makes that sound even worse, and unavoidable with BlockingConnectionAdapter)",
+      "parentUuid": "0597dabc_1c1cbcf6",
+      "revId": "7bd49d6e6e8000918d65bf2554c6f00ea576dbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
