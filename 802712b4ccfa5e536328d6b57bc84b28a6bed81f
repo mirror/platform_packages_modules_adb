@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1a73464_7908340d",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2024-12-05T22:15:55Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this still be necessary given that the module sets `host_supported: true` (via `host_adbd_supported` default)?",
+      "parentUuid": "aa82d3e1_bffebb2e",
+      "range": {
+        "startLine": 833,
+        "startChar": 0,
+        "endLine": 834,
+        "endChar": 18
+      },
+      "revId": "802712b4ccfa5e536328d6b57bc84b28a6bed81f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1cb678c3_92a76672",
         "filename": "Android.bp",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2024-12-05T20:12:18Z",
       "side": 1,
       "message": "You can remove this exclude now. Also, I think we can move `libadb_pairing_auth` and `libadb_pairing_connection` from the defaults module to the main adbd module, and then remove their excludes as well.",
+      "revId": "802712b4ccfa5e536328d6b57bc84b28a6bed81f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c8eb32d_3a087e1c",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2024-12-05T22:15:55Z",
+      "side": 1,
+      "message": "Done. Regarding `libadb_pairing_auth` and `libadb_pairing_connection` I think this line was unnecessary in the first place as this is [already being done](https://cs.android.com/android/platform/superproject/main/+/main:packages/modules/adb/Android.bp;l\u003d202;drc\u003d4af6e4ff6ff587b344236c30cb3d6765cb1de6be) (this default is included in L794).",
+      "parentUuid": "1cb678c3_92a76672",
       "revId": "802712b4ccfa5e536328d6b57bc84b28a6bed81f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
