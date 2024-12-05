@@ -70,6 +70,24 @@
       "parentUuid": "0597dabc_1c1cbcf6",
       "revId": "7bd49d6e6e8000918d65bf2554c6f00ea576dbb9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7637a087_9faa9199",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-12-05T18:46:21Z",
+      "side": 1,
+      "message": "I am unable to reproduce the issue you described.\n\n```\ndeadlocks that happened when reads and\nwrites were dispatched simultaneously from different threads.\n```\n\nI have setup four scripts, two pulling 10GiB forever and two pushing 10GiB forever. They have been running all morning without a deadlock using this CL. Perhaps libusb fixed the problem in the meantime? Another explanation for the lack of repro is that the previous implementation had additional locks and was using the async API while this implementation is using the sync API.",
+      "parentUuid": "88f03a23_20f1abb2",
+      "revId": "7bd49d6e6e8000918d65bf2554c6f00ea576dbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
