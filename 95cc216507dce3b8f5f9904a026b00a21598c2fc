@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "878ae29b_021ca402",
+        "filename": "docs/dev/how_adbd_starts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-12-16T23:34:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9b23a87_d2230776",
+      "range": {
+        "startLine": 4,
+        "startChar": 11,
+        "endLine": 4,
+        "endChar": 26
+      },
+      "revId": "95cc216507dce3b8f5f9904a026b00a21598c2fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87fe76f3_7f57a7b3",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-10T22:09:44Z",
       "side": 1,
       "message": "is this a useful/important distinction? or do you just want to say \"init continually checks for these conditions to be fulfilled, and will start adbd whenever that happens\"?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 68
+      },
+      "revId": "95cc216507dce3b8f5f9904a026b00a21598c2fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e5e823c_2e94cd40",
+        "filename": "docs/dev/how_adbd_starts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-12-16T23:34:32Z",
+      "side": 1,
+      "message": "I think the distinction is important because `init` does not monitor these conditions. In the second case, there is a chain of events that lead to `ctl.start adbd`.",
+      "parentUuid": "87fe76f3_7f57a7b3",
       "range": {
         "startLine": 8,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fed0a071_e4fe84f1",
+        "filename": "docs/dev/how_adbd_starts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-12-16T23:34:32Z",
+      "side": 1,
+      "message": "Yes I do. My (perhaps naive) hope is that it will prevent broken links in case of refactors.",
+      "parentUuid": "a1e29de3_7220788e",
+      "range": {
+        "startLine": 17,
+        "startChar": 140,
+        "endLine": 17,
+        "endChar": 184
+      },
+      "revId": "95cc216507dce3b8f5f9904a026b00a21598c2fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbefda42_34e37627",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-12-10T22:09:44Z",
       "side": 1,
       "message": "this isn\u0027t exactly true, is it? this just fulfills one of the preconditions...",
+      "range": {
+        "startLine": 23,
+        "startChar": 190,
+        "endLine": 23,
+        "endChar": 213
+      },
+      "revId": "95cc216507dce3b8f5f9904a026b00a21598c2fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b16f57ba_85c11e70",
+        "filename": "docs/dev/how_adbd_starts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-12-16T23:34:32Z",
+      "side": 1,
+      "message": "It is true as far as I undertand the code.\n\nThe assumption that `init.usb.rc` makes is that if this property is set, it was from develope mode (which was enabled). And it would be really bizarre to disable developer mode after that.",
+      "parentUuid": "fbefda42_34e37627",
       "range": {
         "startLine": 23,
         "startChar": 190,
@@ -110,6 +206,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cf153a8_b00f61bc",
+        "filename": "docs/dev/how_adbd_starts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-12-16T23:34:32Z",
+      "side": 1,
+      "message": "Indeed. I added a comment to clarify.",
+      "parentUuid": "8486dd0c_741622ab",
+      "revId": "95cc216507dce3b8f5f9904a026b00a21598c2fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4076361b_57493e39",
@@ -123,6 +237,30 @@
       "writtenOn": "2024-12-10T22:09:44Z",
       "side": 1,
       "message": "the user toggles",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 17
+      },
+      "revId": "95cc216507dce3b8f5f9904a026b00a21598c2fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82864c19_636a78c8",
+        "filename": "docs/dev/how_adbd_starts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-12-16T23:34:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4076361b_57493e39",
       "range": {
         "startLine": 28,
         "startChar": 6,
@@ -156,6 +294,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bce66cd_563eaf92",
+        "filename": "docs/dev/how_adbd_starts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-12-16T23:34:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a5712cc_3a9b7935",
+      "range": {
+        "startLine": 40,
+        "startChar": 30,
+        "endLine": 40,
+        "endChar": 35
+      },
+      "revId": "95cc216507dce3b8f5f9904a026b00a21598c2fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0205dd40_bb08c16e",
@@ -169,6 +331,30 @@
       "writtenOn": "2024-12-10T22:09:44Z",
       "side": 1,
       "message": "talks to the",
+      "range": {
+        "startLine": 63,
+        "startChar": 233,
+        "endLine": 63,
+        "endChar": 237
+      },
+      "revId": "95cc216507dce3b8f5f9904a026b00a21598c2fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9465aaf5_f7a8685f",
+        "filename": "docs/dev/how_adbd_starts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-12-16T23:34:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0205dd40_bb08c16e",
       "range": {
         "startLine": 63,
         "startChar": 233,
@@ -202,6 +388,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb081bd5_e92a2397",
+        "filename": "docs/dev/how_adbd_starts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-12-16T23:34:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55eaccb5_9883a813",
+      "range": {
+        "startLine": 65,
+        "startChar": 235,
+        "endLine": 65,
+        "endChar": 241
+      },
+      "revId": "95cc216507dce3b8f5f9904a026b00a21598c2fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38546f23_79f6e456",
@@ -215,6 +425,30 @@
       "writtenOn": "2024-12-10T22:09:44Z",
       "side": 1,
       "message": "isn\u0027t USBDeviceManager the one that does the notifying (from onAdbEnabled()), not the one notified?",
+      "range": {
+        "startLine": 69,
+        "startChar": 20,
+        "endLine": 69,
+        "endChar": 53
+      },
+      "revId": "95cc216507dce3b8f5f9904a026b00a21598c2fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d161ef45_8843d077",
+        "filename": "docs/dev/how_adbd_starts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-12-16T23:34:32Z",
+      "side": 1,
+      "message": "If I read the code correctly, `ADBService` calls `onAdbEnabled` on `AdbTransport`, this sends `MSG_ENABLE_ADB` here https://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/services/usb/java/com/android/server/usb/UsbDeviceManager.java;l\u003d1249;drc\u003db4d6320e2ae398b36f0aaafb2ecd83609d2d99af;bpv\u003d1;bpt\u003d1. \n\nSo `USBDeviceManager` is notified from `AdbService`. Right?",
+      "parentUuid": "38546f23_79f6e456",
       "range": {
         "startLine": 69,
         "startChar": 20,
@@ -244,6 +478,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9d90495_c388381d",
+        "filename": "docs/dev/how_adbd_starts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-12-16T23:34:32Z",
+      "side": 1,
+      "message": "I am not sure what you mean.",
+      "parentUuid": "eb1e02d4_b872c085",
+      "revId": "95cc216507dce3b8f5f9904a026b00a21598c2fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b67a5adf_0ab567e6",
         "filename": "docs/dev/how_adbd_starts.md",
         "patchSetId": 3
@@ -255,6 +507,30 @@
       "writtenOn": "2024-12-10T22:09:44Z",
       "side": 1,
       "message": "that\u0027s just weird :-)",
+      "range": {
+        "startLine": 82,
+        "startChar": 73,
+        "endLine": 82,
+        "endChar": 95
+      },
+      "revId": "95cc216507dce3b8f5f9904a026b00a21598c2fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09de2ae2_25732984",
+        "filename": "docs/dev/how_adbd_starts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-12-16T23:34:32Z",
+      "side": 1,
+      "message": "Straight down disgusting :) ! Fixed! Can\u0027t believe you also read the URL. I am afraid to ask if you also clicked on each of them.",
+      "parentUuid": "b67a5adf_0ab567e6",
       "range": {
         "startLine": 82,
         "startChar": 73,
@@ -288,6 +564,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "224c7b53_e4eeb6b6",
+        "filename": "docs/dev/how_adbd_starts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-12-16T23:34:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6aca67f7_f53d6f64",
+      "range": {
+        "startLine": 85,
+        "startChar": 29,
+        "endLine": 85,
+        "endChar": 37
+      },
+      "revId": "95cc216507dce3b8f5f9904a026b00a21598c2fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad3041db_49072aef",
@@ -301,6 +601,30 @@
       "writtenOn": "2024-12-10T22:09:44Z",
       "side": 1,
       "message": "possible values",
+      "range": {
+        "startLine": 86,
+        "startChar": 297,
+        "endLine": 86,
+        "endChar": 312
+      },
+      "revId": "95cc216507dce3b8f5f9904a026b00a21598c2fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "467a4f0b_e6722e7d",
+        "filename": "docs/dev/how_adbd_starts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-12-16T23:34:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad3041db_49072aef",
       "range": {
         "startLine": 86,
         "startChar": 297,
