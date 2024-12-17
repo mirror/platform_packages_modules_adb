@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "916dc9b8_a21753b7",
+        "filename": "docs/dev/how_adbd_starts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-12-17T18:13:46Z",
+      "side": 1,
+      "message": "i think my point is \"say that\" :-) ... make your point, rather than have a list of stuff and expect people to guess the distinction you\u0027re trying to make.\n\npersonally i\u0027d still probably argue that 1 is no different from 2. i\u0027d probably just have something like:\n\"\"\"\ninit itself doesn\u0027t have any special knowledge about adbd.\neverything it needs to know comes from the various .rc files (telling it what to do when various properties are set) and the processes that set those properties.\n\"\"\"\n?",
+      "parentUuid": "4e5e823c_2e94cd40",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 68
+      },
+      "revId": "95cc216507dce3b8f5f9904a026b00a21598c2fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1e29de3_7220788e",
         "filename": "docs/dev/how_adbd_starts.md",
         "patchSetId": 3
@@ -144,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee6d9635_966c62d3",
+        "filename": "docs/dev/how_adbd_starts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-12-17T18:13:46Z",
+      "side": 1,
+      "message": "(yeah, i don\u0027t have a strong opinion either way, but the opposite argument also holds: \"having links to the current code makes it much easier to spot when your docs are out of date\"... usually when it makes sense to link to a specific revision, it makes sense to actually include the except in a ``` block.)",
+      "parentUuid": "fed0a071_e4fe84f1",
+      "range": {
+        "startLine": 17,
+        "startChar": 140,
+        "endLine": 17,
+        "endChar": 184
+      },
+      "revId": "95cc216507dce3b8f5f9904a026b00a21598c2fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fbefda42_34e37627",
         "filename": "docs/dev/how_adbd_starts.md",
         "patchSetId": 3
@@ -179,6 +227,30 @@
       "side": 1,
       "message": "It is true as far as I undertand the code.\n\nThe assumption that `init.usb.rc` makes is that if this property is set, it was from develope mode (which was enabled). And it would be really bizarre to disable developer mode after that.",
       "parentUuid": "fbefda42_34e37627",
+      "range": {
+        "startLine": 23,
+        "startChar": 190,
+        "endLine": 23,
+        "endChar": 213
+      },
+      "revId": "95cc216507dce3b8f5f9904a026b00a21598c2fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3eec0b6_4703e6ba",
+        "filename": "docs/dev/how_adbd_starts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-12-17T18:13:46Z",
+      "side": 1,
+      "message": "iirc the point i was trying to make is that \"start\" is ambiguous here. what you actually mean is \"run `start adbd`\".\n\n(but my point may have been that there are a _load_ of rules in that file, and this is just one of the rules that may fire... i don\u0027t actually know why we have different product ids for adb based on whether there\u0027s also audio available etc.)",
+      "parentUuid": "b16f57ba_85c11e70",
       "range": {
         "startLine": 23,
         "startChar": 190,
@@ -490,6 +562,24 @@
       "side": 1,
       "message": "I am not sure what you mean.",
       "parentUuid": "eb1e02d4_b872c085",
+      "revId": "95cc216507dce3b8f5f9904a026b00a21598c2fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d41e00bf_f25da745",
+        "filename": "docs/dev/how_adbd_starts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-12-17T18:13:46Z",
+      "side": 1,
+      "message": "L67\u0027s \"The USB stack is notified...\" seems less helpful than this section\u0027s description of exactly what happens. so either make it clearer on L67 that we\u0027re about to explain what we mean by that, or just drop L67 completely and assume people will read on?",
+      "parentUuid": "b9d90495_c388381d",
       "revId": "95cc216507dce3b8f5f9904a026b00a21598c2fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
