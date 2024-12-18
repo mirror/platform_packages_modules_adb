@@ -302,30 +302,74 @@ CloseProcess:
     if (debuggable || profileable) app_process_list_updated();
 }
 
+static bool is_process_in_freezer(const ProcessInfo& info) {
+    std::string path =
+            std::format("/sys/fs/cgroup/uid_{}/pid_{}/cgroup.freeze", info.uid, info.pid);
+    VLOG(JDWP) << std::format("Checking if pid {} is frozen at '{}'", info.pid, path);
+
+    int fd = adb_open(path.c_str(), O_RDONLY);
+    if (fd == -1) {
+        return false;
+    }
+
+    char content = '\0';
+    ssize_t bytes_read = adb_read(fd, &content, sizeof(content));
+    adb_close(fd);
+
+    if (bytes_read != 1) {
+        return false;
+    }
+
+    bool is_frozen = content == '1';
+    if (is_frozen) {
+        LOG(WARNING) << std::format("According to '{}', pid {} is frozen", path, info.pid);
+    }
+    return is_frozen;
+}
+
+static unique_fd send_socket_to_process(JdwpProcess& proc) {
+    // Process in the cached apps freezer don't get scheduled.
+    // Returning a socket will hang the debugger and leak a fd until the app is taken
+    // out of the freezer. Fail instead.
+    if (is_process_in_freezer(proc.process)) {
+        ProcessInfo& info = proc.process;
+        LOG(WARNING) << std::format("Process {} ({}) is frozen. Denying JDWP connection", info.pid,
+                                    info.process_name);
+        return unique_fd{};
+    }
+
+    int fds[2];
+    if (adb_socketpair(fds) < 0) {
+        LOG(WARNING) << std::format("{}: socket pair creation failed: {}", __FUNCTION__,
+                                    strerror(errno));
+        return unique_fd{};
+    }
+
+    VLOG(JDWP) << std::format("socketpair: ({},{})", fds[0], fds[1]);
+    proc.out_fds.emplace_back(fds[1]);
+    if (proc.out_fds.size() == 1) {
+        fdevent_add(proc.fde, FDE_WRITE);
+    }
+
+    return unique_fd{fds[0]};
+}
+
 unique_fd create_jdwp_connection_fd(int pid) {
-    D("looking for pid %d in JDWP process list", pid);
+    VLOG(JDWP) << std::format("looking for pid {} in JDWP process list", pid);
 
     for (auto& proc : _jdwp_list) {
         // Don't allow JDWP connection to a non-debuggable process.
-        if (!proc->process.debuggable) continue;
-        if (proc->process.pid == static_cast<uint64_t>(pid)) {
-            int fds[2];
-
-            if (adb_socketpair(fds) < 0) {
-                D("%s: socket pair creation failed: %s", __FUNCTION__, strerror(errno));
-                return unique_fd{};
-            }
-            D("socketpair: (%d,%d)", fds[0], fds[1]);
-
-            proc->out_fds.emplace_back(fds[1]);
-            if (proc->out_fds.size() == 1) {
-                fdevent_add(proc->fde, FDE_WRITE);
-            }
-
-            return unique_fd{fds[0]};
+        if (!proc->process.debuggable) {
+            continue;
         }
+
+        if (proc->process.pid != static_cast<uint64_t>(pid)) {
+            continue;
+        }
+
+        send_socket_to_process(*proc);
     }
-    D("search failed !!");
+    LOG(WARNING) << std::format("search for pid {} failed !!", pid);
     return unique_fd{};
 }
 
