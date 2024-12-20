@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c177fd97_9ea9d075",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1229339
+      },
+      "writtenOn": "2024-12-20T23:02:30Z",
+      "side": 1,
+      "message": "For reference, Clang decides not to mangle `wmain` in `ItaniumMangleContextImpl::shouldMangleCXXName`:\n\nhttps://github.com/llvm/llvm-project/blob/llvmorg-19.1.6/clang/lib/AST/ItaniumMangle.cpp#L751-L761\n\nhttps://github.com/llvm/llvm-project/blob/llvmorg-19.1.6/clang/lib/AST/Decl.cpp#L3323-L3330",
+      "revId": "0e1749ad8d981f81c77711096b01a8a632879115",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
