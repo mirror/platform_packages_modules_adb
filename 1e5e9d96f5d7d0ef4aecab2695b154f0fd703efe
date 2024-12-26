@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3930ec8a_42d22f6b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-12-26T19:30:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "235c0abb_67f3e9d0",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 56
+      },
+      "revId": "1e5e9d96f5d7d0ef4aecab2695b154f0fd703efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a84ef57f_80eb20b2",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bed6d075_8a22c646",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2024-12-26T19:30:15Z",
+      "side": 1,
+      "message": "This bug report is gorgeous and made my life so much easier. Thank you :) !\n\nMicro-nit: Next time, use the public component so external developers can see it.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 14
+      },
+      "revId": "f57e56cd2d1415dcc346682e9e55b79c7501a222",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
