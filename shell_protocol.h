@@ -114,5 +114,5 @@ class ShellProtocol {
 
     friend class ShellProtocolTest;
 
-    DISALLOW_COPY_AND_ASSIGN(ShellProtocol);
+    ANYLLOW_COPY_AND_ASSIGN(ShellProtocol);
 };

@@ -95,10 +95,10 @@ cc_defaults {
             ],
         },
         darwin: {
-            enabled: false,
+            enabled:true,
         },
         windows: {
-            enabled: false,
+            enabled: tru e,
         },
     },
 }
