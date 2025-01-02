@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbac9d3e_0db2d892",
+        "filename": "docs/dev/how_adbd_starts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-01-02T21:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "916dc9b8_a21753b7",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 68
+      },
+      "revId": "95cc216507dce3b8f5f9904a026b00a21598c2fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1e29de3_7220788e",
@@ -190,6 +214,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fc0fb8d_47b54892",
+        "filename": "docs/dev/how_adbd_starts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-01-02T21:25:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ee6d9635_966c62d3",
+      "range": {
+        "startLine": 17,
+        "startChar": 140,
+        "endLine": 17,
+        "endChar": 184
+      },
+      "revId": "95cc216507dce3b8f5f9904a026b00a21598c2fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbefda42_34e37627",
@@ -251,6 +299,30 @@
       "side": 1,
       "message": "iirc the point i was trying to make is that \"start\" is ambiguous here. what you actually mean is \"run `start adbd`\".\n\n(but my point may have been that there are a _load_ of rules in that file, and this is just one of the rules that may fire... i don\u0027t actually know why we have different product ids for adb based on whether there\u0027s also audio available etc.)",
       "parentUuid": "b16f57ba_85c11e70",
+      "range": {
+        "startLine": 23,
+        "startChar": 190,
+        "endLine": 23,
+        "endChar": 213
+      },
+      "revId": "95cc216507dce3b8f5f9904a026b00a21598c2fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9bc3c60_3bd1de25",
+        "filename": "docs/dev/how_adbd_starts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-01-02T21:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3eec0b6_4703e6ba",
       "range": {
         "startLine": 23,
         "startChar": 190,
@@ -580,6 +652,24 @@
       "side": 1,
       "message": "L67\u0027s \"The USB stack is notified...\" seems less helpful than this section\u0027s description of exactly what happens. so either make it clearer on L67 that we\u0027re about to explain what we mean by that, or just drop L67 completely and assume people will read on?",
       "parentUuid": "b9d90495_c388381d",
+      "revId": "95cc216507dce3b8f5f9904a026b00a21598c2fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30af49f9_4591b1b6",
+        "filename": "docs/dev/how_adbd_starts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-01-02T21:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d41e00bf_f25da745",
       "revId": "95cc216507dce3b8f5f9904a026b00a21598c2fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

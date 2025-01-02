@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1735d7e_29360a28",
+        "filename": "docs/dev/how_adbd_starts.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-01-02T21:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79182492_738f2581",
+      "revId": "47aa2efdd05dc57ae9d24c74631804e05f51b552",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bd17630_85b89eca",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-12-17T18:13:46Z",
       "side": 1,
       "message": "the user",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 10
+      },
+      "revId": "47aa2efdd05dc57ae9d24c74631804e05f51b552",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb66db21_9ca42fb9",
+        "filename": "docs/dev/how_adbd_starts.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-01-02T21:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bd17630_85b89eca",
       "range": {
         "startLine": 28,
         "startChar": 6,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65264706_6f3d6a6f",
+        "filename": "docs/dev/how_adbd_starts.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-01-02T21:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ad4feab_1604da7b",
+      "range": {
+        "startLine": 31,
+        "startChar": 53,
+        "endLine": 31,
+        "endChar": 77
+      },
+      "revId": "47aa2efdd05dc57ae9d24c74631804e05f51b552",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ff6bf07_aeda3acb",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-12-17T18:13:46Z",
       "side": 1,
       "message": "i think i\u0027d explicitly call out that this is equivalent to the .rc files\u0027 `start adbd` or `stop adbd`.",
+      "range": {
+        "startLine": 65,
+        "startChar": 307,
+        "endLine": 65,
+        "endChar": 308
+      },
+      "revId": "47aa2efdd05dc57ae9d24c74631804e05f51b552",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "853ba9d1_00b40557",
+        "filename": "docs/dev/how_adbd_starts.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-01-02T21:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ff6bf07_aeda3acb",
       "range": {
         "startLine": 65,
         "startChar": 307,
