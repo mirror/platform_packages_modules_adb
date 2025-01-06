@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78e6ee0e_b3199cdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-01-06T19:21:18Z",
+      "side": 1,
+      "message": "Does it mean we don\u0027t have auto-format on upload anymore (I have no idea what these parameters are used for).",
+      "revId": "0a61e4522369d0898d8f1b50bb74b0a632ef8cd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
