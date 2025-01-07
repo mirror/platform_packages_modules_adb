@@ -294,7 +294,13 @@ struct LibusbConnection : public Connection {
         read->active = true;
         int rc = libusb_submit_transfer(read->transfer);
         if (rc != 0) {
-            LOG(ERROR) << "libusb_submit_transfer failed: " << libusb_strerror(rc);
+            std::string msg =
+                    StringPrintf("libusb_submit_transfer failed: %s", libusb_error_name(rc));
+            LOG(ERROR) << msg;
+            read->active = false;
+            if (!detached_) {
+                OnError(msg);
+            }
         }
     }
 
