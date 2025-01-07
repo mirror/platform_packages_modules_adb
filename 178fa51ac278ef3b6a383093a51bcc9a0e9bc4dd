@@ -16,6 +16,23 @@
       "message": "Please take a look.",
       "revId": "178fa51ac278ef3b6a383093a51bcc9a0e9bc4dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8e22704_b8b0ad11",
+        "filename": "client/usb_libusb.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-01-07T21:49:15Z",
+      "side": 1,
+      "message": "same issue with writes?",
+      "revId": "178fa51ac278ef3b6a383093a51bcc9a0e9bc4dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
