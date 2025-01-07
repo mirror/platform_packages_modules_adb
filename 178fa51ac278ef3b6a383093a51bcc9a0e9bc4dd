@@ -33,6 +33,24 @@
       "message": "same issue with writes?",
       "revId": "178fa51ac278ef3b6a383093a51bcc9a0e9bc4dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98fad89c_c9e660df",
+        "filename": "client/usb_libusb.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1414836
+      },
+      "writtenOn": "2025-01-07T22:04:08Z",
+      "side": 1,
+      "message": "Yes, writes fail to submit, too. When device is disconnected while being actively written to (e.g. while running \"adb install\"), I see errors in SubmitWrite (from line 326) along with an error from SubmitRead. Since calling OnError once per connection is sufficient, I decided to make minimal changes that would fix initial issue and not add error reporting to write side.\n\nWhen LibusbConnection is established, there is always active \"chain\" of read transfers (we submit a read for next header or payload right in the handler for previous one), and the code in *_read_cb already handles errors, calling OnError when appropriate. This is why it should be sufficient for connection as a whole to only handle read errors and not care too much for writes (aside from logging them).",
+      "parentUuid": "b8e22704_b8b0ad11",
+      "revId": "178fa51ac278ef3b6a383093a51bcc9a0e9bc4dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
