@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47e8cfe7_b28983c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1881538
+      },
+      "writtenOn": "2025-01-15T00:40:16Z",
+      "side": 1,
+      "message": "Fabien, Elliott,\n\nWhat would you say to temporarily land this [workaround/fix](https://android-review.googlesource.com/c/platform/packages/modules/adb/+/3278598) for push failures until this change is reviewed and landed ?\n\nThanks,\nŁukasz",
+      "revId": "e2f06015d404d7c27fb65d31da3ad3a07462afe5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
