@@ -16,6 +16,137 @@
       "message": "Fabien, Elliott,\n\nWhat would you say to temporarily land this [workaround/fix](https://android-review.googlesource.com/c/platform/packages/modules/adb/+/3278598) for push failures until this change is reviewed and landed ?\n\nThanks,\nŁukasz",
       "revId": "e2f06015d404d7c27fb65d31da3ad3a07462afe5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0da0fde2_7b56ff7f",
+        "filename": "client/detach.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-01-15T17:48:48Z",
+      "side": 1,
+      "message": "...other than having this be an object so you\u0027re calling attached_devices.Add()/Remove() at the call sites.",
+      "revId": "e2f06015d404d7c27fb65d31da3ad3a07462afe5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e62d609d_e184a682",
+        "filename": "client/detach.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-01-15T17:48:48Z",
+      "side": 1,
+      "message": "should_start_detached() would make it clearer this is a getter.",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 19
+      },
+      "revId": "e2f06015d404d7c27fb65d31da3ad3a07462afe5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "612169b8_caf1a419",
+        "filename": "client/detach.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-01-15T17:48:48Z",
+      "side": 1,
+      "message": "this seems a bit weird? if the caller knows, why is it telling us to repeat this back to it? (especially with the hard-coded true caller.)",
+      "revId": "e2f06015d404d7c27fb65d31da3ad3a07462afe5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "864d49c2_d76f867b",
+        "filename": "client/detach.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-01-15T17:48:48Z",
+      "side": 1,
+      "message": "this is a weird name, though i don\u0027t really have a better one to hand...",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 16
+      },
+      "revId": "e2f06015d404d7c27fb65d31da3ad3a07462afe5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "089c2e61_06c85283",
+        "filename": "client/usb_libusb_device.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-01-15T17:48:48Z",
+      "side": 1,
+      "message": "is there a reason to do this here, rather than ensure `serial_` is never empty?",
+      "revId": "e2f06015d404d7c27fb65d31da3ad3a07462afe5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "911abd58_49f652c1",
+        "filename": "client/usb_libusb_hotplug.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-01-15T17:48:48Z",
+      "side": 1,
+      "message": "why not just import all of them, like in the other file?",
+      "revId": "e2f06015d404d7c27fb65d31da3ad3a07462afe5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b53d6bf2_efeacd4a",
+        "filename": "client/usb_libusb_hotplug.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-01-15T17:48:48Z",
+      "side": 1,
+      "message": "if you\u0027re sticking this in a namespace, just Init()?",
+      "revId": "e2f06015d404d7c27fb65d31da3ad3a07462afe5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
