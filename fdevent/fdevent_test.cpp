@@ -261,12 +261,12 @@ TEST_F(FdeventTest, timeout) {
                 } else if (rc == 1) {
                     event = TimeoutEvent::read;
                 } else {
-                    FAIL() << "unexpected read() result: " << rc;
+                    abort();
                 }
             } else if ((events & FDE_TIMEOUT)) {
                 event = TimeoutEvent::timeout;
             } else {
-                FAIL() << "unexpected events: " << events;
+                abort();
             }
 
             CHECK_EQ(fde, test->fde);

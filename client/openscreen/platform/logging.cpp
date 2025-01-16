@@ -47,8 +47,7 @@ void LogWithLevel(LogLevel level, const char* file, int line, std::stringstream 
 }
 
 [[noreturn]] void Break() {
-    LOG(FATAL) << "openscreen Break() called";
-    abort(); // LOG(FATAL) isn't [[noreturn]].
+    std::abort();
 }
 
 }  // namespace openscreen
