@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "676aeae9_bea7d4b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-01-17T16:44:46Z",
+      "side": 1,
+      "message": "(but, yes, \"this cl is already too large\".)",
+      "revId": "105f347de40f18c2308d788d8db3488d120daf2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
