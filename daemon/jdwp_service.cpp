@@ -36,6 +36,7 @@
 #include <adbconnection/server.h>
 #include <android-base/cmsg.h>
 #include <android-base/unique_fd.h>
+#include <processgroup/processgroup.h>
 
 #include "adb.h"
 #include "adb_io.h"
@@ -306,8 +307,15 @@ CloseProcess:
 }
 
 static bool is_process_in_freezer(const ProcessInfo& info) {
-    std::string path =
-            std::format("/sys/fs/cgroup/apps/uid_{}/pid_{}/cgroup.freeze", info.uid, info.pid);
+    // std::string path =
+    //         std::format("/sys/fs/cgroup/apps/uid_{}/pid_{}/cgroup.freeze", info.uid, info.pid);
+
+    std::string path;
+    if (!CgroupGetAttributePathForProcess("FreezerState", info.uid, info.pid, path)) {
+        VLOG(JDWP) << "Unable to read freezer state for uid: " << info.uid << " pid: " << info.pid;
+        return false;
+    }
+
     VLOG(JDWP) << std::format("Checking if pid {} is frozen at '{}'", info.pid, path);
 
     int fd = adb_open(path.c_str(), O_RDONLY);
