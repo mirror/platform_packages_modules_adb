@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a77b8bb8_ef870192",
+        "filename": "daemon/jdwp_service.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-01-18T00:04:36Z",
+      "side": 1,
+      "message": "I tried that but there is a carriage return in the \"file\" (we don\u0027t get \"1\", we get \"1\\n\". Using android::base is way better though.",
+      "parentUuid": "77742a6b_43f35400",
+      "range": {
+        "startLine": 317,
+        "startChar": 4,
+        "endLine": 330,
+        "endChar": 5
+      },
+      "revId": "f456b15e692ff274b4c84260cabbf91b23c868e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "720a65ef_6728262a",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-01-17T15:42:51Z",
       "side": 1,
       "message": "did you get the wrong type here? there\u0027s no way a pid doesn\u0027t fit in a uint64!",
+      "revId": "f456b15e692ff274b4c84260cabbf91b23c868e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d09f40bc_492d3ce1",
+        "filename": "daemon/jdwp_service.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-01-18T00:04:36Z",
+      "side": 1,
+      "message": "Yes, wrong type. I made the mistake when I designed `ProcessInfo`, I should have made the `pid` field an `int` but I made it a `uint64_t` thinking it would be more future proof.",
+      "parentUuid": "720a65ef_6728262a",
       "revId": "f456b15e692ff274b4c84260cabbf91b23c868e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
