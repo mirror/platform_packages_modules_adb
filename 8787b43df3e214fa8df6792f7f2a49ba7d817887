@@ -16,6 +16,23 @@
       "message": "Please remove \"WIP:\" prefix from commit title",
       "revId": "8787b43df3e214fa8df6792f7f2a49ba7d817887",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b967d3d2_c9bf1f90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-01-21T16:51:25Z",
+      "side": 1,
+      "message": "yeah, fix the commit message before submitting, but otherwise lgtm.",
+      "revId": "8787b43df3e214fa8df6792f7f2a49ba7d817887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
