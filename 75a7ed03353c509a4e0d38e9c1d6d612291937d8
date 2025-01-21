@@ -46,6 +46,30 @@
       },
       "revId": "75a7ed03353c509a4e0d38e9c1d6d612291937d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4464cdca_4f7aba75",
+        "filename": "daemon/jdwp_service.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-01-21T21:19:02Z",
+      "side": 1,
+      "message": "eh, \"welcome to the kernel not providing proper interfaces\". we have plenty of other code doing this kind of thing already. (typically folks only call Trim() if they plan on re-outputting the string, not just for a comparison.)",
+      "parentUuid": "8d97ff02_ea632473",
+      "range": {
+        "startLine": 325,
+        "startChar": 4,
+        "endLine": 330,
+        "endChar": 36
+      },
+      "revId": "75a7ed03353c509a4e0d38e9c1d6d612291937d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
