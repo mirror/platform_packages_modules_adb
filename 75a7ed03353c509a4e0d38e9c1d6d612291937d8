@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "673aa0fe_01613f37",
+        "filename": "daemon/jdwp_service.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-01-21T15:44:33Z",
+      "side": 1,
+      "message": "`bool is_frozen \u003d (content \u003d\u003d \"1\\n\");`?",
+      "range": {
+        "startLine": 325,
+        "startChar": 4,
+        "endLine": 330,
+        "endChar": 36
+      },
+      "revId": "75a7ed03353c509a4e0d38e9c1d6d612291937d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
