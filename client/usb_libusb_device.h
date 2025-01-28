@@ -66,6 +66,10 @@ struct LibUsbDevice {
     // with (this also makes sure this is an Android device).
     bool IsInitialized() const;
 
+    uint64_t GetSessionId() const;
+
+    static uint64_t GenerateSessionId(libusb_device* device);
+
   private:
     // Make sure device is and Android device, retrieve OS address, retrieve Android serial.
     void Init();
@@ -103,4 +107,12 @@ struct LibUsbDevice {
     uint64_t max_speed_{};
 
     bool initialized_ = false;
+
+    // A session is started when a device is connected to a workstation. It
+    // end upon its disconnection.
+    // For in-house hotplug, we generate a unique identified based on device invariants vendor,
+    // product (adb vs mtp...), the USB port, and the address (the location in the USB chain). On
+    // Windows, the address is always incremented, even if the same device is unplugged and plugged
+    // immediately.
+    uint64_t session_id_;
 };
