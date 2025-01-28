@@ -71,6 +71,7 @@ bool LibUsbDevice::IsInitialized() const {
 
 void LibUsbDevice::Init() {
     initialized_ = OpenDeviceHandle();
+    session_id_ = GenerateSessionId(device_);
 }
 
 void LibUsbDevice::ReleaseInterface() {
@@ -509,4 +510,23 @@ uint64_t LibUsbDevice::MaxSpeedMbps() {
 
 uint64_t LibUsbDevice::NegotiatedSpeedMbps() {
     return negotiated_speed_;
+}
+
+uint64_t LibUsbDevice::GenerateSessionId(libusb_device* dev) {
+    libusb_device_descriptor desc;
+    auto result = libusb_get_device_descriptor(dev, &desc);
+    if (result != LIBUSB_SUCCESS) {
+        LOG(WARNING) << "Unable to retrieve device descriptor: " << libusb_error_name(result);
+        return 0;
+    }
+    uint64_t vendor = desc.idVendor;
+    uint64_t product = desc.idProduct;
+    uint64_t port = libusb_get_port_number(dev);
+    uint64_t address = libusb_get_device_address(dev);
+    uint64_t session_id = vendor << 32 | product << 16 | port << 8 | address;
+    return session_id;
+}
+
+uint64_t LibUsbDevice::GetSessionId() const {
+    return session_id_;
 }
