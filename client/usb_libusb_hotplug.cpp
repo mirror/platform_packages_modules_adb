@@ -20,6 +20,7 @@
 #include "adb_utils.h"
 #include "sysdeps.h"
 #include "usb_libusb.h"
+#include "usb_libusb_inhouse_hotplug.h"
 
 #if defined(__linux__)
 #include <sys/inotify.h>
@@ -95,7 +96,7 @@ static void device_disconnected(libusb_device* dev) {
                 connection->Stop();
                 VLOG(USB) << "libusb_hotplug: device disconnected: (Stop requested)";
                 if (connection->IsDetached() && connection->transport_ != nullptr) {
-                    connection->ReportErrorToTransport("Detached device has disconnected");
+                    connection->ReportError("Detached device has disconnected");
                 }
             } else {
                 VLOG(USB) << "libusb_hotplug: device disconnected: (Already destroyed)";
@@ -198,8 +199,8 @@ static void hotplug_thread() {
     }
 }
 
-static LIBUSB_CALL int hotplug_callback(libusb_context*, libusb_device* device,
-                                        libusb_hotplug_event event, void*) {
+LIBUSB_CALL int hotplug_callback(libusb_context*, libusb_device* device, libusb_hotplug_event event,
+                                 void*) {
     // We're called with the libusb lock taken. Call these on a separate thread outside of this
     // function so that the usb_handle mutex is always taken before the libusb mutex.
     static std::once_flag once;
@@ -214,6 +215,25 @@ static LIBUSB_CALL int hotplug_callback(libusb_context*, libusb_device* device,
 
 namespace libusb {
 
+// Register libusb hotplug callback. Fallback on inhouse hotplug system on systems
+// not supporting it (Windows).
+static void start_device_monitoring() {
+    if (libusb_has_capability(LIBUSB_CAP_HAS_HOTPLUG)) {
+        int rc = libusb_hotplug_register_callback(
+                nullptr,
+                static_cast<libusb_hotplug_event>(LIBUSB_HOTPLUG_EVENT_DEVICE_ARRIVED |
+                                                  LIBUSB_HOTPLUG_EVENT_DEVICE_LEFT),
+                LIBUSB_HOTPLUG_ENUMERATE, LIBUSB_HOTPLUG_MATCH_ANY, LIBUSB_HOTPLUG_MATCH_ANY,
+                LIBUSB_CLASS_PER_INTERFACE, hotplug_callback, nullptr, nullptr);
+
+        if (rc != LIBUSB_SUCCESS) {
+            LOG(FATAL) << "failed to register libusb hotplug callback";
+        }
+    } else {
+        inhouse_hotplug_start_monitoring();
+    }
+}
+
 void usb_init() {
     VLOG(USB) << "initializing libusb...";
     int rc = libusb_init(nullptr);
@@ -222,17 +242,7 @@ void usb_init() {
         return;
     }
 
-    // Register the hotplug callback.
-    rc = libusb_hotplug_register_callback(
-            nullptr,
-            static_cast<libusb_hotplug_event>(LIBUSB_HOTPLUG_EVENT_DEVICE_ARRIVED |
-                                              LIBUSB_HOTPLUG_EVENT_DEVICE_LEFT),
-            LIBUSB_HOTPLUG_ENUMERATE, LIBUSB_HOTPLUG_MATCH_ANY, LIBUSB_HOTPLUG_MATCH_ANY,
-            LIBUSB_CLASS_PER_INTERFACE, hotplug_callback, nullptr, nullptr);
-
-    if (rc != LIBUSB_SUCCESS) {
-        LOG(FATAL) << "failed to register libusb hotplug callback";
-    }
+    start_device_monitoring();
 
     // Spawn a thread for libusb_handle_events.
     std::thread([]() {
@@ -242,5 +252,4 @@ void usb_init() {
         }
     }).detach();
 }
-
 }  // namespace libusb
