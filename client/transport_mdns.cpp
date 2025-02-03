@@ -48,6 +48,7 @@
 #include "client/mdns_utils.h"
 #include "client/openscreen/mdns_service_watcher.h"
 #include "client/openscreen/platform/task_runner.h"
+#include "server/mdns_tracker.h"
 #include "fdevent/fdevent.h"
 #include "sysdeps.h"
 
@@ -132,6 +133,8 @@ void OnServiceReceiverResult(std::vector<std::reference_wrapper<const ServiceInf
         default:
             break;
     }
+    update_mdns_trackers();
+
 }
 
 std::optional<discovery::Config> GetConfigForAllInterfaces() {
@@ -289,6 +292,22 @@ std::string mdns_check() {
     }
 
     return "mdns daemon version [Openscreen discovery 0.0.0]";
+}
+
+std::vector<ServiceInfo> mdns_get_all_discovered_services() {
+    if (g_using_bonjour) {
+        LOG(WARNING) << "mdns_get_all_discovered_services not support on Bonjour backend";
+        return std::vector<ServiceInfo>{};
+    }
+
+    if (!g_state || g_state->receivers.empty()) {
+        LOG(WARNING) << "Uninitialized mdns backend";
+        return std::vector<ServiceInfo>{};
+    }
+
+
+
+
 }
 
 std::string mdns_list_discovered_services() {

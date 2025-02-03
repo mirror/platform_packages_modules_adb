@@ -1975,19 +1975,34 @@ int adb_commandline(int argc, const char** argv) {
             error_exit("failed to check server version: %s", error.c_str());
         }
 
-        std::string query = "host:mdns:";
         if (!strcmp(argv[0], "check")) {
-            if (argc != 1) error_exit("mdns %s doesn't take any arguments", argv[0]);
-            query += "check";
+            if (argc != 1) {
+                error_exit("mdns %s doesn't take any arguments", argv[0]);
+            }
+            return adb_query_command("host:mdns:check");
         } else if (!strcmp(argv[0], "services")) {
-            if (argc != 1) error_exit("mdns %s doesn't take any arguments", argv[0]);
-            query += "services";
+            if (argc != 1) {
+                error_exit("mdns %s doesn't take any arguments", argv[0]);
+            }
             printf("List of discovered mdns services\n");
+            return adb_query_command( "host:mdns:services");
+        } else if (!strcmp(argv[0], "track-services")) {
+            if (argc != 2) {
+                error_exit("mdns %s take two arguments", argv[0]);
+            }
+
+            std::string query;
+            if (!strcmp(argv[1], "--proto-binary")) {
+                query = "host:mdns:track-mdns:proto-binary";
+            } else if (!strcmp(argv[1], "--proto-text")) {
+                query = "host:mdns:track-mdns:proto-text";
+            } else {
+                error_exit("unknown mdns command [%s] flag '%s'", argv[0], argv[1]);
+            }
+            return adb_connect_command(query);
         } else {
             error_exit("unknown mdns command [%s]", argv[0]);
         }
-
-        return adb_query_command(query);
     }
     /* do_sync_*() commands */
     else if (!strcmp(argv[0], "ls")) {
