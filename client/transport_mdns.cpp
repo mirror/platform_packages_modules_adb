@@ -49,6 +49,7 @@
 #include "client/openscreen/mdns_service_watcher.h"
 #include "client/openscreen/platform/task_runner.h"
 #include "fdevent/fdevent.h"
+#include "server/mdns_tracker.h"
 #include "sysdeps.h"
 
 namespace {
@@ -100,6 +101,8 @@ void OnServiceReceiverResult(std::vector<std::reference_wrapper<const ServiceInf
                << " instance_name=" << info.get().instance_name
                << " service_name=" << info.get().service_name << " addr=" << info.get().v4_address
                << " addrv6=" << info.get().v6_address << " total_serv=" << infos.size();
+
+    update_mdns_trackers();
 
     switch (state) {
         case ServicesUpdatedState::EndpointCreated:
@@ -288,6 +291,27 @@ std::string mdns_check() {
     }
 
     return "mdns daemon version [Openscreen discovery 0.0.0]";
+}
+
+std::vector<ServiceInfo> mdns_get_all_discovered_services() {
+    if (g_using_bonjour) {
+        LOG(WARNING) << "mdns_get_all_discovered_services not support on Bonjour backend";
+        return std::vector<ServiceInfo>{};
+    }
+
+    if (!g_state || g_state->receivers.empty()) {
+        LOG(WARNING) << "Uninitialized mdns backend";
+        return std::vector<ServiceInfo>{};
+    }
+
+    std::vector<ServiceInfo> info;
+    auto cb = [&](const mdns::ServiceInfo& si) { info.emplace_back(si); };
+
+    for (const auto& receiver : g_state->receivers) {
+        ForEachService(receiver, "", cb);
+    }
+
+    return info;
 }
 
 std::string mdns_list_discovered_services() {

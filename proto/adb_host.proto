@@ -87,3 +87,35 @@ message AdbServerStatus {
      string os = 9;
 }
 
+// XXX
+message MdnsService {
+    string service_name = 1;
+    string service_type = 2;
+    string domain = 3;
+    string hostname = 4;
+    string ipv4 = 5;
+    string ipv6 = 6;
+    uint32 port = 7;
+}
+
+message ServiceAdbTcp {
+    MdnsService service = 1;
+}
+
+message ServiceAdbTls {
+    MdnsService service = 1 ;
+    string version = 2;
+    string name = 3;
+    bool known_device = 4;
+}
+
+message ServiceAdbPairing {
+    MdnsService service = 1;
+}
+
+message AdbServices {
+    repeated ServiceAdbTcp tcp = 1;
+    repeated ServiceAdbTls tls = 2;
+    repeated ServiceAdbPairing pair = 3;
+}
+

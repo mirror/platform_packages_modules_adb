@@ -453,6 +453,7 @@ cc_defaults {
         "client/incremental_server.cpp",
         "client/incremental_utils.cpp",
         "shell_service_protocol.cpp",
+        "server/mdns_tracker.cpp",
     ],
 
     device_first_generated_headers: [
