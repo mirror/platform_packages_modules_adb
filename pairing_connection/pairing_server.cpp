@@ -197,6 +197,7 @@ uint16_t PairingServerCtx::Start(pairing_server_result_cb cb, void* opaque) {
     LOG(INFO) << "Pairing server started on port " << port_;
 
     state_ = State::Running;
+    LOG(DEBUG) << "Pairing Server started";
     return port_;
 }
 
@@ -399,6 +400,7 @@ void PairingServerCtx::ConnectionEventsWorker() {
 }
 
 bool PairingServerCtx::HandleNewClientConnection(int fd) {
+    LOG(DEBUG) << "Pairing Server new client connection";
     unique_fd ufd(TEMP_FAILURE_RETRY(accept4(fd, nullptr, nullptr, SOCK_CLOEXEC)));
     if (ufd == -1) {
         PLOG(WARNING) << "adb_socket_accept failed fd=" << fd;
@@ -421,6 +423,7 @@ bool PairingServerCtx::HandleNewClientConnection(int fd) {
 }
 
 uint16_t pairing_server_start(PairingServerCtx* ctx, pairing_server_result_cb cb, void* opaque) {
+    LOG(DEBUG) << "pairing server started";
     return ctx->Start(cb, opaque);
 }
 
@@ -428,6 +431,7 @@ PairingServerCtx* pairing_server_new(const uint8_t* pswd, size_t pswd_len,
                                      const PeerInfo* peer_info, const uint8_t* x509_cert_pem,
                                      size_t x509_size, const uint8_t* priv_key_pem,
                                      size_t priv_size, uint16_t port) {
+    LOG(INFO) << "pairing server created";
     CHECK(pswd);
     CHECK_GT(pswd_len, 0U);
     CHECK(x509_cert_pem);
@@ -443,6 +447,7 @@ PairingServerCtx* pairing_server_new(const uint8_t* pswd, size_t pswd_len,
 
 PairingServerCtx* pairing_server_new_no_cert(const uint8_t* pswd, size_t pswd_len,
                                              const PeerInfo* peer_info, uint16_t port) {
+    LOG(INFO) << "pairing server (no cert) created";
     auto rsa_2048 = CreateRSA2048Key();
     auto x509_cert = GenerateX509Certificate(rsa_2048->GetEvpPkey());
     std::string pkey_pem = Key::ToPEMString(rsa_2048->GetEvpPkey());
@@ -455,6 +460,7 @@ PairingServerCtx* pairing_server_new_no_cert(const uint8_t* pswd, size_t pswd_le
 }
 
 void pairing_server_destroy(PairingServerCtx* ctx) {
+    LOG(INFO) << "pairing server deleted";
     CHECK(ctx);
     delete ctx;
 }

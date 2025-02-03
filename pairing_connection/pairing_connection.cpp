@@ -270,11 +270,13 @@ bool PairingConnectionCtx::CheckHeaderType(adb::proto::PairingPacket::Type expec
 }
 
 void PairingConnectionCtx::NotifyResult(const PeerInfo* p) {
+    LOG(DEBUG) << "Pairing Connection Notify Result";
     cb_(p, fd_.get(), opaque_);
     state_ = State::Stopped;
 }
 
 bool PairingConnectionCtx::Start(int fd, ResultCallback cb, void* opaque) {
+    LOG(DEBUG) << "Pairing Connection start";
     if (fd < 0) {
         return false;
     }
@@ -293,6 +295,7 @@ bool PairingConnectionCtx::Start(int fd, ResultCallback cb, void* opaque) {
 }
 
 bool PairingConnectionCtx::DoExchangeMsgs() {
+    LOG(DEBUG) << "Pairing Connection Exchange Msgs";
     uint32_t payload = pairing_auth_msg_size(auth_.get());
     std::vector<uint8_t> msg(payload);
     pairing_auth_get_spake2_msg(auth_.get(), msg.data());
@@ -330,6 +333,7 @@ bool PairingConnectionCtx::DoExchangeMsgs() {
 }
 
 bool PairingConnectionCtx::DoExchangePeerInfo() {
+    LOG(DEBUG) << "Pairing Connection DoExchangePeerInfo";
     // Encrypt PeerInfo
     std::vector<uint8_t> buf;
     uint8_t* p = reinterpret_cast<uint8_t*>(&peer_info_);

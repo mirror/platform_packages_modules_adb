@@ -122,6 +122,7 @@ bool load_known_hosts_from_file(const std::string& path, adb::proto::AdbKnownHos
 }
 
 static bool write_known_host_to_file(std::string& known_host) {
+    VLOG(MDNS) << "Adding host " << known_host << " to known_host";
     std::string path = get_user_known_hosts_path();
     if (path.empty()) {
         PLOG(ERROR) << "Error getting user known hosts filename";

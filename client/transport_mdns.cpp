@@ -49,6 +49,7 @@
 #include "client/openscreen/mdns_service_watcher.h"
 #include "client/openscreen/platform/task_runner.h"
 #include "fdevent/fdevent.h"
+#include "server/mdns_tracker.h"
 #include "sysdeps.h"
 
 namespace {
@@ -100,6 +101,8 @@ void OnServiceReceiverResult(std::vector<std::reference_wrapper<const ServiceInf
                << " instance_name=" << info.get().instance_name
                << " service_name=" << info.get().service_name << " addr=" << info.get().v4_address
                << " addrv6=" << info.get().v6_address << " total_serv=" << infos.size();
+
+    update_mdns_trackers();
 
     switch (state) {
         case ServicesUpdatedState::EndpointCreated:
@@ -219,16 +222,19 @@ void ForEachService(const std::unique_ptr<ServiceReceiver>& receiver,
 
 bool ConnectAdbSecureDevice(const MdnsInfo& info) {
     if (!adb_wifi_is_known_host(info.service_name)) {
-        VLOG(MDNS) << "serviceName=" << info.service_name << " not in keystore";
+        VLOG(MDNS) << "Unable to connect to serviceName=" << info.service_name
+                   << ". Not a known host";
         return false;
     }
 
+    VLOG(MDNS) << "Attempting to connect to '" << info.service_name << "." << info.service_type
+               << "'";
     std::string response;
     connect_device(android::base::StringPrintf("%s.%s", info.service_name.c_str(),
                                                info.service_type.c_str()),
                    &response);
-    D("Secure connect to %s regtype %s (%s:%hu) : %s", info.service_name.c_str(),
-      info.service_type.c_str(), info.addr.c_str(), info.port, response.c_str());
+    VLOG(MDNS) << std::format("TLS connect {}.{} ({}:{}) : {}", info.service_name,
+                              info.service_type, info.addr, info.port, response);
     return true;
 }
 
@@ -258,6 +264,7 @@ void init_mdns_transport_discovery() {
 }
 
 bool adb_secure_connect_by_service_name(const std::string& instance_name) {
+    VLOG(MDNS) << "Attempting to TLS connect to '" << instance_name << "'";
     if (g_using_bonjour) {
         return g_adb_mdnsresponder_funcs.adb_secure_connect_by_service_name(instance_name);
     }
@@ -274,6 +281,9 @@ bool adb_secure_connect_by_service_name(const std::string& instance_name) {
     ForEachService(g_state->receivers[kADBSecureConnectServiceRefIndex], instance_name, cb);
     if (info.has_value()) {
         return ConnectAdbSecureDevice(*info);
+    } else {
+        VLOG(MDNS) << "Unable to TLS connect, could not find instance name '" << instance_name
+                   << "'";
     }
     return false;
 }
@@ -288,6 +298,27 @@ std::string mdns_check() {
     }
 
     return "mdns daemon version [Openscreen discovery 0.0.0]";
+}
+
+std::vector<ServiceInfo> mdns_get_all_discovered_services() {
+    if (g_using_bonjour) {
+        LOG(WARNING) << "mdns_get_all_discovered_services not support on Bonjour backend";
+        return std::vector<ServiceInfo>{};
+    }
+
+    if (!g_state || g_state->receivers.empty()) {
+        LOG(WARNING) << "Uninitialized mdns backend";
+        return std::vector<ServiceInfo>{};
+    }
+
+    std::vector<ServiceInfo> info;
+    auto cb = [&](const mdns::ServiceInfo& si) { info.emplace_back(si); };
+
+    for (const auto& receiver : g_state->receivers) {
+        ForEachService(receiver, "", cb);
+    }
+
+    return info;
 }
 
 std::string mdns_list_discovered_services() {

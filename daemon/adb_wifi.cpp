@@ -37,7 +37,7 @@ static void adb_disconnected(void* unused, atransport* t);
 static struct adisconnect adb_disconnect = {adb_disconnected, nullptr};
 
 static void adb_disconnected(void* unused, atransport* t) {
-    LOG(INFO) << "ADB wifi device disconnected";
+    VLOG(MDNS) << "ADB wifi device disconnected";
     CHECK(t->auth_id.has_value());
     adbd_auth_tls_device_disconnected(auth_ctx, kAdbTransportTypeWifi, t->auth_id.value());
 }
@@ -97,7 +97,7 @@ bool TlsServer::Start() {
         return false;
     }
     port_ = static_cast<uint16_t>(port);
-    LOG(INFO) << "adbwifi started on port " << port_;
+    VLOG(MDNS) << "adbwifi started on port " << port_;
 
     std::unique_lock<std::mutex> lock(mutex);
     fdevent_run_on_looper([&]() {
@@ -112,11 +112,11 @@ bool TlsServer::Start() {
 
     cv.wait(lock, [&]() { return success.has_value(); });
     if (!*success) {
-        LOG(INFO) << "TlsServer fdevent_create failed";
+        VLOG(MDNS) << "TlsServer fdevent_create failed";
         return false;
     }
     fdevent_set(fd_event_, FDE_READ);
-    LOG(INFO) << "TlsServer running on port " << port_;
+    VLOG(MDNS) << "TlsServer running on port " << port_;
 
     return *success;
 }
@@ -129,13 +129,13 @@ void TlsServer::StaticOnFdEvent(int fd, unsigned ev, void* opaque) {
 
 void TlsServer::OnFdEvent(int fd, unsigned ev) {
     if ((ev & FDE_READ) == 0 || fd != fd_event_->fd.get()) {
-        LOG(INFO) << __func__ << ": No read [ev=" << ev << " fd=" << fd << "]";
+        VLOG(MDNS) << __func__ << ": No read [ev=" << ev << " fd=" << fd << "]";
         return;
     }
 
     unique_fd new_fd(adb_socket_accept(fd, nullptr, nullptr));
     if (new_fd >= 0) {
-        LOG(INFO) << "New TLS connection [fd=" << new_fd.get() << "]";
+        VLOG(MDNS) << "New TLS connection [fd=" << new_fd.get() << "]";
         close_on_exec(new_fd.get());
         disable_tcp_nagle(new_fd.get());
         std::string serial = android::base::StringPrintf("host-%d", new_fd.get());
@@ -166,11 +166,12 @@ static void enable_wifi_debugging() {
 
     // Start mdns connect service for discovery
     register_adb_secure_connect_service(sTlsServer->port());
-    LOG(INFO) << "adb wifi started on port " << sTlsServer->port();
+    VLOG(MDNS) << "adb wifi started on port " << sTlsServer->port();
     SetProperty(kWifiPortProp, std::to_string(sTlsServer->port()));
 }
 
 static void disable_wifi_debugging() {
+    VLOG(MDNS) << "Disabling wifi debugging";
     if (sTlsServer != nullptr) {
         delete sTlsServer;
         sTlsServer = nullptr;
@@ -179,7 +180,7 @@ static void disable_wifi_debugging() {
         unregister_adb_secure_connect_service();
     }
     kick_all_tcp_tls_transports();
-    LOG(INFO) << "adb wifi stopped";
+    VLOG(MDNS) << "adb wifi stopped";
     SetProperty(kWifiPortProp, "");
 }
 
@@ -189,11 +190,11 @@ static void start_wifi_enabled_observer() {
         bool wifi_enabled = false;
         while (true) {
             std::string toggled_val = wifi_enabled ? "0" : "1";
-            LOG(INFO) << "Waiting for " << kWifiEnabledProp << "=" << toggled_val;
+            VLOG(MDNS) << "Waiting for " << kWifiEnabledProp << "=" << toggled_val;
 
             if (WaitForProperty(kWifiEnabledProp, toggled_val)) {
                 wifi_enabled = !wifi_enabled;
-                LOG(INFO) << kWifiEnabledProp << " changed to " << toggled_val;
+                VLOG(MDNS) << kWifiEnabledProp << " changed to " << toggled_val;
                 if (wifi_enabled) {
                     enable_wifi_debugging();
                 } else {
@@ -218,7 +219,7 @@ void adbd_wifi_secure_connect(atransport* t) {
     t->AddDisconnect(&adb_disconnect);
     handle_online(t);
     send_connect(t);
-    LOG(INFO) << __func__ << ": connected " << t->serial;
+    VLOG(MDNS) << __func__ << ": connected " << t->serial;
     t->auth_id = adbd_auth_tls_device_connected(auth_ctx, kAdbTransportTypeWifi, t->auth_key.data(),
                                                 t->auth_key.size());
 }
