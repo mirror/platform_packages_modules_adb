@@ -27,10 +27,13 @@ namespace mdns {
 
 struct ServiceInfo {
     std::string instance_name;
-    std::string service_name;
+    std::string type;
     openscreen::IPAddress v4_address;
     openscreen::IPAddress v6_address;
     uint16_t port;
+
+    std::string v4_address_string() const;
+    std::string v6_address_string() const;
 };  // ServiceInfo
 
 openscreen::ErrorOr<ServiceInfo> DnsSdInstanceEndpointToServiceInfo(

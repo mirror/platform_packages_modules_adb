@@ -22,13 +22,25 @@ using namespace openscreen;
 
 namespace mdns {
 
+std::string ServiceInfo::v4_address_string() const {
+    std::stringstream ss;
+    ss << v4_address;
+    return ss.str();
+}
+
+std::string ServiceInfo::v6_address_string() const {
+    std::stringstream ss;
+    ss << v6_address;
+    return ss.str();
+}
+
 ErrorOr<ServiceInfo> DnsSdInstanceEndpointToServiceInfo(
         const discovery::DnsSdInstanceEndpoint& endpoint) {
     ServiceInfo service_info;
     // Check if |endpoint| is a known adb service name
     for (int i = 0; i < kNumADBDNSServices; ++i) {
         if (endpoint.service_id() == kADBDNSServices[i]) {
-            service_info.service_name = endpoint.service_id();
+            service_info.type = endpoint.service_id();
             service_info.instance_name = endpoint.instance_id();
             break;
         }
