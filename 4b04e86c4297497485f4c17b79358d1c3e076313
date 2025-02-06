@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b6ab7e9_78024bae",
+        "filename": "adb.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-02-06T21:37:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a5ff38ea_8734b20e",
+      "range": {
+        "startLine": 1374,
+        "startChar": 8,
+        "endLine": 1375,
+        "endChar": 52
+      },
+      "revId": "4b04e86c4297497485f4c17b79358d1c3e076313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "647382ab_b2114b2f",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-02-05T21:25:14Z",
       "side": 1,
       "message": "ah, i take it from the lack of an implementation that these are pre-existing functions?\n\nfair enough then. (though if you think the existing names are bad enough that you don\u0027t want them in the proto, it\u0027s still probably worth coming back to do a cleanup.)",
+      "revId": "4b04e86c4297497485f4c17b79358d1c3e076313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df573c86_be546eb7",
+        "filename": "adb_trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-02-06T21:37:26Z",
+      "side": 1,
+      "message": "Will refactor in next CL.",
+      "parentUuid": "647382ab_b2114b2f",
       "revId": "4b04e86c4297497485f4c17b79358d1c3e076313",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
