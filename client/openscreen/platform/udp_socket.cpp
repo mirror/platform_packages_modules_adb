@@ -438,13 +438,11 @@ class AdbUdpSocket : public UdpSocket {
             }
         }
 
-        if (num_bytes_sent == -1) {
+        if (num_bytes_sent < 0) {
+            LOG(WARNING) << "Error: sendmg datagram size=" << length << " sent=" << num_bytes_sent;
             client_->OnSendError(this, ChooseError(errno, Error::Code::kSocketSendFailure));
             return;
         }
-
-        // Validity-check: UDP datagram sendmsg() is all or nothing.
-        CHECK_EQ(static_cast<size_t>(num_bytes_sent), length);
     }
 
     // Sets the DSCP value to use for all messages sent from this socket.
