@@ -1,0 +1,279 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c76e0c4_86a0f34d",
+        "filename": "client/usb_libusb.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-02-07T21:23:46Z",
+      "side": 1,
+      "message": "report_error() is a weird name (given the above comment, and the fact that \"report\" usually means \"log for a human to read\") ... on_error() or somesuch?",
+      "range": {
+        "startLine": 51,
+        "startChar": 31,
+        "endLine": 51,
+        "endChar": 43
+      },
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "098c82d2_8e6741fe",
+        "filename": "client/usb_libusb.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-02-07T21:23:46Z",
+      "side": 1,
+      "message": "destroying",
+      "range": {
+        "startLine": 63,
+        "startChar": 49,
+        "endLine": 63,
+        "endChar": 58
+      },
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "802f6992_76454394",
+        "filename": "client/usb_libusb.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-02-07T21:23:46Z",
+      "side": 1,
+      "message": "\"Stop()ing\" (or \"calling Stop() on this connection\") or just \"stopping\"?",
+      "range": {
+        "startLine": 63,
+        "startChar": 20,
+        "endLine": 63,
+        "endChar": 28
+      },
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b04ab1d_1f37ba4e",
+        "filename": "client/usb_libusb_device.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-02-07T21:23:46Z",
+      "side": 1,
+      "message": "weird that these are all uint64_t...",
+      "range": {
+        "startLine": 524,
+        "startChar": 4,
+        "endLine": 524,
+        "endChar": 12
+      },
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a78a910_5448ef13",
+        "filename": "client/usb_libusb_device.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-02-07T21:23:46Z",
+      "side": 1,
+      "message": "but then you assume they\u0027re much smaller than that (without masking)\n\njust use the appropriate smaller types?\n\nis address really only 8 bits?",
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63a7d828_e6f38bd7",
+        "filename": "client/usb_libusb_device.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-02-07T21:23:46Z",
+      "side": 1,
+      "message": "identifier",
+      "range": {
+        "startLine": 112,
+        "startChar": 65,
+        "endLine": 112,
+        "endChar": 75
+      },
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfd2fae7_798ecc28",
+        "filename": "client/usb_libusb_device.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-02-07T21:23:46Z",
+      "side": 1,
+      "message": "on the",
+      "range": {
+        "startLine": 112,
+        "startChar": 82,
+        "endLine": 112,
+        "endChar": 84
+      },
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddd37e2d_70de5986",
+        "filename": "client/usb_libusb_hotplug.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-02-07T21:23:46Z",
+      "side": 1,
+      "message": "(the comment made more sense _before_ the std::thread()...)",
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f31464b4_3231484f",
+        "filename": "client/usb_libusb_hotplug.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-02-07T21:23:46Z",
+      "side": 1,
+      "message": "libusb_handle_events_timeout_completed()?\n\nbut this seems a bit overly-specific --- telling me things i can see by looking down a couple of lines, without giving me any background information i _couldn\u0027t_ just get from that (like \"why\"/\"why both\")?\n\njust `// Spawn a thread for handling USB events.`?",
+      "range": {
+        "startLine": 241,
+        "startChar": 26,
+        "endLine": 241,
+        "endChar": 46
+      },
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32072b36_944e4e99",
+        "filename": "client/usb_libusb_hotplug.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-02-07T21:23:46Z",
+      "side": 1,
+      "message": "(...and corresponds to what you have a few lines later :-) )",
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cd1a2f0_1d3be162",
+        "filename": "client/usb_libusb_hotplug.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-02-07T21:23:46Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 262,
+        "startChar": 8,
+        "endLine": 262,
+        "endChar": 32
+      },
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "322eed4c_684fd093",
+        "filename": "client/usb_libusb_inhouse_hotplug.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-02-07T21:23:46Z",
+      "side": 1,
+      "message": "having the unit in the name is better and sufficient\n\n(alternatively, std::chrono::duration and avoid explicit units...)",
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13ad6a80_e6e20652",
+        "filename": "client/usb_libusb_inhouse_hotplug.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-02-07T21:23:46Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 21,
+        "startChar": 28,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
