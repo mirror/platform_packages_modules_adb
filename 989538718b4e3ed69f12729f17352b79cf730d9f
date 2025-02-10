@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5729e78b_607a9d40",
+        "filename": "client/usb_libusb.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-02-10T22:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c76e0c4_86a0f34d",
+      "range": {
+        "startLine": 51,
+        "startChar": 31,
+        "endLine": 51,
+        "endChar": 43
+      },
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "098c82d2_8e6741fe",
@@ -70,6 +94,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e41417d_af7189ee",
+        "filename": "client/usb_libusb.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-02-10T22:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "098c82d2_8e6741fe",
+      "range": {
+        "startLine": 63,
+        "startChar": 49,
+        "endLine": 63,
+        "endChar": 58
+      },
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f98554a_f54a9aaa",
+        "filename": "client/usb_libusb.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-02-10T22:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "802f6992_76454394",
+      "range": {
+        "startLine": 63,
+        "startChar": 20,
+        "endLine": 63,
+        "endChar": 28
+      },
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b04ab1d_1f37ba4e",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9789c46_602b8da8",
+        "filename": "client/usb_libusb_device.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-02-10T22:44:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6b04ab1d_1f37ba4e",
+      "range": {
+        "startLine": 524,
+        "startChar": 4,
+        "endLine": 524,
+        "endChar": 12
+      },
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a78a910_5448ef13",
@@ -106,6 +202,24 @@
       "writtenOn": "2025-02-07T21:23:46Z",
       "side": 1,
       "message": "but then you assume they\u0027re much smaller than that (without masking)\n\njust use the appropriate smaller types?\n\nis address really only 8 bits?",
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a47f02f_74348b83",
+        "filename": "client/usb_libusb_device.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-02-10T22:44:45Z",
+      "side": 1,
+      "message": "I need to store then in bigger integer to avoid shifting discarding bytes. e.g.: you lose all the content uint8_t \u003c\u003c 8 . Another example:\n\n```\nuint8_t i \u003d 255;\nuint16_t j \u003d i \u003c 1;\n// j \u003d\u003d 0 !\n```\n\nIs there an elegant way to handle this while using the real types?",
+      "parentUuid": "6a78a910_5448ef13",
       "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -156,6 +270,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "020372b4_8c31dcef",
+        "filename": "client/usb_libusb_device.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-02-10T22:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfd2fae7_798ecc28",
+      "range": {
+        "startLine": 112,
+        "startChar": 82,
+        "endLine": 112,
+        "endChar": 84
+      },
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "349a45eb_df2fd334",
+        "filename": "client/usb_libusb_device.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-02-10T22:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63a7d828_e6f38bd7",
+      "range": {
+        "startLine": 112,
+        "startChar": 65,
+        "endLine": 112,
+        "endChar": 75
+      },
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddd37e2d_70de5986",
@@ -169,6 +331,24 @@
       "writtenOn": "2025-02-07T21:23:46Z",
       "side": 1,
       "message": "(the comment made more sense _before_ the std::thread()...)",
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b13a78a7_3ec93399",
+        "filename": "client/usb_libusb_hotplug.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-02-10T22:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddd37e2d_70de5986",
       "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -213,6 +393,48 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ae176e2_17e8e03f",
+        "filename": "client/usb_libusb_hotplug.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-02-10T22:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32072b36_944e4e99",
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4111f708_2266c1a3",
+        "filename": "client/usb_libusb_hotplug.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-02-10T22:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f31464b4_3231484f",
+      "range": {
+        "startLine": 241,
+        "startChar": 26,
+        "endLine": 241,
+        "endChar": 46
+      },
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cd1a2f0_1d3be162",
@@ -226,6 +448,30 @@
       "writtenOn": "2025-02-07T21:23:46Z",
       "side": 1,
       "message": "typo?",
+      "range": {
+        "startLine": 262,
+        "startChar": 8,
+        "endLine": 262,
+        "endChar": 32
+      },
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd41f8b8_288fbf5a",
+        "filename": "client/usb_libusb_hotplug.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-02-10T22:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cd1a2f0_1d3be162",
       "range": {
         "startLine": 262,
         "startChar": 8,
@@ -253,6 +499,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c963d791_219055cf",
+        "filename": "client/usb_libusb_inhouse_hotplug.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-02-10T22:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "322eed4c_684fd093",
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13ad6a80_e6e20652",
@@ -266,6 +530,30 @@
       "writtenOn": "2025-02-07T21:23:46Z",
       "side": 1,
       "message": "typo?",
+      "range": {
+        "startLine": 21,
+        "startChar": 28,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e646b66b_52b7476e",
+        "filename": "client/usb_libusb_inhouse_hotplug.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-02-10T22:44:45Z",
+      "side": 1,
+      "message": "Perhalps my subconscious trying to tell me something.",
+      "parentUuid": "13ad6a80_e6e20652",
       "range": {
         "startLine": 21,
         "startChar": 28,
