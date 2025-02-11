@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47d68612_5138d615",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-02-11T20:20:02Z",
+      "side": 1,
+      "message": "should the weaker condition be macOS only?",
+      "range": {
+        "startLine": 10,
+        "startChar": 39,
+        "endLine": 10,
+        "endChar": 49
+      },
+      "revId": "df342c20e35034b4edf8fcd9ab8ee0f285fd817f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54915cf4_f4058add",
+        "filename": "client/openscreen/platform/udp_socket.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-02-11T20:20:02Z",
+      "side": 1,
+      "message": "do you mean `\u003c 0`, or do you mean `\u003c length`? (that is: shouldn\u0027t we call OnSendError() for short sends too?)",
+      "range": {
+        "startLine": 441,
+        "startChar": 27,
+        "endLine": 441,
+        "endChar": 30
+      },
+      "revId": "df342c20e35034b4edf8fcd9ab8ee0f285fd817f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a41cc14d_8f6d45dc",
+        "filename": "client/openscreen/platform/udp_socket.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-02-11T20:20:02Z",
+      "side": 1,
+      "message": "sendmsg()",
+      "range": {
+        "startLine": 442,
+        "startChar": 36,
+        "endLine": 442,
+        "endChar": 42
+      },
+      "revId": "df342c20e35034b4edf8fcd9ab8ee0f285fd817f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
