@@ -242,6 +242,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d8d6ddd_3cfcd83c",
+        "filename": "client/usb_libusb_device.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-02-11T19:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "938c6d47_f954e686",
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63a7d828_e6f38bd7",
