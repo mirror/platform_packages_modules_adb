@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f6199e5_d180f35b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-02-11T22:05:25Z",
+      "side": 1,
+      "message": "So far the issue has been reported with Mac only but I would not be surprised if that happened on other platforms. I have changed the commit message.",
+      "parentUuid": "47d68612_5138d615",
+      "range": {
+        "startLine": 10,
+        "startChar": 39,
+        "endLine": 10,
+        "endChar": 49
+      },
+      "revId": "df342c20e35034b4edf8fcd9ab8ee0f285fd817f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54915cf4_f4058add",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa019417_0de6591c",
+        "filename": "client/openscreen/platform/udp_socket.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-02-11T22:05:25Z",
+      "side": 1,
+      "message": "Indeed. Good catch. Thank you.",
+      "parentUuid": "54915cf4_f4058add",
+      "range": {
+        "startLine": 441,
+        "startChar": 27,
+        "endLine": 441,
+        "endChar": 30
+      },
+      "revId": "df342c20e35034b4edf8fcd9ab8ee0f285fd817f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a41cc14d_8f6d45dc",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-02-11T20:20:02Z",
       "side": 1,
       "message": "sendmsg()",
+      "range": {
+        "startLine": 442,
+        "startChar": 36,
+        "endLine": 442,
+        "endChar": 42
+      },
+      "revId": "df342c20e35034b4edf8fcd9ab8ee0f285fd817f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cec9cb4_72b9e83d",
+        "filename": "client/openscreen/platform/udp_socket.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-02-11T22:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a41cc14d_8f6d45dc",
       "range": {
         "startLine": 442,
         "startChar": 36,
