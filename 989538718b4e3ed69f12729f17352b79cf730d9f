@@ -226,6 +226,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "938c6d47_f954e686",
+        "filename": "client/usb_libusb_device.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-02-11T13:31:16Z",
+      "side": 1,
+      "message": "a c bitfield lets you say exactly how many bits are used by each piece. (and in terms of generated code would be equivalent to adding the missing `\u0026 0xff`s etc here... it\u0027ll just mask out any extraneous bits rather than report an error or anything.)",
+      "parentUuid": "6a47f02f_74348b83",
+      "revId": "989538718b4e3ed69f12729f17352b79cf730d9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63a7d828_e6f38bd7",
         "filename": "client/usb_libusb_device.h",
         "patchSetId": 23
