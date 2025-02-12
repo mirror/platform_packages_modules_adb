@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70655907_e77ba402",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-02-12T19:57:25Z",
+      "side": 1,
+      "message": "not so much \"delete\" as \"move DEBUG trace to VLOG\"?",
+      "revId": "269d46d6caf666a23175358ca735851c0a9d0f27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
