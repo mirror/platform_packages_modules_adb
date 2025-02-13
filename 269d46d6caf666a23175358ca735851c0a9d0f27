@@ -16,6 +16,24 @@
       "message": "not so much \"delete\" as \"move DEBUG trace to VLOG\"?",
       "revId": "269d46d6caf666a23175358ca735851c0a9d0f27",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2c577a3_ba0940e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-02-13T21:45:35Z",
+      "side": 1,
+      "message": "Indeed, I changed my mind while I worked on the CL but I wanted to have a backup so I uploaded it to gerrit. The commit message is better now.",
+      "parentUuid": "70655907_e77ba402",
+      "revId": "269d46d6caf666a23175358ca735851c0a9d0f27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
