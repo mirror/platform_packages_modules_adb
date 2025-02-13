@@ -1187,7 +1187,7 @@ size_t atransport::get_max_payload() const {
 }
 
 #if ADB_HOST
-bool delayed_ack_enabled() {
+static bool delayed_ack_enabled() {
     static const char* env = getenv("ADB_DELAYED_ACK");
     static bool result = env && strcmp(env, "1") == 0;
     return result;
