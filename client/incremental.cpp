@@ -31,6 +31,7 @@
 #include <vector>
 
 #include "adb_client.h"
+#include "adb_install.h"
 #include "adb_utils.h"
 #include "commandline.h"
 #include "sysdeps.h"
@@ -273,8 +274,9 @@ bool can_install(const Files& files) {
             return false;
         }
 
-        if (android::base::EndsWithIgnoreCase(file, ".apk")) {
-            // Signature has to be present for APKs.
+        if (android::base::EndsWithIgnoreCase(file, ".apk") ||
+            android::base::EndsWithIgnoreCase(file, kSdmExtension)) {
+            // Signature has to be present for APKs and SDMs.
             auto [fd, _] = read_signature(st.st_size, file, /*silent=*/true);
             if (!fd.ok()) {
                 return false;
