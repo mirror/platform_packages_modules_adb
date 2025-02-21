@@ -181,7 +181,8 @@ bool can_install(const Files& files) {
             return false;
         }
 
-        if (android::base::EndsWithIgnoreCase(file, ".apk")) {
+        if (android::base::EndsWithIgnoreCase(file, ".apk") ||
+            android::base::EndsWithIgnoreCase(file, ".sdm")) {
             // Signature has to be present for APKs and SDMs.
             auto [fd, _] = read_signature(st.st_size, file, /*silent=*/true);
             if (!fd.ok()) {
