@@ -538,7 +538,10 @@ static int install_multiple_app_streamed(int argc, const char** argv) {
         }
 
         if (android::base::EndsWithIgnoreCase(file, ".apk") ||
-            android::base::EndsWithIgnoreCase(file, ".dm") ||
+            android::base::EndsWithIgnoreCase(
+                    file, ".dm") ||  // dex metadata, for cloud profile and cloud verification.
+            android::base::EndsWithIgnoreCase(
+                    file, ".sdm") ||  // secure dex metadata, for cloud compilation.
             android::base::EndsWithIgnoreCase(file, ".fsv_sig") ||
             android::base::EndsWithIgnoreCase(file, ".idsig")) {  // v4 external signature.
             struct stat sb;
