@@ -684,9 +684,10 @@ static std::pair<unique_fd, int64_t> open_signature(int64_t file_size, const cha
         return {};
     }
 
-    auto res = skip_id_sig_headers(fd);
-    if (!res.ok()) {
-        D("Invalid signature file '%s': %s", filepath, res.error().message().c_str());
+    std::string error;
+    auto res = skip_id_sig_headers(fd, &error);
+    if (!res.has_value()) {
+        D("Invalid signature file '%s': %s", filepath, error.c_str());
         return {};
     }
 

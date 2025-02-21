@@ -17,6 +17,8 @@
 #include "incremental.h"
 
 #include <cstdio>
+#include <cstring>
+#include <format>
 #include <memory>
 #include <optional>
 #include <string>
@@ -29,11 +31,10 @@
 #include <android-base/errors.h>
 #include <android-base/file.h>
 #include <android-base/logging.h>
-#include <android-base/result.h>
 #include <android-base/scopeguard.h>
-#include <android-base/stringprintf.h>
 #include <openssl/base64.h>
 
+#include "adb_install.h"
 #include "adb_unique_fd.h"
 #include "commandline.h"
 #include "incremental_utils.h"
@@ -42,9 +43,6 @@
 using namespace std::literals;
 
 namespace incremental {
-
-using ::android::base::Result;
-using ::android::base::StringPrintf;
 
 // Used to be sent as arguments via install-incremental, to describe the IncrementalServer database.
 class ISDatabaseEntry {
@@ -78,8 +76,8 @@ class ISSignedDatabaseEntry : public ISDatabaseEntry {
     bool is_v4_signed() const override { return true; };
 
     std::string serialize() const override {
-        return StringPrintf("%s:%zu:%d:%s:%d", filename_.c_str(), size_, file_id_,
-                            signature_.c_str(), kProtocolVersion);
+        return std::format("{}:{}:{}:{}:{}", filename_, size_, file_id_, signature_,
+                           kProtocolVersion);
     }
 
     std::string path() const { return path_; }
@@ -100,7 +98,7 @@ class ISUnsignedDatabaseEntry : public ISDatabaseEntry {
     bool is_v4_signed() const override { return false; };
 
     std::string serialize() const override {
-        return StringPrintf("%s:%zu:%d", filename_.c_str(), size_, file_id_);
+        return std::format("{}:{}:{}", filename_, size_, file_id_);
     }
 
     borrowed_fd fd() const { return fd_; }
@@ -111,45 +109,53 @@ class ISUnsignedDatabaseEntry : public ISDatabaseEntry {
 
 static bool requires_v4_signature(const std::string& file) {
     // Signature has to be present for APKs.
-    return android::base::EndsWithIgnoreCase(file, ".apk");
+    return android::base::EndsWithIgnoreCase(file, ".apk") ||
+           android::base::EndsWithIgnoreCase(file, kSdmExtension);
 }
 
 // Read and return the signature bytes and the tree size.
-static Result<std::pair<std::vector<char>, int32_t>> read_signature(
-        const std::string& signature_file) {
+static std::optional<std::pair<std::vector<char>, int32_t>> read_signature(
+        const std::string& signature_file, std::string* error) {
     unique_fd fd(adb_open(signature_file.c_str(), O_RDONLY));
     if (fd < 0) {
         if (errno == ENOENT) {
             return std::make_pair(std::vector<char>{}, 0);
         }
-        return ErrnoErrorf("Failed to open signature file '{}'", signature_file);
+        *error = std::format("Failed to open signature file '{}': {}", signature_file,
+                             strerror(errno));
+        return {};
     }
 
-    return read_id_sig_headers(fd);
+    return read_id_sig_headers(fd, error);
 }
 
 // Validate the signature.
-static Result<void> validate_signature(const std::vector<char>& signature, int32_t tree_size,
-                                       size_t file_size) {
+static bool validate_signature(const std::vector<char>& signature, int32_t tree_size,
+                               size_t file_size, std::string* error) {
     if (signature.size() > kMaxSignatureSize) {
-        return Errorf("Signature is too long: {}. Max allowed is {}", signature.size(),
-                      kMaxSignatureSize);
+        *error = std::format("Signature is too long: {}. Max allowed is {}", signature.size(),
+                             kMaxSignatureSize);
+        return false;
     }
 
     if (Size expected = verity_tree_size_for_file(file_size); tree_size != expected) {
-        return Errorf("Verity tree size mismatch [was {}, expected {}].\n", tree_size, expected);
+        *error =
+                std::format("Verity tree size mismatch [was {}, expected {}]", tree_size, expected);
+        return false;
     }
 
-    return {};
+    return true;
 }
 
 // Base64-encode signature bytes.
-static Result<std::string> encode_signature(const std::vector<char>& signature) {
+static std::optional<std::string> encode_signature(const std::vector<char>& signature,
+                                                   std::string* error) {
     std::string encoded_signature;
 
     size_t base64_len = 0;
     if (!EVP_EncodedLength(&base64_len, signature.size())) {
-        return Errorf("Fail to estimate base64 encoded length");
+        *error = "Fail to estimate base64 encoded length";
+        return {};
     }
 
     encoded_signature.resize(base64_len, '\0');
@@ -159,15 +165,18 @@ static Result<std::string> encode_signature(const std::vector<char>& signature) 
     return std::move(encoded_signature);
 }
 
-static Result<std::pair<unique_fd, size_t>> open_and_get_size(const std::string& file) {
+static std::optional<std::pair<unique_fd, size_t>> open_and_get_size(const std::string& file,
+                                                                     std::string* error) {
     unique_fd fd(adb_open(file.c_str(), O_RDONLY));
     if (fd < 0) {
-        return ErrnoErrorf("Failed to open input file '{}'", file);
+        *error = std::format("Failed to open input file '{}': {}", file, strerror(errno));
+        return {};
     }
 
     struct stat st;
     if (fstat(fd.get(), &st)) {
-        return ErrnoErrorf("Failed to stat input file '{}'", file);
+        *error = std::format("Failed to stat input file '{}': {}", file, strerror(errno));
+        return {};
     }
 
     return std::make_pair(std::move(fd), st.st_size);
@@ -179,14 +188,20 @@ static Result<std::pair<unique_fd, size_t>> open_and_get_size(const std::string&
 //   being the indexes in the list.
 // - For unsigned files in the list, the caller is expected to send them through stdin before
 //   streaming the signed ones, in the order specified by the list.
-static Result<std::vector<std::unique_ptr<ISDatabaseEntry>>> build_database(const Files& files) {
+static std::optional<std::vector<std::unique_ptr<ISDatabaseEntry>>> build_database(
+        const Files& files, std::string* error) {
     std::unordered_map<std::string, std::pair<std::vector<char>, int32_t>> signatures_by_file;
 
     for (const std::string& file : files) {
-        signatures_by_file[file] = OR_RETURN(read_signature(std::string(file).append(IDSIG)));
-        if (requires_v4_signature(file) && signatures_by_file[file].first.empty()) {
-            return Errorf("V4 signature missing for '{}'", file);
+        auto signature_and_tree_size = read_signature(std::string(file).append(IDSIG), error);
+        if (!signature_and_tree_size.has_value()) {
+            return {};
         }
+        if (requires_v4_signature(file) && signature_and_tree_size->first.empty()) {
+            *error = std::format("V4 signature missing for '{}'", file);
+            return {};
+        }
+        signatures_by_file[file] = std::move(*signature_and_tree_size);
     }
 
     // Constraints:
@@ -207,11 +222,20 @@ static Result<std::vector<std::unique_ptr<ISDatabaseEntry>>> build_database(cons
             continue;
         }
         // Signed files. Will be sent in streaming mode.
-        auto [_, file_size] = OR_RETURN(open_and_get_size(file));
-        OR_RETURN(validate_signature(signature, tree_size, file_size));
-        database.push_back(std::make_unique<ISSignedDatabaseEntry>(
-                android::base::Basename(file), file_size, file_id++,
-                OR_RETURN(encode_signature(signature)), file));
+        auto fd_and_size = open_and_get_size(file, error);
+        if (!fd_and_size.has_value()) {
+            return {};
+        }
+        if (!validate_signature(signature, tree_size, fd_and_size->second, error)) {
+            return {};
+        }
+        std::optional<std::string> encoded_signature = encode_signature(signature, error);
+        if (!encoded_signature.has_value()) {
+            return {};
+        }
+        database.push_back(std::make_unique<ISSignedDatabaseEntry>(android::base::Basename(file),
+                                                                   fd_and_size->second, file_id++,
+                                                                   *encoded_signature, file));
     }
 
     for (const std::string& file : files) {
@@ -221,9 +245,13 @@ static Result<std::vector<std::unique_ptr<ISDatabaseEntry>>> build_database(cons
         }
         // Unsigned files. Will be sent in stdin mode.
         // Open the file for reading. We'll return the FD for the caller to send it through stdin.
-        auto [fd, file_size] = OR_RETURN(open_and_get_size(file));
+        auto fd_and_size = open_and_get_size(file, error);
+        if (!fd_and_size.has_value()) {
+            return {};
+        }
         database.push_back(std::make_unique<ISUnsignedDatabaseEntry>(
-                android::base::Basename(file), file_size, file_id++, std::move(fd)));
+                android::base::Basename(file), fd_and_size->second, file_id++,
+                std::move(fd_and_size->first)));
     }
 
     return std::move(database);
@@ -232,19 +260,21 @@ static Result<std::vector<std::unique_ptr<ISDatabaseEntry>>> build_database(cons
 // Opens a connection and sends install-incremental to the device along with the database.
 // Returns a socket FD connected to the `abb` deamon on device, where writes to it go to `pm`
 // shell's stdin and reads from it come from `pm` shell's stdout.
-static Result<unique_fd> connect_and_send_database(
-        const std::vector<std::unique_ptr<ISDatabaseEntry>>& database,
-        const Args& passthrough_args) {
+static std::optional<unique_fd> connect_and_send_database(
+        const std::vector<std::unique_ptr<ISDatabaseEntry>>& database, const Args& passthrough_args,
+        std::string* error) {
     std::vector<std::string> command_args{"package", "install-incremental"};
     command_args.insert(command_args.end(), passthrough_args.begin(), passthrough_args.end());
     for (const std::unique_ptr<ISDatabaseEntry>& entry : database) {
         command_args.push_back(entry->serialize());
     }
 
-    std::string error;
-    auto connection_fd = unique_fd(send_abb_exec_command(command_args, &error));
+    std::string inner_error;
+    auto connection_fd = unique_fd(send_abb_exec_command(command_args, &inner_error));
     if (connection_fd < 0) {
-        return Errorf("Failed to run '{}': {}", android::base::Join(command_args, " "), error);
+        *error = std::format("Failed to run '{}': {}", android::base::Join(command_args, " "),
+                             inner_error);
+        return {};
     }
 
     return connection_fd;
@@ -258,12 +288,13 @@ bool can_install(const Files& files) {
         }
 
         if (requires_v4_signature(file)) {
-            auto result = read_signature(std::string(file).append(IDSIG));
-            if (!result.ok()) {
+            std::string error;
+            auto signature_and_tree_size = read_signature(std::string(file).append(IDSIG), &error);
+            if (!signature_and_tree_size.has_value()) {
                 return false;
             }
-            auto [signature, tree_size] = std::move(result.value());
-            if (!validate_signature(signature, tree_size, st.st_size)) {
+            if (!validate_signature(signature_and_tree_size->first, signature_and_tree_size->second,
+                                    st.st_size, &error)) {
                 return false;
             }
         }
@@ -271,8 +302,9 @@ bool can_install(const Files& files) {
     return true;
 }
 
-static Result<void> send_unsigned_files(
-        borrowed_fd connection_fd, const std::vector<std::unique_ptr<ISDatabaseEntry>>& database) {
+static bool send_unsigned_files(borrowed_fd connection_fd,
+                                const std::vector<std::unique_ptr<ISDatabaseEntry>>& database,
+                                std::string* error) {
     bool have_seen = false;
     for (const std::unique_ptr<ISDatabaseEntry>& entry : database) {
         if (entry->is_v4_signed()) {
@@ -284,50 +316,57 @@ static Result<void> send_unsigned_files(
             have_seen = true;
         }
         if (!copy_to_file(unsigned_entry->fd().get(), connection_fd.get())) {
-            return Errorf("adb: failed to send unsigned files");
+            *error = "adb: failed to send unsigned files";
+            return false;
         }
     }
-    return {};
+    return true;
 }
 
 // Wait until the Package Manager returns either "Success" or "Failure". The streaming
 // may not have finished when this happens but PM received all the blocks is needs
 // to decide if installation was ok.
-Result<void> wait_for_installation(int read_fd) {
+static bool wait_for_installation(int read_fd, std::string* error) {
     static constexpr int kMaxMessageSize = 256;
     std::string child_stdout;
     child_stdout.resize(kMaxMessageSize);
     int bytes_read = adb_read(read_fd, child_stdout.data(), kMaxMessageSize);
     if (bytes_read < 0) {
-        return ErrnoErrorf("Failed to read output");
+        *error = std::format("Failed to read output: {}", strerror(errno));
+        return false;
     }
     child_stdout.resize(bytes_read);
     // wait till installation either succeeds or fails
     if (child_stdout.find("Success") != std::string::npos) {
-        return {};
+        return true;
     }
     // on failure, wait for full message
     auto begin_itr = child_stdout.find("Failure [");
     if (begin_itr != std::string::npos) {
         auto end_itr = child_stdout.rfind("]");
         if (end_itr != std::string::npos && end_itr >= begin_itr) {
-            return Errorf(
+            *error = std::format(
                     "Install failed: {}",
                     std::string_view(child_stdout).substr(begin_itr, end_itr - begin_itr + 1));
+            return false;
         }
     }
     if (bytes_read == kMaxMessageSize) {
-        return Errorf("Output too long: {}", child_stdout);
+        *error = std::format("Output too long: {}", child_stdout);
+        return false;
     }
-    return Errorf("Failed to parse output: {}", child_stdout);
+    *error = std::format("Failed to parse output: {}", child_stdout);
+    return false;
 }
 
-static Result<Process> start_inc_server_and_stream_signed_files(
-        borrowed_fd connection_fd, const std::vector<std::unique_ptr<ISDatabaseEntry>>& database) {
+static std::optional<Process> start_inc_server_and_stream_signed_files(
+        borrowed_fd connection_fd, const std::vector<std::unique_ptr<ISDatabaseEntry>>& database,
+        std::string* error) {
     // pipe for child process to write output
     int print_fds[2];
     if (adb_socketpair(print_fds) != 0) {
-        return Errorf("adb: failed to create socket pair for child to print to parent");
+        *error = "adb: failed to create socket pair for child to print to parent";
+        return {};
     }
     auto [pipe_read_fd, pipe_write_fd] = print_fds;
     auto fd_cleaner = android::base::make_scope_guard([&] {
@@ -357,36 +396,48 @@ static Result<Process> start_inc_server_and_stream_signed_files(
     Process child =
             adb_launch_process(adb_path, std::move(args), {connection_fd.get(), pipe_write_fd});
     if (!child) {
-        return ErrnoErrorf("adb: failed to fork");
+        *error = "adb: failed to fork";
+        return {};
     }
     auto server_killer = android::base::make_scope_guard([&] { child.kill(); });
 
     // Block until the Package Manager has received enough blocks to declare the installation
     // successful or failure. Meanwhile, the incremental server is still sending blocks to the
     // device.
-    OR_RETURN(wait_for_installation(pipe_read_fd));
+    if (!wait_for_installation(pipe_read_fd, error)) {
+        return {};
+    }
 
     // adb client exits now but inc-server can continue
     server_killer.Disable();
     return child;
 }
 
-Result<Process> install(const Files& files, const Args& passthrough_args) {
-    std::vector<std::unique_ptr<ISDatabaseEntry>> database = OR_RETURN(build_database(files));
-    unique_fd connection_fd = OR_RETURN(connect_and_send_database(database, passthrough_args));
-    OR_RETURN(send_unsigned_files(connection_fd, database));
-    return start_inc_server_and_stream_signed_files(connection_fd, database);
+std::optional<Process> install(const Files& files, const Args& passthrough_args,
+                               std::string* error) {
+    std::optional<std::vector<std::unique_ptr<ISDatabaseEntry>>> database =
+            build_database(files, error);
+    if (!database.has_value()) {
+        return {};
+    }
+    std::optional<unique_fd> connection_fd =
+            connect_and_send_database(*database, passthrough_args, error);
+    if (!connection_fd.has_value()) {
+        return {};
+    }
+    if (!send_unsigned_files(*connection_fd, *database, error)) {
+        return {};
+    }
+    return start_inc_server_and_stream_signed_files(*connection_fd, *database, error);
 }
 
 std::optional<Process> install(const Files& files, const Args& passthrough_args, bool silent) {
-    Result<Process> res = install(files, passthrough_args);
-    if (!res.ok()) {
-        if (!silent) {
-            fprintf(stderr, "%s.\n", res.error().message().c_str());
-        }
-        return std::nullopt;
+    std::string error;
+    std::optional<Process> res = install(files, passthrough_args, &error);
+    if (!res.has_value() && !silent) {
+        fprintf(stderr, "%s.\n", error.c_str());
     }
-    return std::move(res.value());
+    return res;
 }
 
 }  // namespace incremental
