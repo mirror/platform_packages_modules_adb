@@ -304,7 +304,11 @@ static int install_app_incremental(int argc, const char** argv, bool wait, bool 
     incremental::Args passthrough_args = {};
     for (int i = 0; i < argc; ++i) {
         const auto arg = std::string_view(argv[i]);
-        if (android::base::EndsWithIgnoreCase(arg, ".apk"sv)) {
+        if (android::base::EndsWithIgnoreCase(arg, ".apk"sv) ||
+            android::base::EndsWithIgnoreCase(
+                    arg, ".dm"sv) ||  // dex metadata, for cloud profile and cloud verification
+            android::base::EndsWithIgnoreCase(
+                    arg, ".sdm"sv)) {  // secure dex metadata, for cloud compilation
             last_apk = i;
             if (first_apk == -1) {
                 first_apk = i;
