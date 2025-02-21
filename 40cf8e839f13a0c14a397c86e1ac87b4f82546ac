@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0088c317_0a10e196",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-02-21T19:28:51Z",
+      "side": 1,
+      "message": "Hi Fabien, we are introducing a new file format that needs to be installed through adb. See context at go/art-cloud-compilation-platform-design. Thanks!",
+      "revId": "40cf8e839f13a0c14a397c86e1ac87b4f82546ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
