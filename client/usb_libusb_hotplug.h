@@ -16,15 +16,6 @@
 
 #pragma once
 
-#include "usb_libusb.h"
-
-#include <libusb/libusb.h>
-
 namespace libusb {
-
 void usb_init();
 }
-
-// Only visible to allow inhouse hotplug to inject events.
-LIBUSB_CALL int hotplug_callback(libusb_context*, libusb_device* device, libusb_hotplug_event event,
-                                 void*);
