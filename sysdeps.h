@@ -24,6 +24,10 @@
 #  undef _WIN32
 #endif
 
+// Include this protobuf header first, because it uses some write() calls
+// that we will undefine later
+#include "google/protobuf/io/coded_stream.h"
+
 #include <errno.h>
 
 #include <optional>
