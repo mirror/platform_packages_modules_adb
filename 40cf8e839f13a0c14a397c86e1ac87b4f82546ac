@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1108f580_223a1bad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-03-05T16:23:39Z",
+      "side": 1,
+      "message": "Sorry for the late reply. Added some context.",
+      "parentUuid": "43c3366e_c1968cce",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 42
+      },
+      "revId": "40cf8e839f13a0c14a397c86e1ac87b4f82546ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0088c317_0a10e196",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2025-02-21T21:27:14Z",
       "side": 1,
       "message": "Please, add a comment and a (publicly available) link to explain what a `sdm` file is.",
+      "range": {
+        "startLine": 542,
+        "startChar": 54,
+        "endLine": 542,
+        "endChar": 57
+      },
+      "revId": "40cf8e839f13a0c14a397c86e1ac87b4f82546ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49565684_7afc5eb3",
+        "filename": "client/adb_install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-03-05T16:23:39Z",
+      "side": 1,
+      "message": "Added a comment. However, this feature is new, so we haven\u0027t had any public doc about it.",
+      "parentUuid": "7621fb14_6a91bd4e",
       "range": {
         "startLine": 542,
         "startChar": 54,
