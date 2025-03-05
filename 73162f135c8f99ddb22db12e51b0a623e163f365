@@ -26,6 +26,90 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c21eed0_b81d8d2d",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-05T20:43:22Z",
+      "side": 1,
+      "message": "`unsigned_files`",
+      "range": {
+        "startLine": 197,
+        "startChar": 73,
+        "endLine": 197,
+        "endChar": 89
+      },
+      "revId": "73162f135c8f99ddb22db12e51b0a623e163f365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c47f7ef6_bac4c59d",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-05T20:43:22Z",
+      "side": 1,
+      "message": "Put all of this in a function `send_unsigned_files`",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6739723d_0e3f5d6e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 176,
+                "startChar": 0,
+                "endLine": 176,
+                "endChar": 0
+              },
+              "replacement": "\nstatic void send_unsigned_files(const std::vector\u003cstd::pair\u003cint, unique_fd\u003e\u003e\u0026 stdin_mode_files,\n                                int connection_fd, bool silent) {\n    if (!stdin_mode_files.empty()) {\n        printf(\"Sending unsigned files...\\n\");\n    }\n    for (const auto\u0026 [index, fd] : stdin_mode_files) {\n        copy_to_file(fd.get(), connection_fd);\n    }\n}\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 205,
+                "startChar": 0,
+                "endLine": 208,
+                "endChar": 0
+              },
+              "replacement": "    send_unsigned_files(stdin_mode_files, connection_fd.get(), silent);\n\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 210,
+                "startChar": 0,
+                "endLine": 211,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "73162f135c8f99ddb22db12e51b0a623e163f365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f02d844_003b62ae",
         "filename": "client/incremental_server.cpp",
         "patchSetId": 3
