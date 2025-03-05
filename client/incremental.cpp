@@ -16,6 +16,7 @@
 
 #include "incremental.h"
 
+#include "adb_unique_fd.h"
 #include "incremental_utils.h"
 
 #include <android-base/file.h>
@@ -32,6 +33,11 @@ using namespace std::literals;
 namespace incremental {
 
 using android::base::StringPrintf;
+
+struct UnsignedFile {
+    int file_id;
+    unique_fd fd;
+};
 
 // Read, verify and return the signature bytes. Keeping fd at the position of start of verity tree.
 static std::pair<unique_fd, std::vector<char>> read_signature(Size file_size,
@@ -111,16 +117,28 @@ static std::pair<unique_fd, std::string> read_and_encode_signature(Size file_siz
 }
 
 // Send install-incremental to the device along with properly configured file descriptors in
-// streaming format. Once connection established, send all fs-verity tree bytes.
-static unique_fd start_install(const Files& files, const Args& passthrough_args, bool silent) {
+// streaming format.
+// Return files that don't have signatures to `unsigned_files`, where each entry is a pair of the
+// file id and the fd. The caller is expected to send those files through stdin before streaming the
+// rest.
+static unique_fd start_install(const Files& files, const Args& passthrough_args, bool silent,
+                               std::vector<UnsignedFile>* unsigned_files) {
     std::vector<std::string> command_args{"package", "install-incremental"};
     command_args.insert(command_args.end(), passthrough_args.begin(), passthrough_args.end());
 
     for (int i = 0, size = files.size(); i < size; ++i) {
         const auto& file = files[i];
 
+        unique_fd fd(adb_open(file.c_str(), O_RDONLY));
+        if (fd < 0) {
+            if (!silent) {
+                fprintf(stderr, "Failed to open input file: %s.\n", file.c_str());
+            }
+            return {};
+        }
+
         struct stat st;
-        if (stat(file.c_str(), &st)) {
+        if (fstat(fd.get(), &st)) {
             if (!silent) {
                 fprintf(stderr, "Failed to stat input file %s. Abort.\n", file.c_str());
             }
@@ -132,8 +150,18 @@ static unique_fd start_install(const Files& files, const Args& passthrough_args,
             return {};
         }
 
-        auto file_desc = StringPrintf("%s:%lld:%d:%s:1", android::base::Basename(file).c_str(),
-                                      (long long)st.st_size, i, signature.c_str());
+        std::string file_desc;
+        if (signature_fd.ok()) {
+            // Signed files. Will be sent in streaming mode.
+            file_desc = StringPrintf("%s:%lld:%d:%s:1", android::base::Basename(file).c_str(),
+                                     (long long)st.st_size, i, signature.c_str());
+        } else {
+            // Unsigned files. Will be sent in stdin mode.
+            file_desc = StringPrintf("%s:%lld:%d", android::base::Basename(file).c_str(),
+                                     (long long)st.st_size, i);
+            unsigned_files->push_back(UnsignedFile{.file_id = i, .fd = std::move(fd)});
+        }
+
         command_args.push_back(std::move(file_desc));
     }
 
@@ -168,11 +196,34 @@ bool can_install(const Files& files) {
     return true;
 }
 
+bool send_and_mark_unsigned_files(borrowed_fd connection_fd,
+                                  const std::vector<UnsignedFile>& unsigned_files, Files* files) {
+    if (!unsigned_files.empty()) {
+        printf("Sending unsigned files...\n");
+    }
+    for (const auto& [index, fd] : unsigned_files) {
+        if (!copy_to_file(fd.get(), connection_fd.get())) {
+            return false;
+        }
+        (*files)[index] = "-";
+    }
+    return true;
+}
+
 std::optional<Process> install(const Files& files, const Args& passthrough_args, bool silent) {
-    auto connection_fd = start_install(files, passthrough_args, silent);
+    std::vector<UnsignedFile> unsigned_files;
+    auto connection_fd = start_install(files, passthrough_args, silent, &unsigned_files);
     if (connection_fd < 0) {
         if (!silent) {
             fprintf(stderr, "adb: failed to initiate installation on device.\n");
+        }
+        return {};
+    }
+
+    Files filtered_files = files;
+    if (!send_and_mark_unsigned_files(connection_fd, unsigned_files, &filtered_files)) {
+        if (!silent) {
+            fprintf(stderr, "adb: failed to send unsigned files.\n");
         }
         return {};
     }
@@ -194,7 +245,7 @@ std::optional<Process> install(const Files& files, const Args& passthrough_args,
     auto pipe_write_fd_param = std::to_string(cast_handle_to_int(adb_get_os_handle(pipe_write_fd)));
     close_on_exec(pipe_read_fd);
 
-    std::vector<std::string> args(std::move(files));
+    std::vector<std::string> args(std::move(filtered_files));
     args.insert(args.begin(), {"inc-server", fd_param, pipe_write_fd_param});
     auto child =
             adb_launch_process(adb_path, std::move(args), {connection_fd.get(), pipe_write_fd});
