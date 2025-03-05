@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bde44cb6_42cc0d59",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-03-05T23:26:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89e66258_4de9462c",
+      "range": {
+        "startLine": 121,
+        "startChar": 43,
+        "endLine": 121,
+        "endChar": 52
+      },
+      "revId": "73162f135c8f99ddb22db12e51b0a623e163f365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c21eed0_b81d8d2d",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-05T20:43:22Z",
       "side": 1,
       "message": "`unsigned_files`",
+      "range": {
+        "startLine": 197,
+        "startChar": 73,
+        "endLine": 197,
+        "endChar": 89
+      },
+      "revId": "73162f135c8f99ddb22db12e51b0a623e163f365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e62f0eca_cc760466",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-03-05T23:26:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c21eed0_b81d8d2d",
       "range": {
         "startLine": 197,
         "startChar": 73,
@@ -108,6 +156,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4f36bfc_2372b816",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-03-05T23:26:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c47f7ef6_bac4c59d",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 5
+      },
+      "revId": "73162f135c8f99ddb22db12e51b0a623e163f365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f02d844_003b62ae",
@@ -149,6 +221,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdd7631e_2b01e39d",
+        "filename": "client/incremental_server.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-03-05T23:26:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f02d844_003b62ae",
+      "range": {
+        "startLine": 712,
+        "startChar": 44,
+        "endLine": 712,
+        "endChar": 53
+      },
+      "revId": "73162f135c8f99ddb22db12e51b0a623e163f365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "533f4865_2a3ca8ed",
@@ -186,6 +282,30 @@
           ]
         }
       ],
+      "revId": "73162f135c8f99ddb22db12e51b0a623e163f365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "788f879a_770be33a",
+        "filename": "client/incremental_server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-03-05T23:26:40Z",
+      "side": 1,
+      "message": "Sorry, I can\u0027t. I need to preserve the file ids (0, 1, 2, ...) because the package manager requests files by file ids during streaming. The placeholders are for occupying the file ids. Removing files from the list will cause the file ids to shift, resulting in wrong files being transmited during streaming.",
+      "parentUuid": "533f4865_2a3ca8ed",
+      "range": {
+        "startLine": 23,
+        "startChar": 35,
+        "endLine": 23,
+        "endChar": 57
+      },
       "revId": "73162f135c8f99ddb22db12e51b0a623e163f365",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
