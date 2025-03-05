@@ -33,7 +33,8 @@ void restart_root_service(unique_fd fd) {
         WriteFdExactly(fd.get(), "adbd is already running as root\n");
         return;
     }
-    if (!__android_log_is_debuggable()) {
+    if (!__android_log_is_debuggable() &&
+        !android::base::GetBoolProperty("ro.force.debuggable", false)) {
         WriteFdExactly(fd.get(), "adbd cannot run as root in production builds\n");
         return;
     }
