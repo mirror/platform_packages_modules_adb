@@ -18,17 +18,20 @@
 
 #include "incremental_utils.h"
 
+#include <algorithm>
+#include <array>
+#include <cstring>
+#include <numeric>
+#include <unordered_set>
+#include <utility>
+
 #include <android-base/endian.h>
+#include <android-base/errors.h>
 #include <android-base/mapped_file.h>
+#include <android-base/result.h>
 #include <android-base/strings.h>
 #include <ziparchive/zip_archive.h>
 #include <ziparchive/zip_writer.h>
-
-#include <algorithm>
-#include <array>
-#include <cinttypes>
-#include <numeric>
-#include <unordered_set>
 
 #include "adb_io.h"
 #include "adb_trace.h"
@@ -37,6 +40,8 @@
 using namespace std::literals;
 
 namespace incremental {
+
+using ::android::base::Result;
 
 static constexpr inline int32_t offsetToBlockIndex(int64_t offset) {
     return (offset & ~(kBlockSize - 1)) >> 12;
@@ -64,73 +69,83 @@ Size verity_tree_size_for_file(Size fileSize) {
     return verity_tree_blocks_for_file(fileSize) * kBlockSize;
 }
 
-static inline int32_t read_int32(borrowed_fd fd) {
+static inline Result<int32_t> read_int32(borrowed_fd fd) {
     int32_t result;
-    return ReadFdExactly(fd, &result, sizeof(result)) ? result : -1;
+    if (!ReadFdExactly(fd, &result, sizeof(result))) {
+        return Errorf("Failed to read int: {}", errno == 0 ? "End of file" : strerror(errno));
+    }
+    return result;
 }
 
-static inline int32_t skip_int(borrowed_fd fd) {
-    return adb_lseek(fd, 4, SEEK_CUR);
+static inline Result<void> skip_int(borrowed_fd fd) {
+    if (adb_lseek(fd, 4, SEEK_CUR) < 0) {
+        return ErrnoErrorf("Failed to seek");
+    }
+    return {};
 }
 
-static inline void append_int(borrowed_fd fd, std::vector<char>* bytes) {
-    int32_t le_val = read_int32(fd);
+static inline Result<void> append_int(borrowed_fd fd, std::vector<char>* bytes) {
+    int32_t le_val = OR_RETURN(read_int32(fd));
     auto old_size = bytes->size();
     bytes->resize(old_size + sizeof(le_val));
     memcpy(bytes->data() + old_size, &le_val, sizeof(le_val));
+    return {};
 }
 
-static inline bool append_bytes_with_size(borrowed_fd fd, std::vector<char>* bytes,
-                                          int* bytes_left) {
-    int32_t le_size = read_int32(fd);
-    if (le_size < 0) {
-        return false;
-    }
+static inline Result<void> append_bytes_with_size(borrowed_fd fd, std::vector<char>* bytes,
+                                                  int* bytes_left) {
+    int32_t le_size = OR_RETURN(read_int32(fd));
     int32_t size = int32_t(le32toh(le_size));
     if (size < 0 || size > *bytes_left) {
-        return false;
+        return Errorf("Invalid size {}", size);
     }
     if (size == 0) {
-        return true;
+        return {};
     }
     *bytes_left -= size;
     auto old_size = bytes->size();
     bytes->resize(old_size + sizeof(le_size) + size);
     memcpy(bytes->data() + old_size, &le_size, sizeof(le_size));
-    ReadFdExactly(fd, bytes->data() + old_size + sizeof(le_size), size);
-    return true;
+    if (!ReadFdExactly(fd, bytes->data() + old_size + sizeof(le_size), size)) {
+        return ErrnoErrorf("Failed to read data: {}", errno == 0 ? "End of file" : strerror(errno));
+    }
+    return {};
 }
 
-static inline int32_t skip_bytes_with_size(borrowed_fd fd) {
-    int32_t le_size = read_int32(fd);
-    if (le_size < 0) {
-        return -1;
-    }
+static inline Result<void> skip_bytes_with_size(borrowed_fd fd) {
+    int32_t le_size = OR_RETURN(read_int32(fd));
     int32_t size = int32_t(le32toh(le_size));
-    return (int32_t)adb_lseek(fd, size, SEEK_CUR);
-}
-
-std::pair<std::vector<char>, int32_t> read_id_sig_headers(borrowed_fd fd) {
-    std::vector<char> signature;
-    append_int(fd, &signature);  // version
-    int max_size = kMaxSignatureSize - sizeof(int32_t);
-    // hashingInfo and signingInfo
-    if (!append_bytes_with_size(fd, &signature, &max_size) ||
-        !append_bytes_with_size(fd, &signature, &max_size)) {
-        return {};
+    if (size < 0) {
+        return Errorf("Invalid size {}", size);
     }
-    auto le_tree_size = read_int32(fd);
-    auto tree_size = int32_t(le32toh(le_tree_size));  // size of the verity tree
-    return {std::move(signature), tree_size};
+    if (adb_lseek(fd, size, SEEK_CUR) < 0) {
+        return ErrnoErrorf("Failed to seek");
+    }
+    return {};
 }
 
-std::pair<off64_t, ssize_t> skip_id_sig_headers(borrowed_fd fd) {
-    skip_int(fd);                            // version
-    skip_bytes_with_size(fd);                // hashingInfo
-    auto offset = skip_bytes_with_size(fd);  // signingInfo
-    auto le_tree_size = read_int32(fd);
+Result<std::pair<std::vector<char>, int32_t>> read_id_sig_headers(borrowed_fd fd) {
+    std::vector<char> signature;
+    OR_RETURN(append_int(fd, &signature));  // version
+    int max_size = kMaxSignatureSize - sizeof(int32_t);
+    OR_RETURN(append_bytes_with_size(fd, &signature, &max_size));  // hashingInfo
+    OR_RETURN(append_bytes_with_size(fd, &signature, &max_size));  // signingInfo
+    int32_t le_tree_size = OR_RETURN(read_int32(fd));
     auto tree_size = int32_t(le32toh(le_tree_size));  // size of the verity tree
-    return {offset + sizeof(le_tree_size), tree_size};
+    return std::make_pair(std::move(signature), tree_size);
+}
+
+Result<std::pair<off64_t, ssize_t>> skip_id_sig_headers(borrowed_fd fd) {
+    OR_RETURN(skip_int(fd));              // version
+    OR_RETURN(skip_bytes_with_size(fd));  // hashingInfo
+    OR_RETURN(skip_bytes_with_size(fd));  // signingInfo
+    int32_t le_tree_size = OR_RETURN(read_int32(fd));
+    int32_t tree_size = int32_t(le32toh(le_tree_size));  // size of the verity tree
+    off_t offset = adb_lseek(fd, 0, SEEK_CUR);
+    if (offset < 0) {
+        return ErrnoErrorf("Failed to get offset");
+    }
+    return std::make_pair(offset, tree_size);
 }
 
 template <class T>

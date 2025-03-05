@@ -16,12 +16,14 @@
 
 #pragma once
 
-#include "adb_unique_fd.h"
-
 #include <optional>
 #include <string>
+#include <vector>
 
-#include "sysdeps.h"
+// "sysdeps.h" has a macro that conflicts with the code included in "android-base/result.h". Use a
+// forward declaration, to avoid including "sysdeps.h". Otherwise, other files can't include both
+// this header and "android-base/result.h".
+class Process;
 
 namespace incremental {
 
@@ -30,8 +32,5 @@ using Args = std::vector<std::string_view>;
 
 bool can_install(const Files& files);
 std::optional<Process> install(const Files& files, const Args& passthrough_args, bool silent);
-
-enum class Result { Success, Failure, None };
-Result wait_for_installation(int read_fd);
 
 }  // namespace incremental

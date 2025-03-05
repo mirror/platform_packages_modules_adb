@@ -18,8 +18,6 @@
 
 #include "incremental_server.h"
 
-#include <android-base/endian.h>
-#include <android-base/strings.h>
 #include <inttypes.h>
 #include <lz4.h>
 #include <stdio.h>
@@ -34,13 +32,19 @@
 #include <type_traits>
 #include <unordered_set>
 
+#include <android-base/endian.h>
+#include <android-base/strings.h>
+
+// "sysdeps.h" has a macro that conflicts with the code included in "android-base/result.h" included
+// in "incremental_utils.h". Include "incremental_utils.h" before others, to avoid the conflict.
+#include "incremental_utils.h"
+
 #include "adb.h"
 #include "adb_client.h"
 #include "adb_io.h"
 #include "adb_trace.h"
 #include "adb_unique_fd.h"
 #include "adb_utils.h"
-#include "incremental_utils.h"
 #include "sysdeps.h"
 
 namespace incremental {
@@ -680,7 +684,13 @@ static std::pair<unique_fd, int64_t> open_signature(int64_t file_size, const cha
         return {};
     }
 
-    auto [tree_offset, tree_size] = skip_id_sig_headers(fd);
+    auto res = skip_id_sig_headers(fd);
+    if (!res.ok()) {
+        D("Invalid signature file '%s': %s", filepath, res.error().message().c_str());
+        return {};
+    }
+
+    auto [tree_offset, tree_size] = std::move(res.value());
     if (auto expected = verity_tree_size_for_file(file_size); tree_size != expected) {
         error_exit("Verity tree size mismatch in signature file: %s [was %lld, expected %lld].\n",
                    signature_file.c_str(), (long long)tree_size, (long long)expected);

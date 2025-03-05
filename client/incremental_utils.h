@@ -26,6 +26,7 @@
 #include <stdint.h>
 
 #include <android-base/off64_t.h>
+#include <android-base/result.h>
 
 namespace incremental {
 
@@ -43,7 +44,7 @@ std::vector<int32_t> PriorityBlocksForFile(const std::string& filepath, borrowed
 Size verity_tree_blocks_for_file(Size fileSize);
 Size verity_tree_size_for_file(Size fileSize);
 
-std::pair<std::vector<char>, int32_t> read_id_sig_headers(borrowed_fd fd);
-std::pair<off64_t, ssize_t> skip_id_sig_headers(borrowed_fd fd);
+android::base::Result<std::pair<std::vector<char>, int32_t>> read_id_sig_headers(borrowed_fd fd);
+android::base::Result<std::pair<off64_t, ssize_t>> skip_id_sig_headers(borrowed_fd fd);
 
 }  // namespace incremental
