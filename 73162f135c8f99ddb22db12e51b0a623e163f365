@@ -1,0 +1,109 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89e66258_4de9462c",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-05T20:38:46Z",
+      "side": 1,
+      "message": "Create a struct.",
+      "range": {
+        "startLine": 121,
+        "startChar": 43,
+        "endLine": 121,
+        "endChar": 52
+      },
+      "revId": "73162f135c8f99ddb22db12e51b0a623e163f365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f02d844_003b62ae",
+        "filename": "client/incremental_server.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-05T20:38:46Z",
+      "side": 1,
+      "message": "Delete all these comments. adb codebase does not use them.",
+      "range": {
+        "startLine": 712,
+        "startChar": 44,
+        "endLine": 712,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ea85faf3_28992133",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/incremental_server.cpp",
+              "range": {
+                "startLine": 712,
+                "startChar": 0,
+                "endLine": 714,
+                "endChar": 0
+              },
+              "replacement": "            files.emplace_back(filepath, i, 0, unique_fd(), 0, unique_fd());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "73162f135c8f99ddb22db12e51b0a623e163f365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "533f4865_2a3ca8ed",
+        "filename": "client/incremental_server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-05T20:38:46Z",
+      "side": 1,
+      "message": "I disagree with this placeholder approach. Use a vector and remove them from the list instead.",
+      "range": {
+        "startLine": 23,
+        "startChar": 35,
+        "endLine": 23,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "217d9f4f_f7efad4c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/incremental_server.h",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "// Serve files from the given vector.\nbool serve(int connection_fd, int output_fd, const std::vector\u003cstd::string\u003e\u0026 files);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "73162f135c8f99ddb22db12e51b0a623e163f365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
