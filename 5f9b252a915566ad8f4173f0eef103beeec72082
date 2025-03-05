@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b4db39f_191e5b88",
+        "filename": "client/adb_install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-05T18:57:35Z",
+      "side": 1,
+      "message": "delete .",
+      "range": {
+        "startLine": 542,
+        "startChar": 94,
+        "endLine": 542,
+        "endChar": 95
+      },
+      "revId": "5f9b252a915566ad8f4173f0eef103beeec72082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffb1dea6_d12d55ea",
+        "filename": "client/adb_install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-05T18:57:35Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 544,
+        "startChar": 83,
+        "endLine": 544,
+        "endChar": 84
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f350e2c4_690b149f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/adb_install.cpp",
+              "range": {
+                "startLine": 544,
+                "startChar": 0,
+                "endLine": 545,
+                "endChar": 0
+              },
+              "replacement": "                    file, \".sdm\") ||  // secure dex metadata, for cloud compilation\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5f9b252a915566ad8f4173f0eef103beeec72082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
