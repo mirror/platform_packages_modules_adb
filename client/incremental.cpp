@@ -16,11 +16,18 @@
 
 #include "incremental.h"
 
+#include "adb_unique_fd.h"
 #include "incremental_utils.h"
 
 #include <android-base/file.h>
 #include <android-base/stringprintf.h>
+#include <inttypes.h>
 #include <openssl/base64.h>
+#include <stdint.h>
+#include <algorithm>
+#include <iterator>
+#include <tuple>
+#include <vector>
 
 #include "adb_client.h"
 #include "adb_utils.h"
@@ -32,6 +39,23 @@ using namespace std::literals;
 namespace incremental {
 
 using android::base::StringPrintf;
+
+// Used to be sent as arguments via install-incremental, to describe the IncrementalServer database.
+struct ISDatabaseEntry {
+    static constexpr int kVersion = 1;
+
+    std::string basename;
+    int64_t size;
+    std::string signature;
+
+    std::string serialize(int file_id) const {
+        if (signature.empty()) {
+            return StringPrintf("%s:%" PRId64 ":%d", basename.c_str(), size, file_id);
+        }
+        return StringPrintf("%s:%" PRId64 ":%d:%s:%d", basename.c_str(), size, file_id,
+                            signature.c_str(), kVersion);
+    }
+};
 
 // Read, verify and return the signature bytes. Keeping fd at the position of start of verity tree.
 static std::pair<unique_fd, std::vector<char>> read_signature(Size file_size,
@@ -111,16 +135,40 @@ static std::pair<unique_fd, std::string> read_and_encode_signature(Size file_siz
 }
 
 // Send install-incremental to the device along with properly configured file descriptors in
-// streaming format. Once connection established, send all fs-verity tree bytes.
-static unique_fd start_install(const Files& files, const Args& passthrough_args, bool silent) {
+// streaming format.
+// Returns a tuple of <connection_fd, signed_files, unsigned_files>, where
+// - connection_fd is a socket FD connected to the `abb` deamon on device, where writes to it go to
+//   `pm` shell's stdin and reads from it come from `pm` shell's stdout.
+// - signed_files is a list of files that have signatures. The caller is expected to send those
+//   files via streaming, with file ids being the indexes in the list.
+// - unsigned_files is a list of files that don't have signatures. The caller is expected to send
+//   those files through stdin before streaming the signed ones, in the order specified by the list.
+static std::tuple<unique_fd, Files, std::vector<unique_fd>> start_install(
+        const Files& files, const Args& passthrough_args, bool silent) {
+    Files signed_files;
+    std::vector<unique_fd> unsigned_files;
+
     std::vector<std::string> command_args{"package", "install-incremental"};
     command_args.insert(command_args.end(), passthrough_args.begin(), passthrough_args.end());
+
+    std::vector<ISDatabaseEntry> signed_file_entries;
+    std::vector<ISDatabaseEntry> unsigned_file_entries;
 
     for (int i = 0, size = files.size(); i < size; ++i) {
         const auto& file = files[i];
 
+        // Open the file for reading. If the file is unsigned, we'll return the FD through
+        // `unsigned_files` for the caller to send it through stdin.
+        unique_fd fd(adb_open(file.c_str(), O_RDONLY));
+        if (fd < 0) {
+            if (!silent) {
+                fprintf(stderr, "Failed to open input file: %s.\n", file.c_str());
+            }
+            return {};
+        }
+
         struct stat st;
-        if (stat(file.c_str(), &st)) {
+        if (fstat(fd.get(), &st)) {
             if (!silent) {
                 fprintf(stderr, "Failed to stat input file %s. Abort.\n", file.c_str());
             }
@@ -132,9 +180,35 @@ static unique_fd start_install(const Files& files, const Args& passthrough_args,
             return {};
         }
 
-        auto file_desc = StringPrintf("%s:%lld:%d:%s:1", android::base::Basename(file).c_str(),
-                                      (long long)st.st_size, i, signature.c_str());
-        command_args.push_back(std::move(file_desc));
+        if (signature_fd.ok()) {
+            // Signed files. Will be sent in streaming mode.
+            signed_file_entries.emplace_back(
+                    ISDatabaseEntry{.basename = android::base::Basename(file),
+                                    .size = (long long)st.st_size,
+                                    .signature = std::move(signature)});
+            signed_files.push_back(file);
+        } else {
+            // Unsigned files. Will be sent in stdin mode.
+            unsigned_file_entries.emplace_back(ISDatabaseEntry{
+                    .basename = android::base::Basename(file), .size = (long long)st.st_size});
+            unsigned_files.push_back(std::move(fd));
+        }
+    }
+
+    // Constraints:
+    // - `signed_files` are later passed to IncrementalServer, which assumes the list indexes being
+    //   the file ids, and the file ids for `incremental-install` and IncrementalServer must match.
+    //   Therefore, we assign the leading file ids to the signed files, so their file ids match
+    //   their list indexes in `signed_files`.
+    // - `unsigned_files` are later sent through stdin, while `pm` on the other end assumes the
+    //   inputs being ordered by the file ids incrementally. Therefore, we assign file ids to
+    //   unsigned files in the same order as their list indexes in `unsigned_files`.
+    int file_id = 0;
+    for (const ISDatabaseEntry& entry : signed_file_entries) {
+        command_args.push_back(entry.serialize(file_id++));
+    }
+    for (const ISDatabaseEntry& entry : unsigned_file_entries) {
+        command_args.push_back(entry.serialize(file_id++));
     }
 
     std::string error;
@@ -147,7 +221,7 @@ static unique_fd start_install(const Files& files, const Args& passthrough_args,
         return {};
     }
 
-    return connection_fd;
+    return {std::move(connection_fd), std::move(signed_files), std::move(unsigned_files)};
 }
 
 bool can_install(const Files& files) {
@@ -168,11 +242,31 @@ bool can_install(const Files& files) {
     return true;
 }
 
+bool send_unsigned_files(borrowed_fd connection_fd, const std::vector<unique_fd>& unsigned_files) {
+    if (!unsigned_files.empty()) {
+        printf("Sending unsigned files...\n");
+    }
+    for (const unique_fd& fd : unsigned_files) {
+        if (!copy_to_file(fd.get(), connection_fd.get())) {
+            return false;
+        }
+    }
+    return true;
+}
+
 std::optional<Process> install(const Files& files, const Args& passthrough_args, bool silent) {
-    auto connection_fd = start_install(files, passthrough_args, silent);
+    auto [connection_fd, signed_files, unsigned_files] =
+            start_install(files, passthrough_args, silent);
     if (connection_fd < 0) {
         if (!silent) {
             fprintf(stderr, "adb: failed to initiate installation on device.\n");
+        }
+        return {};
+    }
+
+    if (!send_unsigned_files(connection_fd, unsigned_files)) {
+        if (!silent) {
+            fprintf(stderr, "adb: failed to send unsigned files.\n");
         }
         return {};
     }
@@ -197,8 +291,8 @@ std::optional<Process> install(const Files& files, const Args& passthrough_args,
     // We spawn an incremental server that will be up until all blocks have been fed to the
     // Package Manager. This could take a long time depending on the size of the files to
     // stream so we use a process able to outlive adb.
-    std::vector<std::string> args(std::move(files));
-    args.insert(args.begin(), {"inc-server", fd_param, pipe_write_fd_param});
+    std::vector<std::string> args{"inc-server", fd_param, pipe_write_fd_param};
+    std::move(signed_files.begin(), signed_files.end(), std::back_inserter(args));
     auto child =
             adb_launch_process(adb_path, std::move(args), {connection_fd.get(), pipe_write_fd});
     if (!child) {
