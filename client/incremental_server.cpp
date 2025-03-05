@@ -43,6 +43,8 @@
 #include "incremental_utils.h"
 #include "sysdeps.h"
 
+using namespace std::literals;
+
 namespace incremental {
 
 static constexpr int kHashesPerBlock = kBlockSize / kDigestSize;
@@ -705,6 +707,12 @@ bool serve(int connection_fd, int output_fd, int argc, const char** argv) {
     files.reserve(argc);
     for (int i = 0; i < argc; ++i) {
         auto filepath = argv[i];
+
+        if (filepath == "-"sv) {
+            files.emplace_back(filepath, i, /*size=*/0, /*fd=*/unique_fd(), /*tree_offset=*/0,
+                               /*tree_fd=*/unique_fd());
+            continue;
+        }
 
         auto [file_fd, file_size] = open_fd(filepath);
         auto [sign_fd, sign_offset] = open_signature(file_size, filepath);
