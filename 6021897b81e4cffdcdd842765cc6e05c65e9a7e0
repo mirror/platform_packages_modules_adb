@@ -52,6 +52,24 @@
       "parentUuid": "377121eb_a4ff78e6",
       "revId": "6021897b81e4cffdcdd842765cc6e05c65e9a7e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d25df1a_7dccd885",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-03-06T14:32:50Z",
+      "side": 1,
+      "message": "\u003e I am unsure the risk/reward is worth it. I am quite concerned this is going to break something whereas next to no user is complaining about it. WDYT @enh?\n\nyeah, this has been my problem too --- in particular, i don\u0027t see that there\u0027s an actual problem this solves beyond OCD? is there some setup i\u0027m missing where people have a read-only home directory with a symlink/mount point for a writable dotfiles directory?\n\n\u003e All of those are adb-specific and it\u0027s highly unlikely that any other program would depend on them for some reason...\n\nas i said on the bug: \"hmm, a quick code search turns up quite a lot of test tools that hard-code the ~/.android assumption. so even if we do add .config, we might also need to make sure there\u0027s a symlink in one place or the other to keep existing users working...\"\n\neffectively everyone who decides to use $ANDROID_USER_HOME is going to find they can no longer use any of the tools that assume they know that things like adb keys are in `~/.android`.\n\nthat is \"it\u0027s highly unlikely that any other program would depend on them for some reason\" just isn\u0027t true. there are hundreds of matches in the (sadly now internal-only) google code search.\n\n(annoyingly one thing i can\u0027t search for is \"how many people already have $ANDROID_USER_HOME set\", but i think the number of hard-coded `~/.android`s in various tools is enough to make this a bad idea.)",
+      "parentUuid": "dba1cbd5_d919901b",
+      "revId": "6021897b81e4cffdcdd842765cc6e05c65e9a7e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
