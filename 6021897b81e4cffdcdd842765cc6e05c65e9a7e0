@@ -16,6 +16,24 @@
       "message": "I am unsure the risk/reward is worth it. I am quite concerned this is going to break something whereas next to no user is complaining about it. WDYT @enh?",
       "revId": "6021897b81e4cffdcdd842765cc6e05c65e9a7e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "377121eb_a4ff78e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1987735
+      },
+      "writtenOn": "2025-03-06T13:07:19Z",
+      "side": 1,
+      "message": "Looking at the codebase, it seems like adb only stores three files in the `.android` directory:\n\n- `adb_known_hosts.pb`\n- `adbkey`\n- files with paths to server executables\n\nAll of those are adb-specific and it\u0027s highly unlikely that any other program would depend on them for some reason, but even if it would, the code still prefers the old `~/.android` location so it won\u0027t randomly break anything on an adb upgrade.",
+      "parentUuid": "ecbde97a_2634a78c",
+      "revId": "6021897b81e4cffdcdd842765cc6e05c65e9a7e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
