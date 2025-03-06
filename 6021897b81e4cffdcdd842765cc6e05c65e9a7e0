@@ -88,6 +88,24 @@
       "parentUuid": "3d25df1a_7dccd885",
       "revId": "6021897b81e4cffdcdd842765cc6e05c65e9a7e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f803c392_9f4651d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-03-06T22:14:14Z",
+      "side": 1,
+      "message": "there exist tools that hard-code the assumption that adb stores its stuff in `~/.android`. these tools will break (and maintainers are unlikely to be able to reproduce). this will cause issues/work for people.\n\non the other side: what exactly? what\u0027s the actual benefit of this change? who\u0027s _broken_ right now and would be fixed by this?",
+      "parentUuid": "7cb51599_70a06d9b",
+      "revId": "6021897b81e4cffdcdd842765cc6e05c65e9a7e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
