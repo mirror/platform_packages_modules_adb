@@ -70,6 +70,24 @@
       "parentUuid": "dba1cbd5_d919901b",
       "revId": "6021897b81e4cffdcdd842765cc6e05c65e9a7e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cb51599_70a06d9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1987735
+      },
+      "writtenOn": "2025-03-06T21:16:16Z",
+      "side": 1,
+      "message": "I\u0027d understand the argument if this was an entirely new feature, but `ANDROID_USER_HOME` has existed for a long time and is used by almost all other android tools, so if there are some tools that try to hardcode the `~/.android` path, they\u0027d be broken anyway. \n\n\u003e that is \"it\u0027s highly unlikely that any other program would depend on them for some reason\" just isn\u0027t true. there are hundreds of matches in the (sadly now internal-only) google code search.\n\nIn which case you could just keep the `~/.android` directory and adb will use it by default, you\u0027ll only have to move the files if you want to and if it breaks something and you don\u0027t want to fix the tool you could just move the adb files back",
+      "parentUuid": "3d25df1a_7dccd885",
+      "revId": "6021897b81e4cffdcdd842765cc6e05c65e9a7e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
