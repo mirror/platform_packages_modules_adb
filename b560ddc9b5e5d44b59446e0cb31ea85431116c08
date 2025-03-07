@@ -69,6 +69,24 @@
       "parentUuid": "49e11dd7_3585588e",
       "revId": "b560ddc9b5e5d44b59446e0cb31ea85431116c08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acdb31b1_7b519c9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-03-07T12:15:33Z",
+      "side": 1,
+      "message": "I agree! I also had a hard time understanding how this works. Incremental install is a package manager feature, and the package manager team added the adb support by aosp/1234609. It wasn\u0027t well documented or tested from day one.\n\nAs a member of the ART team, our goal is to test our new feature (go/art-cloud-compilation-platform-design) and verify that it works in the incremental install case. Therefore, we just want to make a few changes to let adb support .sdm and .dm files. I tried my best to add comments on the places that I changed, but I don\u0027t think I have the full context to document the whole incremental install feature. I\u0027m glad you started a doc on this!",
+      "parentUuid": "17d500f3_034d375e",
+      "revId": "b560ddc9b5e5d44b59446e0cb31ea85431116c08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
