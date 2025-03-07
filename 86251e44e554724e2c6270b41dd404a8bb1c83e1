@@ -1,0 +1,338 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a991701_2defb3a2",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-07T17:32:55Z",
+      "side": 1,
+      "message": "Add a short comment. Future adb maintainers will praise your ldap.\n\n// Used to send IncrementalServer database index via `install-incremental`.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "768925d3_a3226eb7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "// Used to send IncrementalServer database index via `install-incremental`.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "86251e44e554724e2c6270b41dd404a8bb1c83e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d2eea03_f3dc1c95",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-07T17:32:55Z",
+      "side": 1,
+      "message": "nit: This is not the greatest name. I can\u0027t really tell what it is used for from it. I feel like `IUDatabaseEntry` would tell us more that this is a descriptor of what the local files database look like.",
+      "range": {
+        "startLine": 40,
+        "startChar": 7,
+        "endLine": 40,
+        "endChar": 26
+      },
+      "revId": "86251e44e554724e2c6270b41dd404a8bb1c83e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fb4551f_ca44972c",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-07T17:32:55Z",
+      "side": 1,
+      "message": "`int64_t`?",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 13
+      },
+      "revId": "86251e44e554724e2c6270b41dd404a8bb1c83e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f3e0e58_b2139b21",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-07T17:32:55Z",
+      "side": 1,
+      "message": "Since you are touching this, maybe create a `constexpr int kVersion \u003d 1` and use that in `IncrementalMetadata`?",
+      "range": {
+        "startLine": 49,
+        "startChar": 43,
+        "endLine": 49,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3926b078_da5c3dcc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "constexpr int kVersion \u003d 1;\n\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "        return StringPrintf(\"%s:%lld:%d:%s:%d\", basename.c_str(), size, file_id, signature.c_str(),\n                            kVersion);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "86251e44e554724e2c6270b41dd404a8bb1c83e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84634dc8_835030b0",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-07T17:32:55Z",
+      "side": 1,
+      "message": "Return a `std::tuple\u003cunique_fd, std::vector\u003cunique_fd\u003e\u003e` instead of having an `out` parameter. This way in `install` you get a cleaner call.\n\n```\nauto [connection_fd, unsigned_files] \u003d start_install...\n```",
+      "range": {
+        "startLine": 137,
+        "startChar": 52,
+        "endLine": 137,
+        "endChar": 90
+      },
+      "revId": "86251e44e554724e2c6270b41dd404a8bb1c83e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac9d0f33_91b2152e",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-07T17:32:55Z",
+      "side": 1,
+      "message": "Why is this check necessary now? We did not do it before. Perhaps add a short comment to explain why we do this (what problem is avoids).",
+      "range": {
+        "startLine": 147,
+        "startChar": 8,
+        "endLine": 147,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "214cbedf_b4520ee1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 147,
+                "startChar": 0,
+                "endLine": 147,
+                "endChar": 0
+              },
+              "replacement": "        // Check if the file is readable. This is to avoid sending a file that is not readable to\n        // the device.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "86251e44e554724e2c6270b41dd404a8bb1c83e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ce6a45_c9d107a0",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-07T17:32:55Z",
+      "side": 1,
+      "message": "This explains **what** is done but not **why** it is done. I would just comment:\n\n// We place the signed files at the beginning so their arg index is unchanged when the unsigned files are discarded after being sent via `stdin`. This is done so indexes in `incremental-install` and IncrementalServer match.",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 86
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d579e166_bbbf518c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 183,
+                "startChar": 0,
+                "endLine": 186,
+                "endChar": 0
+              },
+              "replacement": "    // We place the signed files at the beginning so their arg index is unchanged when the unsigned\n    // files are discarded after sending.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "86251e44e554724e2c6270b41dd404a8bb1c83e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9ef08b2_8fac9136",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-07T17:32:55Z",
+      "side": 1,
+      "message": "I don\u0027t know how the `pm` handles these unsigned files but does it writes something to the output like an error code upon failure? I don\u0027t know how much you guys care about that, feel free to disregard.",
+      "range": {
+        "startLine": 234,
+        "startChar": 11,
+        "endLine": 234,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "165b2955_40972d41",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 207,
+                "startChar": 0,
+                "endLine": 208,
+                "endChar": 0
+              },
+              "replacement": "bool can_install(const Files\u0026 files, bool silent) {\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 211,
+                "startChar": 0,
+                "endLine": 211,
+                "endChar": 0
+              },
+              "replacement": "            if (!silent) {\n                fprintf(stderr, \"Failed to stat input file: %s.\\n\", file.c_str());\n            }\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 218,
+                "startChar": 0,
+                "endLine": 218,
+                "endChar": 0
+              },
+              "replacement": "                if (!silent) {\n                    fprintf(stderr, \"Failed to read signature file: %s.\\n\", file.c_str());\n                }\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 225,
+                "startChar": 0,
+                "endLine": 226,
+                "endChar": 0
+              },
+              "replacement": "bool send_unsigned_files(borrowed_fd connection_fd, const std::vector\u003cunique_fd\u003e\u0026 unsigned_files,\n                         bool silent) {\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 231,
+                "startChar": 0,
+                "endLine": 231,
+                "endChar": 0
+              },
+              "replacement": "            if (!silent) {\n                fprintf(stderr, \"Failed to send unsigned file.\\n\");\n            }\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 249,
+                "startChar": 0,
+                "endLine": 253,
+                "endChar": 0
+              },
+              "replacement": "    if (!send_unsigned_files(connection_fd, unsigned_files, silent)) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "86251e44e554724e2c6270b41dd404a8bb1c83e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
