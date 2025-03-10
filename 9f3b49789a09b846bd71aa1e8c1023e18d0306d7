@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "904412d4_b9f0b8e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-10T17:31:39Z",
+      "side": 1,
+      "message": "Do you have example of cases where you need to debug something on user build rather than user_debug/eng?",
+      "revId": "9f3b49789a09b846bd71aa1e8c1023e18d0306d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "199688c9_2ab1fdc1",
+        "filename": "daemon/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-10T17:31:39Z",
+      "side": 1,
+      "message": "This is the only change that is needed in this CL. This function is the source of thruth whether `adbd` should remain root or not. \n\n1. Why all the other changes in the other functions?\n\n2. Don\u0027t change the variable `ro_debuggable` meaning, create a new one.",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 66,
+        "endChar": 34
+      },
+      "revId": "9f3b49789a09b846bd71aa1e8c1023e18d0306d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aac23ac_1b42f4f7",
+        "filename": "daemon/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-10T17:31:39Z",
+      "side": 1,
+      "message": "You copy-pasted the same code seven times in this CL!\n\nThis should be a function.",
+      "range": {
+        "startLine": 225,
+        "startChar": 8,
+        "endLine": 225,
+        "endChar": 68
+      },
+      "revId": "9f3b49789a09b846bd71aa1e8c1023e18d0306d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
