@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ad5947f_119a553a",
+        "filename": "daemon/mdns.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-03-11T16:14:45Z",
+      "side": 1,
+      "message": "if you\u0027re going with std::strings, you can always `std::to_string(ADB_SECURE_SERVICE_VERSION)` here and lose the duplicated constant.\n\n(alternatively, see the bug for the correct preprocessor hack.)",
+      "revId": "f109e66a6f7090125f43b3ed872026e88f466fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
