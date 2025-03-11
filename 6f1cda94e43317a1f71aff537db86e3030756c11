@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86d72247_9a1e1fd0",
+        "filename": "daemon/mdns.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-03-11T16:57:47Z",
+      "side": 1,
+      "message": "why not use the existing constant?",
+      "revId": "6f1cda94e43317a1f71aff537db86e3030756c11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
