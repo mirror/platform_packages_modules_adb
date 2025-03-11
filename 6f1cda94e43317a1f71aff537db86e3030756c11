@@ -16,6 +16,24 @@
       "message": "why not use the existing constant?",
       "revId": "6f1cda94e43317a1f71aff537db86e3030756c11",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbae911c_fe7455bc",
+        "filename": "daemon/mdns.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-11T17:49:30Z",
+      "side": 1,
+      "message": "Sorry, I completely misundertood what you mean. Using ADB_SECURE_SERVICE_VERSION is you suggested.",
+      "parentUuid": "86d72247_9a1e1fd0",
+      "revId": "6f1cda94e43317a1f71aff537db86e3030756c11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

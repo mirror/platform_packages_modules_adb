@@ -16,6 +16,24 @@
       "message": "if you\u0027re going with std::strings, you can always `std::to_string(ADB_SECURE_SERVICE_VERSION)` here and lose the duplicated constant.\n\n(alternatively, see the bug for the correct preprocessor hack.)",
       "revId": "f109e66a6f7090125f43b3ed872026e88f466fc2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec81d838_e89ad1a7",
+        "filename": "daemon/mdns.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-11T17:49:30Z",
+      "side": 1,
+      "message": "Agreed that using an int is better, I refactored to using `std::to_string`.\n\nHowever I still prefer to move away from macros. Also this version number is not used at all so I will keep it in this translation unit for now. We can move it somewhere else when we use it.",
+      "parentUuid": "1ad5947f_119a553a",
+      "revId": "f109e66a6f7090125f43b3ed872026e88f466fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
