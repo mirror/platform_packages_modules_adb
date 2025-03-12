@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57c363b5_e53a17fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2025-03-12T07:15:52Z",
+      "side": 1,
+      "message": "My thought is little different, I think we can prevent vsock connection from CID 1(local) but not certain about CID 2(host), with considering Cuttlefish or similar cases that Android is running as VM and host wants to establish ADB connection with Android VM.",
+      "parentUuid": "54703975_a75d5572",
+      "revId": "e2a7f0dd44f46e02194af84d514f39adb2e1c2ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "daded34f_20465816",
         "filename": "daemon/main.cpp",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2025-03-12T06:01:48Z",
       "side": 1,
       "message": "Why can\u0027t we just have `service.adb.listen_addrs\u003dvsock:5555` in the prop file?",
+      "range": {
+        "startLine": 273,
+        "startChar": 56,
+        "endLine": 273,
+        "endChar": 80
+      },
+      "revId": "e2a7f0dd44f46e02194af84d514f39adb2e1c2ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7b18225_cd230fdc",
+        "filename": "daemon/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2025-03-12T07:15:52Z",
+      "side": 1,
+      "message": "I assume your suggestion as appending sysprop setting on `device.mk` or similar. But I\u0027m afraid of losing some desired setup with overwriting.\n\nFor instance, set sysprop as `service.adb.listen_addrs\u003dvsock:5555` for all devices and `service.adb.listen_addrs\u003dvsock:6666` for device A. Can we listen to both 5555 and 6666 for this case then, without overwriting either of one?",
+      "parentUuid": "daded34f_20465816",
       "range": {
         "startLine": 273,
         "startChar": 56,
