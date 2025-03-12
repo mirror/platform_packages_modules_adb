@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54703975_a75d5572",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2025-03-12T06:01:48Z",
+      "side": 1,
+      "message": "in addition to this, presumably in a separate CL, for a better security, we may want to prevent vsock connections from CID 1 (local) and 2 (host) so that we make sure that vsock connections are only from VMs, not from Android. (or the CID could be from a sysprop which is set by AVF)\n\nthe peer address check could be done around [1].\n\n[1] https://cs.android.com/android/platform/superproject/main/+/main:packages/modules/adb/daemon/transport_socket_server.cpp;drc\u003dfeeaabff2282c7650c2adc5f2fc4abbc20bdd98a;l\u003d73",
+      "revId": "e2a7f0dd44f46e02194af84d514f39adb2e1c2ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daded34f_20465816",
+        "filename": "daemon/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2025-03-12T06:01:48Z",
+      "side": 1,
+      "message": "Why can\u0027t we just have `service.adb.listen_addrs\u003dvsock:5555` in the prop file?",
+      "range": {
+        "startLine": 273,
+        "startChar": 56,
+        "endLine": 273,
+        "endChar": 80
+      },
+      "revId": "e2a7f0dd44f46e02194af84d514f39adb2e1c2ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
