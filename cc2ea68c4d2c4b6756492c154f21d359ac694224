@@ -128,6 +128,24 @@
       "parentUuid": "37447a5f_88c1f49f",
       "revId": "cc2ea68c4d2c4b6756492c154f21d359ac694224",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a0d48f4_669bc9ba",
+        "filename": "docs/dev/debugging.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-03-12T17:44:51Z",
+      "side": 1,
+      "message": "ah, might be worth fixing then...",
+      "parentUuid": "b9aa64a2_3fe739a0",
+      "revId": "cc2ea68c4d2c4b6756492c154f21d359ac694224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
