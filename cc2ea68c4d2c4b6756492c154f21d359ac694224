@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6143c102_5f05a544",
+        "filename": "docs/dev/debugging.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-12T17:42:11Z",
+      "side": 1,
+      "message": "Sorry :( . Thank you.",
+      "parentUuid": "424a2efe_f6325366",
+      "range": {
+        "startLine": 51,
+        "startChar": 32,
+        "endLine": 51,
+        "endChar": 38
+      },
+      "revId": "cc2ea68c4d2c4b6756492c154f21d359ac694224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7a8153b_71c3b4f8",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c136924_792d02ad",
+        "filename": "docs/dev/debugging.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-12T17:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7a8153b_71c3b4f8",
+      "range": {
+        "startLine": 57,
+        "startChar": 15,
+        "endLine": 57,
+        "endChar": 25
+      },
+      "revId": "cc2ea68c4d2c4b6756492c154f21d359ac694224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37447a5f_88c1f49f",
@@ -60,6 +108,24 @@
       "writtenOn": "2025-03-12T17:28:57Z",
       "side": 1,
       "message": "this is the one that\u0027s getting deleted, right? so it\u0027s not worth taking advantage of the fact that this is a public global that adbd could just set based on _its_ logging configuration?",
+      "revId": "cc2ea68c4d2c4b6756492c154f21d359ac694224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9aa64a2_3fe739a0",
+        "filename": "docs/dev/debugging.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-12T17:42:11Z",
+      "side": 1,
+      "message": "It is getting deleted on the host (in favor of openscreen) but the one on device will remains mdnsResponder until we can find a suitable replacement.",
+      "parentUuid": "37447a5f_88c1f49f",
       "revId": "cc2ea68c4d2c4b6756492c154f21d359ac694224",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
