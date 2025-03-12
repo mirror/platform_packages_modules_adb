@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52a4b6f5_e5ac4b28",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2025-03-12T18:31:56Z",
+      "side": 1,
+      "message": "not really, at this point it *knows* that it got all those blocks, as the \"SUCCESS\" message means it has finished reading the data needed for the installation, verified the APK format and committed the session. System won\u0027t need more pages from that app anymore, it\u0027s the app itself that may want them",
+      "range": {
+        "startLine": 235,
+        "startChar": 51,
+        "endLine": 235,
+        "endChar": 97
+      },
+      "revId": "c5e0e0c03009a46cbc4d7dcf7837233cd2d5f91f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "517b17d6_1854fea2",
+        "filename": "docs/dev/incremental-install.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2025-03-12T18:31:56Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4891d544_b74af7d4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/dev/incremental-install.md",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c5e0e0c03009a46cbc4d7dcf7837233cd2d5f91f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5742d9d_b9950c24",
+        "filename": "docs/dev/incremental-install.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2025-03-12T18:31:56Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 55,
+        "startChar": 7,
+        "endLine": 55,
+        "endChar": 9
+      },
+      "revId": "c5e0e0c03009a46cbc4d7dcf7837233cd2d5f91f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
