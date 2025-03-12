@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b92ed137_bd120352",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-12T18:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25a7b4df_7bd7fc5d",
+      "range": {
+        "startLine": 235,
+        "startChar": 74,
+        "endLine": 235,
+        "endChar": 88
+      },
+      "revId": "4ea6a4278ade4201f6b43862d03265425607c369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "342c6016_ee3c9830",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-03-11T19:18:30Z",
       "side": 1,
       "message": "I\u0027d also mention that incremental needs v4 signature, it won\u0027t work without it",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 70
+      },
+      "revId": "4ea6a4278ade4201f6b43862d03265425607c369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e1542c5_9bf884ab",
+        "filename": "docs/dev/incremental-install.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-12T18:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "342c6016_ee3c9830",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6d777cb_a7b5ff61",
+        "filename": "docs/dev/incremental-install.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-12T18:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35773e1f_52835487",
+      "range": {
+        "startLine": 23,
+        "startChar": 29,
+        "endLine": 23,
+        "endChar": 78
+      },
+      "revId": "4ea6a4278ade4201f6b43862d03265425607c369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5ec36d1_341386b0",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-03-11T19:18:30Z",
       "side": 1,
       "message": "there are two phases of streaming - \"idle nugget\" and \"rest\"\nDuring the first phase, which takes part during the installation, any missing page used to be considered a fatal error and the installation gets aborted instead of PM waiting for the page to arrive.\n\nThis works fine with Play - they can collect the page read logs and stream the exact set of pages in the proper order to make installation work with no missing pages. For adb this didn\u0027t work though - we don\u0027t have this read log profile, so instead of failing immediately we decrease the timeout from 10s to 7s.\n\nI\u0027d say that adb sends the pages in the order it assumes they will be accessed in, and then the rest of them start to end. If the USB connection is slow (2.0) and the apk is big (gigabytes for some debug game builds), just streaming start to end causes read timeouts",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "4ea6a4278ade4201f6b43862d03265425607c369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20a8ebd9_378f9967",
+        "filename": "docs/dev/incremental-install.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-12T18:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5ec36d1_341386b0",
       "range": {
         "startLine": 31,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95b353a6_7b9add02",
+        "filename": "docs/dev/incremental-install.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-12T18:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ba7aa7f_21d9bee7",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 63
+      },
+      "revId": "4ea6a4278ade4201f6b43862d03265425607c369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47b30651_e5abe76a",
@@ -146,6 +266,30 @@
       "writtenOn": "2025-03-11T19:18:30Z",
       "side": 1,
       "message": ".idsig",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 7
+      },
+      "revId": "4ea6a4278ade4201f6b43862d03265425607c369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac9223ff_51b7bdf7",
+        "filename": "docs/dev/incremental-install.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-12T18:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47b30651_e5abe76a",
       "range": {
         "startLine": 61,
         "startChar": 2,
@@ -193,6 +337,30 @@
           ]
         }
       ],
+      "revId": "4ea6a4278ade4201f6b43862d03265425607c369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "197df002_365e8dab",
+        "filename": "docs/dev/incremental-install.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-12T18:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeccbdad_27e07419",
+      "range": {
+        "startLine": 98,
+        "startChar": 36,
+        "endLine": 98,
+        "endChar": 53
+      },
       "revId": "4ea6a4278ade4201f6b43862d03265425607c369",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
