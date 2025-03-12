@@ -289,19 +289,17 @@ int adbd_main() {
             // Listen on TCP and VSOCK port specified by service.adb.tcp.port property.
             addrs.push_back(android::base::StringPrintf("tcp:%d", port));
             addrs.push_back(android::base::StringPrintf("vsock:%d", port));
-            setup_adb(addrs);
         } else if (!is_usb) {
             // Listen on default port.
             addrs.push_back(
                     android::base::StringPrintf("tcp:%d", DEFAULT_ADB_LOCAL_TRANSPORT_PORT));
-            addrs.push_back(
-                    android::base::StringPrintf("vsock:%d", DEFAULT_ADB_LOCAL_TRANSPORT_PORT));
-            setup_adb(addrs);
         }
     } else {
         addrs = android::base::Split(prop_addr, ",");
-        setup_adb(addrs);
     }
+    // Listen on default vsock port.
+    addrs.push_back(android::base::StringPrintf("vsock:%d", DEFAULT_ADB_LOCAL_TRANSPORT_PORT));
+    setup_adb(addrs);
 
     LOG(INFO) << "adbd started";
 
