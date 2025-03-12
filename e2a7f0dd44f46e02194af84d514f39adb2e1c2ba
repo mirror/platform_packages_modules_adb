@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc34245c_130e68c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2025-03-12T07:40:00Z",
+      "side": 1,
+      "message": "We had a discussion. I am fine with blocking 1 unconditionally, as a starter.",
+      "parentUuid": "885f3395_d2437256",
+      "revId": "e2a7f0dd44f46e02194af84d514f39adb2e1c2ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "daded34f_20465816",
         "filename": "daemon/main.cpp",
         "patchSetId": 1
@@ -91,6 +109,30 @@
       "side": 1,
       "message": "I assume your suggestion as appending sysprop setting on `device.mk` or similar. But I\u0027m afraid of losing some desired setup with overwriting.\n\nFor instance, set sysprop as `service.adb.listen_addrs\u003dvsock:5555` for all devices and `service.adb.listen_addrs\u003dvsock:6666` for device A. Can we listen to both 5555 and 6666 for this case then, without overwriting either of one?",
       "parentUuid": "daded34f_20465816",
+      "range": {
+        "startLine": 273,
+        "startChar": 56,
+        "endLine": 273,
+        "endChar": 80
+      },
+      "revId": "e2a7f0dd44f46e02194af84d514f39adb2e1c2ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbb9d71c_37c1179d",
+        "filename": "daemon/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2025-03-12T07:40:00Z",
+      "side": 1,
+      "message": "Yes, that makes sense. I can\u0027t think of a better way of handling that case. The way this is currently written then looks fine with me.",
+      "parentUuid": "c7b18225_cd230fdc",
       "range": {
         "startLine": 273,
         "startChar": 56,
