@@ -72,6 +72,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc01c577_90fa30c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2025-03-12T07:48:52Z",
+      "side": 1,
+      "message": "After offline discussion, there are 2 TODO items:\n- Restrict vsock connection from CID 1(local).\n- If applicable, have a CID allowlist for communicating with adbd, to restrict connection from sibling VMs without any approval.\n\nI would work those items on the following changes.",
+      "parentUuid": "885f3395_d2437256",
+      "revId": "e2a7f0dd44f46e02194af84d514f39adb2e1c2ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "daded34f_20465816",
@@ -132,6 +150,30 @@
       "writtenOn": "2025-03-12T07:40:00Z",
       "side": 1,
       "message": "Yes, that makes sense. I can\u0027t think of a better way of handling that case. The way this is currently written then looks fine with me.",
+      "parentUuid": "c7b18225_cd230fdc",
+      "range": {
+        "startLine": 273,
+        "startChar": 56,
+        "endLine": 273,
+        "endChar": 80
+      },
+      "revId": "e2a7f0dd44f46e02194af84d514f39adb2e1c2ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59680227_538800a6",
+        "filename": "daemon/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2025-03-12T07:48:52Z",
+      "side": 1,
+      "message": "Resolving this comment with offline discussion. Agreed this concern is valid.",
       "parentUuid": "c7b18225_cd230fdc",
       "range": {
         "startLine": 273,
