@@ -231,6 +231,30 @@
       },
       "revId": "e2a7f0dd44f46e02194af84d514f39adb2e1c2ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e2de926_ca0fb9b2",
+        "filename": "daemon/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-13T15:48:48Z",
+      "side": 1,
+      "message": "This does not scale. We cannot keep on adding ports each time a team needs a guaranteed one. If there is already a vsock on 4444 somewhere and you wan to rely on that you should make it part of CTS then read that prop and use the same socket from your terminal.",
+      "parentUuid": "081155e9_aac9c133",
+      "range": {
+        "startLine": 273,
+        "startChar": 56,
+        "endLine": 273,
+        "endChar": 80
+      },
+      "revId": "e2a7f0dd44f46e02194af84d514f39adb2e1c2ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
