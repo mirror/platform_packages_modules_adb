@@ -207,6 +207,30 @@
       },
       "revId": "e2a7f0dd44f46e02194af84d514f39adb2e1c2ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "081155e9_aac9c133",
+        "filename": "daemon/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2025-03-13T00:48:22Z",
+      "side": 1,
+      "message": "I confirmed build error happens for writing `service.adb.listen_addrs` from 2 or more places.\n```\nerror: found duplicate sysprop assignments:\nservice.adb.listen_addrs\u003dvsock:4444\nservice.adb.listen_addrs\u003dvsock:5555\n```\n\nAlso, overwriting should be happened logically if value for `service.adb.tcp.port` or `persist.adb.tcp.port` is already defined at other places.\nhttps://cs.android.com/android/platform/superproject/main/+/main:packages/modules/adb/daemon/main.cpp;l\u003d273-278\n\nDue to this reason, I want to avoid just writing `service.adb.listen_addrs\u003dvsock:5555`, since I don\u0027t even know newly introducing side effects to build and use 3p devices.",
+      "parentUuid": "35452a4f_1631eb4a",
+      "range": {
+        "startLine": 273,
+        "startChar": 56,
+        "endLine": 273,
+        "endChar": 80
+      },
+      "revId": "e2a7f0dd44f46e02194af84d514f39adb2e1c2ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
