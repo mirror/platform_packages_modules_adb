@@ -255,6 +255,30 @@
       },
       "revId": "e2a7f0dd44f46e02194af84d514f39adb2e1c2ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b42f67_2255b525",
+        "filename": "daemon/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2025-03-14T00:13:34Z",
+      "side": 1,
+      "message": "How do I make CTS for it? What I\u0027m worried at is, overwriting device-specific adbd configuration or causing build failure. If I just write sysprop `service.adb.listen_addrs\u003dvsock:5555`, an arbitrary port may not be opened in specific 3p devices. But isn\u0027t tracking side effect caused by not opening arbitrary port via CTS applicable?",
+      "parentUuid": "2e2de926_ca0fb9b2",
+      "range": {
+        "startLine": 273,
+        "startChar": 56,
+        "endLine": 273,
+        "endChar": 80
+      },
+      "revId": "e2a7f0dd44f46e02194af84d514f39adb2e1c2ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
