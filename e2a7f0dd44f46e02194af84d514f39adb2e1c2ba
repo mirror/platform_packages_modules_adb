@@ -279,6 +279,30 @@
       },
       "revId": "e2a7f0dd44f46e02194af84d514f39adb2e1c2ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a23bfde6_9c8eedb7",
+        "filename": "daemon/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-14T16:58:55Z",
+      "side": 1,
+      "message": "1. The code accept comma separated value. If you want to listen on two ports, why not use `vsock:4444,vsock:5555`?\n\n2. Can you elaborate how this case would happen?\n\n```\nFor instance, set sysprop as service.adb.listen_addrs\u003dvsock:5555\nfor all devices and service.adb.listen_addrs\u003dvsock:6666 for device A.\n```\n\nAre you talking about an OEM changing the settings in `device.mk`?",
+      "parentUuid": "e3b42f67_2255b525",
+      "range": {
+        "startLine": 273,
+        "startChar": 56,
+        "endLine": 273,
+        "endChar": 80
+      },
+      "revId": "e2a7f0dd44f46e02194af84d514f39adb2e1c2ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
