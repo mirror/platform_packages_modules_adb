@@ -128,6 +128,24 @@
       "parentUuid": "cf0e1808_2935a2ac",
       "revId": "7c592da08c2c20457506de71e80c275c7cb87454",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93419f62_58679c5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-03-14T12:51:49Z",
+      "side": 1,
+      "message": "eh, i ignore your weird capitalization (no doubt a child of the 80s, time of weird capitalization in advertising!) ... i just struggled to understand what you were trying to say here. i had to reconstruct it from reading the change, rather than just from the commit message.\n\n(the thing that made me suspect an llm was the \"global variable\" which felt like a classic llm \"kind of, if you squint ... but that\u0027s not helpful\" distraction from the actual point.)\n\nit\u0027s sounds like the seed of a black mirror episode, though, like these people who have a brain injury and afterwards only speak with an italian accent or whatever --- imagine waking up and still being able to write perfectly meaningful c/c++ but unable to write a one-sentence commit message.",
+      "parentUuid": "bcb159e8_5662428f",
+      "revId": "7c592da08c2c20457506de71e80c275c7cb87454",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
