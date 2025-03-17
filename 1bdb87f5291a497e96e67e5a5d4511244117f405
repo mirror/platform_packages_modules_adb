@@ -22,6 +22,30 @@
       },
       "revId": "1bdb87f5291a497e96e67e5a5d4511244117f405",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d4dc329_5864d778",
+        "filename": "docs/dev/adbd_framework.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-17T19:27:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fc7de9f_7d9bde5d",
+      "range": {
+        "startLine": 45,
+        "startChar": 18,
+        "endLine": 45,
+        "endChar": 28
+      },
+      "revId": "1bdb87f5291a497e96e67e5a5d4511244117f405",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
