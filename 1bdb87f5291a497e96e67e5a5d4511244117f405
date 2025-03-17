@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fc7de9f_7d9bde5d",
+        "filename": "docs/dev/adbd_framework.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-03-17T17:02:40Z",
+      "side": 1,
+      "message": "maintainer",
+      "range": {
+        "startLine": 45,
+        "startChar": 18,
+        "endLine": 45,
+        "endChar": 28
+      },
+      "revId": "1bdb87f5291a497e96e67e5a5d4511244117f405",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
