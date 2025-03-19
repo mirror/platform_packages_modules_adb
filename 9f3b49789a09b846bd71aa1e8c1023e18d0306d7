@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4cdf6693_ddccb0cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-19T16:52:58Z",
+      "side": 1,
+      "message": "But why does adb has to be root to profile these?",
+      "parentUuid": "68700fd5_b9a55983",
+      "revId": "9f3b49789a09b846bd71aa1e8c1023e18d0306d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "199688c9_2ab1fdc1",
         "filename": "daemon/main.cpp",
         "patchSetId": 1
@@ -85,6 +103,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7eccf50a_7213ce7b",
+        "filename": "daemon/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-19T16:52:58Z",
+      "side": 1,
+      "message": "You are definitely changing the meaning of variable `bool ro_debuggable` since you are `||` it wit `ro.force.debuggable`.",
+      "parentUuid": "f24d4c18_939dcf6d",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 66,
+        "endChar": 34
+      },
+      "revId": "9f3b49789a09b846bd71aa1e8c1023e18d0306d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7aac23ac_1b42f4f7",
         "filename": "daemon/main.cpp",
         "patchSetId": 1
@@ -120,6 +162,30 @@
       "side": 1,
       "message": "Ack. I can create a new function in adb_utils.cpp. Pls let me know if you have a better suggestion.",
       "parentUuid": "7aac23ac_1b42f4f7",
+      "range": {
+        "startLine": 225,
+        "startChar": 8,
+        "endLine": 225,
+        "endChar": 68
+      },
+      "revId": "9f3b49789a09b846bd71aa1e8c1023e18d0306d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83c2851e_78aa71a2",
+        "filename": "daemon/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-19T16:52:58Z",
+      "side": 1,
+      "message": "`adb_utils` won\u0027t do. It should be somewhere in the `daemon` folder.",
+      "parentUuid": "7f5a0846_5f340605",
       "range": {
         "startLine": 225,
         "startChar": 8,
