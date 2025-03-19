@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68700fd5_b9a55983",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3911142
+      },
+      "writtenOn": "2025-03-19T00:10:30Z",
+      "side": 1,
+      "message": "Performance and power testcases require user build, as they closely represent final release builds. Any other build variant will add debug code which deviates it from release builds.",
+      "parentUuid": "904412d4_b9f0b8e5",
+      "revId": "9f3b49789a09b846bd71aa1e8c1023e18d0306d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "199688c9_2ab1fdc1",
         "filename": "daemon/main.cpp",
         "patchSetId": 1
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f24d4c18_939dcf6d",
+        "filename": "daemon/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 3911142
+      },
+      "writtenOn": "2025-03-19T00:10:30Z",
+      "side": 1,
+      "message": "The other changes are required to ensure that the ro.force.debuggable property replicates the behavior of ro.debuggable for adbd. For instance, the change to line #123 is necessary to maintain the capabilities of adbd in root.\n\nWe are not changing the meaning or functionality of ro.debuggable. Instead, we are adding support for the new ro.force.debuggable property.",
+      "parentUuid": "199688c9_2ab1fdc1",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 66,
+        "endChar": 34
+      },
+      "revId": "9f3b49789a09b846bd71aa1e8c1023e18d0306d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7aac23ac_1b42f4f7",
         "filename": "daemon/main.cpp",
         "patchSetId": 1
@@ -54,6 +96,30 @@
       "writtenOn": "2025-03-10T17:31:39Z",
       "side": 1,
       "message": "You copy-pasted the same code seven times in this CL!\n\nThis should be a function.",
+      "range": {
+        "startLine": 225,
+        "startChar": 8,
+        "endLine": 225,
+        "endChar": 68
+      },
+      "revId": "9f3b49789a09b846bd71aa1e8c1023e18d0306d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f5a0846_5f340605",
+        "filename": "daemon/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 3911142
+      },
+      "writtenOn": "2025-03-19T00:10:30Z",
+      "side": 1,
+      "message": "Ack. I can create a new function in adb_utils.cpp. Pls let me know if you have a better suggestion.",
+      "parentUuid": "7aac23ac_1b42f4f7",
       "range": {
         "startLine": 225,
         "startChar": 8,
