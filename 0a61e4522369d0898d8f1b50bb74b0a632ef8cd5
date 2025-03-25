@@ -16,6 +16,24 @@
       "message": "Does it mean we don\u0027t have auto-format on upload anymore (I have no idea what these parameters are used for).",
       "revId": "0a61e4522369d0898d8f1b50bb74b0a632ef8cd5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33195e47_6c15d7dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1058860
+      },
+      "writtenOn": "2025-03-25T16:29:49Z",
+      "side": 1,
+      "message": "FWIW, auto-format is done by clang-format and repohooks.  clang-tidy is a different tool that uses static analysis to find issues/warnings that are less precise than clang warnings, but useful nonetheless.",
+      "parentUuid": "78e6ee0e_b3199cdc",
+      "revId": "0a61e4522369d0898d8f1b50bb74b0a632ef8cd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
