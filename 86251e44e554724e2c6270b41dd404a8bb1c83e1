@@ -65,6 +65,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d31f1efa_f7015bf9",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-03-25T13:10:49Z",
+      "side": 1,
+      "message": "Do you mean `ISDatabaseEntry`?",
+      "parentUuid": "9d2eea03_f3dc1c95",
+      "range": {
+        "startLine": 40,
+        "startChar": 7,
+        "endLine": 40,
+        "endChar": 26
+      },
+      "revId": "86251e44e554724e2c6270b41dd404a8bb1c83e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7481966_994ad27d",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-03-25T13:10:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a991701_2defb3a2",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "86251e44e554724e2c6270b41dd404a8bb1c83e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fb4551f_ca44972c",
@@ -78,6 +126,30 @@
       "writtenOn": "2025-03-07T17:32:55Z",
       "side": 1,
       "message": "`int64_t`?",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 13
+      },
+      "revId": "86251e44e554724e2c6270b41dd404a8bb1c83e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1730fd2b_ecef3d88",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-03-25T13:10:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fb4551f_ca44972c",
       "range": {
         "startLine": 42,
         "startChar": 4,
@@ -139,6 +211,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23b53355_9a43d74a",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-03-25T13:10:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f3e0e58_b2139b21",
+      "range": {
+        "startLine": 49,
+        "startChar": 43,
+        "endLine": 49,
+        "endChar": 44
+      },
+      "revId": "86251e44e554724e2c6270b41dd404a8bb1c83e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84634dc8_835030b0",
@@ -152,6 +248,30 @@
       "writtenOn": "2025-03-07T17:32:55Z",
       "side": 1,
       "message": "Return a `std::tuple\u003cunique_fd, std::vector\u003cunique_fd\u003e\u003e` instead of having an `out` parameter. This way in `install` you get a cleaner call.\n\n```\nauto [connection_fd, unsigned_files] \u003d start_install...\n```",
+      "range": {
+        "startLine": 137,
+        "startChar": 52,
+        "endLine": 137,
+        "endChar": 90
+      },
+      "revId": "86251e44e554724e2c6270b41dd404a8bb1c83e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c30fa70b_7e78b9a1",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-03-25T13:10:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84634dc8_835030b0",
       "range": {
         "startLine": 137,
         "startChar": 52,
@@ -203,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c84281c6_a83e8582",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-03-25T13:10:49Z",
+      "side": 1,
+      "message": "Added a comment.",
+      "parentUuid": "ac9d0f33_91b2152e",
+      "range": {
+        "startLine": 147,
+        "startChar": 8,
+        "endLine": 147,
+        "endChar": 55
+      },
+      "revId": "86251e44e554724e2c6270b41dd404a8bb1c83e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6ce6a45_c9d107a0",
@@ -240,6 +384,30 @@
           ]
         }
       ],
+      "revId": "86251e44e554724e2c6270b41dd404a8bb1c83e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5957eaaf_f72d9bec",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-03-25T13:10:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6ce6a45_c9d107a0",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 86
+      },
       "revId": "86251e44e554724e2c6270b41dd404a8bb1c83e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -331,6 +499,30 @@
           ]
         }
       ],
+      "revId": "86251e44e554724e2c6270b41dd404a8bb1c83e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11759cdb_9f59a777",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-03-25T13:10:49Z",
+      "side": 1,
+      "message": "I don\u0027t know much about this. AFAIK, `pm` [only logs errors to logcat](https://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/services/core/jni/com_android_server_pm_PackageManagerShellCommandDataLoader.cpp;l\u003d449-453;drc\u003d64c4c0403e3bf8eccc843bce2afebf6b2ae5af87).",
+      "parentUuid": "d9ef08b2_8fac9136",
+      "range": {
+        "startLine": 234,
+        "startChar": 11,
+        "endLine": 234,
+        "endChar": 15
+      },
       "revId": "86251e44e554724e2c6270b41dd404a8bb1c83e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
