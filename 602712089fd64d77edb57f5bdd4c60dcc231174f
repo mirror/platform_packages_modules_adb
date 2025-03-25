@@ -16,6 +16,29 @@
       "message": "Sorry for the super late response! I finally got some time to come back to this. Thanks again for the reivew!",
       "revId": "602712089fd64d77edb57f5bdd4c60dcc231174f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e3f342f_f748a634",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-25T18:22:57Z",
+      "side": 1,
+      "message": "I don\u0027t want to hold this CL longer than necessary but this `start_install` method, returning three different things, no longer makes sense with this addition of unsigned files. This method `install` should look like this.\n\n``` \ninstall() {\n\n   auto fd \u003d open_pm_connection();\n\n   auto database \u003d build_database();\n\n   send_database(fd, database);\n\n   send_unsigned_files(database);\n   \n   ...\n}\n```\n\nI really think it would help the next update to refactor it this way.",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 59
+      },
+      "revId": "602712089fd64d77edb57f5bdd4c60dcc231174f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
