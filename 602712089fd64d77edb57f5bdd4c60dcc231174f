@@ -39,6 +39,30 @@
       },
       "revId": "602712089fd64d77edb57f5bdd4c60dcc231174f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4089fc20_99e63dd4",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-03-26T13:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e3f342f_f748a634",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 59
+      },
+      "revId": "602712089fd64d77edb57f5bdd4c60dcc231174f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
