@@ -1,0 +1,598 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab48c1c7_b574e65e",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-26T17:22:52Z",
+      "side": 1,
+      "message": "filename",
+      "range": {
+        "startLine": 46,
+        "startChar": 16,
+        "endLine": 46,
+        "endChar": 24
+      },
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32cbcb9a_c894001a",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-26T17:22:52Z",
+      "side": 1,
+      "message": "All these fields should be in a `private` section.",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "eb9e8a0d_c95645b4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "    protected:\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "    protected:\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "    protected:\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b85b0d4b_372145e4",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-26T17:22:52Z",
+      "side": 1,
+      "message": "size_t?",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 11
+      },
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a8b5e2c_f088fc42",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-26T17:22:52Z",
+      "side": 1,
+      "message": "This is wrong :) !\n\nWhat you need to do in `create_database` is do a first pass where you detect all signed files and put that in a vector (filename -\u003e signature).\n\nThen iterate on all parameters, skip unsigned and add to the database vector.\nThen iterate on all parameters, skip signed and add to the database vector.\n\nThis way, all fields are private and id is never leaked/set in the constructor.",
+      "range": {
+        "startLine": 48,
+        "startChar": 23,
+        "endLine": 48,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "311c640e_b22b18e4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "    int file_id;\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 171,
+                "startChar": 0,
+                "endLine": 172,
+                "endChar": 0
+              },
+              "replacement": "// Creates a list of IncrementalServer database entries.\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 177,
+                "startChar": 0,
+                "endLine": 179,
+                "endChar": 0
+              },
+              "replacement": "static std::vector\u003cstd::unique_ptr\u003cISDatabaseEntry\u003e\u003e create_database(const Files\u0026 files,\n                                                                     bool silent) {\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 233,
+                "startChar": 0,
+                "endLine": 234,
+                "endChar": 0
+              },
+              "replacement": "        entry-\u003efile_id \u003d database.size() + 1;\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 237,
+                "startChar": 0,
+                "endLine": 238,
+                "endChar": 0
+              },
+              "replacement": "        entry-\u003efile_id \u003d database.size() + 1;\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 375,
+                "startChar": 0,
+                "endLine": 376,
+                "endChar": 0
+              },
+              "replacement": "    std::vector\u003cstd::unique_ptr\u003cISDatabaseEntry\u003e\u003e database \u003d create_database(files, silent);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a716879_0ede72b8",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-26T17:22:52Z",
+      "side": 1,
+      "message": "// Is V4 signed? I am not 100% sure what this means.",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aca811af_17cdfc23",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "    // Is the file signed?\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65bc8d13_d0314372",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-26T17:22:52Z",
+      "side": 1,
+      "message": "// Convert the database entry to a string that can be sent to `pm` as a command-line parameter.",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bd4c8b7b_9bd26cc2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "\n    // Convert the database entry to a string that can be sent to `pm` as a command-line parameter.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97d6b26c_d9947f84",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-26T17:22:52Z",
+      "side": 1,
+      "message": "Is this the format of the database entry? I thought it was the IncrementalServer version? Asked differently, should this value come from the IncrementalServer?",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ebbeff8d_a4f41510",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "    static constexpr int kSignatureVersion \u003d 1;\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "                            signature.c_str(), kSignatureVersion);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aac6ef87_75f3d591",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-26T17:22:52Z",
+      "side": 1,
+      "message": "nit: Why is `read_and_encode_signature` returning this `signature_fd`? It is not used anywhere, shouldn\u0027t it be closed inside the function?",
+      "range": {
+        "startLine": 203,
+        "startChar": 41,
+        "endLine": 203,
+        "endChar": 66
+      },
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dea4626_cc463624",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-26T17:22:52Z",
+      "side": 1,
+      "message": "static bool",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 4
+      },
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ff2aae9_93ce8f4d",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-26T17:22:52Z",
+      "side": 1,
+      "message": "Same comment, reverse the test and use a `continue`.",
+      "range": {
+        "startLine": 292,
+        "startChar": 8,
+        "endLine": 292,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1d0a8102_3ee25f63",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 292,
+                "startChar": 0,
+                "endLine": 303,
+                "endChar": 0
+              },
+              "replacement": "        if (entry-\u003eis_signed()) {\n            continue;\n        }\n        auto unsigned_entry \u003d static_cast\u003cISUnsignedDatabaseEntry*\u003e(entry.get());\n        if (!have_seen) {\n            printf(\"Sending unsigned files...\\n\");\n            have_seen \u003d true;\n        }\n        if (!copy_to_file(unsigned_entry-\u003efd.get(), connection_fd.get())) {\n            if (!silent) {\n                fprintf(stderr, \"adb: failed to send unsigned files.\\n\");\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 304,
+                "startChar": 0,
+                "endLine": 304,
+                "endChar": 0
+              },
+              "replacement": "            return false;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d78fdf1f_75f1e9cc",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-26T17:22:52Z",
+      "side": 1,
+      "message": "static?",
+      "range": {
+        "startLine": 309,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 22
+      },
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a57338a9_24da2348",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-26T17:22:52Z",
+      "side": 1,
+      "message": "Reverse the test to use a `continue` is the file is not signed. This will lower indentation and improve readability.",
+      "range": {
+        "startLine": 335,
+        "startChar": 8,
+        "endLine": 335,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f8c12c9c_ac11521f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 335,
+                "startChar": 0,
+                "endLine": 341,
+                "endChar": 0
+              },
+              "replacement": "        if (!database[i]-\u003eis_signed()) {\n            continue;\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 342,
+                "startChar": 0,
+                "endLine": 342,
+                "endChar": 0
+              },
+              "replacement": "\n        // The incremental server assumes the argument position being the file ids.\n        CHECK_EQ(database[i]-\u003efile_id, arg_pos++);\n\n        auto signed_entry \u003d static_cast\u003cISSignedDatabaseEntry*\u003e(database[i].get());\n        args.push_back(signed_entry-\u003epath);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03642f97_d79c2c54",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-26T17:22:52Z",
+      "side": 1,
+      "message": "Just `entry` if you use the `continue` trick mentioned above.",
+      "range": {
+        "startLine": 339,
+        "startChar": 17,
+        "endLine": 339,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "53845f71_d6b10efd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 335,
+                "startChar": 0,
+                "endLine": 341,
+                "endChar": 0
+              },
+              "replacement": "        if (!database[i]-\u003eis_signed()) {\n            continue;\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 342,
+                "startChar": 0,
+                "endLine": 342,
+                "endChar": 0
+              },
+              "replacement": "\n        // The incremental server assumes the argument position being the file ids.\n        CHECK_EQ(database[i]-\u003efile_id, arg_pos++);\n\n        auto entry \u003d static_cast\u003cISSignedDatabaseEntry*\u003e(database[i].get());\n        args.push_back(entry-\u003epath);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "013f237a_494ae7a2",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-26T17:22:52Z",
+      "side": 1,
+      "message": "nit: Probaly worth refactoring in another CL. It seems that by default you may not get any output if there is an error. You should think of deleting this parameter alltogether and us VLOG instead.",
+      "range": {
+        "startLine": 374,
+        "startChar": 86,
+        "endLine": 374,
+        "endChar": 92
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "61c18b29_2490bca9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 374,
+                "startChar": 0,
+                "endLine": 374,
+                "endChar": 0
+              },
+              "replacement": "// TODO(b/150865433): Refactor to always print error messages.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
