@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4add2576_4675080a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-28T01:19:52Z",
+      "side": 1,
+      "message": "As you may have read, aosp is going readonly. Your CL has been cherry-picked in the internal main branch. It will be part of ADB 36.0.1.",
+      "revId": "9f05211be618e4ff8ef0e3103ca8a08e74afe69a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
