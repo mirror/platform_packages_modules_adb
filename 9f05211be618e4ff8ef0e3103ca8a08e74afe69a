@@ -16,6 +16,24 @@
       "message": "As you may have read, aosp is going readonly. Your CL has been cherry-picked in the internal main branch. It will be part of ADB 36.0.1.",
       "revId": "9f05211be618e4ff8ef0e3103ca8a08e74afe69a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43f7444c_67cbb7dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3966994
+      },
+      "writtenOn": "2025-03-31T16:10:22Z",
+      "side": 1,
+      "message": "Hi @sanglardf@google.com . Thank you for the info. Does anything else need to happen to this CL?",
+      "parentUuid": "4add2576_4675080a",
+      "revId": "9f05211be618e4ff8ef0e3103ca8a08e74afe69a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
