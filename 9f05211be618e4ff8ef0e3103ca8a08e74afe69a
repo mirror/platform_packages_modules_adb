@@ -34,6 +34,24 @@
       "parentUuid": "4add2576_4675080a",
       "revId": "9f05211be618e4ff8ef0e3103ca8a08e74afe69a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6d2fd4b_82a5cdf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-03-31T16:43:55Z",
+      "side": 1,
+      "message": "Nope. It was successfully merged so you can abandon it. The cherry-pick preserves the author name, you will see it when the internal branch is merged in aosp. I do not know when this will happen.",
+      "parentUuid": "43f7444c_67cbb7dc",
+      "revId": "9f05211be618e4ff8ef0e3103ca8a08e74afe69a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
