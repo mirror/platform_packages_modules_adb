@@ -85,6 +85,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a13e9ed1_2c346d43",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-04-04T09:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32cbcb9a_c894001a",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 25
+      },
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bf2a7f3_e1e49b80",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-04-04T09:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab48c1c7_b574e65e",
+      "range": {
+        "startLine": 46,
+        "startChar": 16,
+        "endLine": 46,
+        "endChar": 24
+      },
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b85b0d4b_372145e4",
@@ -98,6 +146,30 @@
       "writtenOn": "2025-03-26T17:22:52Z",
       "side": 1,
       "message": "size_t?",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 11
+      },
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a24e55_95e4c294",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-04-04T09:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b85b0d4b_372145e4",
       "range": {
         "startLine": 47,
         "startChar": 4,
@@ -199,6 +271,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6e14c81_cdbcb109",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-04-04T09:55:26Z",
+      "side": 1,
+      "message": "I don\u0027t think I could do what you suggested given the previous code structure. Previously, reading a signature required the size of the input file, and the size of the input file required the fd, so I had to use this class to hold all the things in the first pass.\n\nAnyway, I have refactored the code and done what you suggested now.",
+      "parentUuid": "0a8b5e2c_f088fc42",
+      "range": {
+        "startLine": 48,
+        "startChar": 23,
+        "endLine": 48,
+        "endChar": 50
+      },
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a716879_0ede72b8",
@@ -240,6 +336,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dd0dd03_1d4d2909",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-04-04T09:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a716879_0ede72b8",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 39
+      },
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65bc8d13_d0314372",
@@ -277,6 +397,30 @@
           ]
         }
       ],
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d7ab233_e2b0ac1a",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-04-04T09:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65bc8d13_d0314372",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 46
+      },
       "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -332,6 +476,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aebf247_ee27bc6f",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-04-04T09:55:26Z",
+      "side": 1,
+      "message": "This is the protocol version. See my change to incremental-install.md. It\u0027s not the IncrementalServer version. IIUC, IncrementalServer can handle both v0 and v1 protocols.",
+      "parentUuid": "97d6b26c_d9947f84",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 38
+      },
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aac6ef87_75f3d591",
@@ -355,6 +523,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e682808_414fff24",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-04-04T09:55:26Z",
+      "side": 1,
+      "message": "I don\u0027t know why! I\u0027m not on the Package Manager team. I\u0027m neither the current owner of incremental install or the author of this code. Anyway, this is gone after the refactoring.",
+      "parentUuid": "aac6ef87_75f3d591",
+      "range": {
+        "startLine": 203,
+        "startChar": 41,
+        "endLine": 203,
+        "endChar": 66
+      },
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4dea4626_cc463624",
@@ -368,6 +560,30 @@
       "writtenOn": "2025-03-26T17:22:52Z",
       "side": 1,
       "message": "static bool",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 4
+      },
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e9bb05_6ff4def5",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-04-04T09:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dea4626_cc463624",
       "range": {
         "startLine": 287,
         "startChar": 0,
@@ -429,6 +645,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4666cd0b_770f9220",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-04-04T09:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ff2aae9_93ce8f4d",
+      "range": {
+        "startLine": 292,
+        "startChar": 8,
+        "endLine": 292,
+        "endChar": 34
+      },
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d78fdf1f_75f1e9cc",
@@ -442,6 +682,30 @@
       "writtenOn": "2025-03-26T17:22:52Z",
       "side": 1,
       "message": "static?",
+      "range": {
+        "startLine": 309,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 22
+      },
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "900fb790_900a683d",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-04-04T09:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d78fdf1f_75f1e9cc",
       "range": {
         "startLine": 309,
         "startChar": 0,
@@ -503,6 +767,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8299e405_0dfd4a93",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-04-04T09:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a57338a9_24da2348",
+      "range": {
+        "startLine": 335,
+        "startChar": 8,
+        "endLine": 335,
+        "endChar": 39
+      },
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03642f97_d79c2c54",
@@ -554,6 +842,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2054d5fb_ad61fd46",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-04-04T09:55:26Z",
+      "side": 1,
+      "message": "`entry` is already defined in the `for` statement.",
+      "parentUuid": "03642f97_d79c2c54",
+      "range": {
+        "startLine": 339,
+        "startChar": 17,
+        "endLine": 339,
+        "endChar": 29
+      },
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "013f237a_494ae7a2",
@@ -591,6 +903,30 @@
           ]
         }
       ],
+      "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d9518c3_cf3f4c13",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-04-04T09:55:26Z",
+      "side": 1,
+      "message": "I don\u0027t have the full context because I\u0027m not on the Package Manager team. My understanding is that the `slient` flag is set when `adb install` is called without `--incremental` and it is intentional to hide errors in this case.\n\nHow `adb install` currently works is that, if `--incremental` is not passed, it **always** tries incremental install first and falls back to normal install. Typically (e.g., when a user runs `adb install foo.apk`), the user doesn\u0027t mean incremental install, so the user shouldn\u0027t be bothered about the attempt to use incremental install failing.",
+      "parentUuid": "013f237a_494ae7a2",
+      "range": {
+        "startLine": 374,
+        "startChar": 86,
+        "endLine": 374,
+        "endChar": 92
+      },
       "revId": "2d13cdb9395447b9f2a224e16be8243ecfe5f2e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

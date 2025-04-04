@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70418d43_07806e38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-04-04T09:55:26Z",
+      "side": 1,
+      "message": "The code wasn\u0027t in an ideal structure and was buggy. I ended up refactoring it, in order to address all the comments, even though I\u0027m not on the Package Manager team and therefore improving this code was out of my scope.\n\nDuring the refactoring, I employed `android::base:Result`, to simplify error handling. Please let me know if this is okay. I tried refactoring without it, but it became tedious (I would have to use a special value (-1, empty string, etc.) for each return type or wrap the return type with std::optional, and handle them differently).",
+      "revId": "35e34a2d9d87896042b1e698b6dc04b90142f0d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39dc5b94_efe0dcc6",
+        "filename": "client/incremental.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-04-04T09:55:26Z",
+      "side": 1,
+      "message": "I expect a question on this, so I\u0027d like to explain it here.\n\n\"sysdeps.h\" has a macro `#define  write  ___xxx_write`, which I think is to detect mistaken direct calls to the write(2) syscall (probably because that\u0027s not available on Windows) and make them compilation errors. However, this macro has a side effect: it also replaces calls to any class member functions named `write`, even though they have nothing to do with the write(2) syscall.\n\n\"android-base/result.h\" happens to hit the problem. It includes fmtlib, which has code like `os.write(...)`, and that call becomes `os.___xxx_write(...)` due to the macro and doesn\u0027t compile.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 43
+      },
+      "revId": "35e34a2d9d87896042b1e698b6dc04b90142f0d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
