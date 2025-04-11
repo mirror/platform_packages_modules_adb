@@ -35,6 +35,556 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe67abb2_ef7874b5",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-04-11T09:03:26Z",
+      "side": 1,
+      "message": "Please keep using `std:optional`. We try to use C++ STL as much as possible. See AOSP cataclysm comment below.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0bc005ef_a1ea9020",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "using ::std::optional;\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 381,
+                "startChar": 0,
+                "endLine": 382,
+                "endChar": 0
+              },
+              "replacement": "optional\u003cProcess\u003e install(const Files\u0026 files, const Args\u0026 passthrough_args, bool silent) {\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 387,
+                "startChar": 0,
+                "endLine": 388,
+                "endChar": 0
+              },
+              "replacement": "        return {};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "35e34a2d9d87896042b1e698b6dc04b90142f0d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d33cd0f_7bbf917f",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-04-11T09:03:26Z",
+      "side": 1,
+      "message": "Since AOSP armageddon two weeks ago it seems we may have to remove as many dependencies as possible. Please use `std:format`.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "47b814fa_6809c6dd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "#include \u003cformat\u003e\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "        return std::format(\"{}:{}:{}:{}:{}\", filename_, size_, file_id_, signature_,\n                           kProtocolVersion);\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "        return std::format(\"{}:{}:{}\", filename_, size_, file_id_);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "35e34a2d9d87896042b1e698b6dc04b90142f0d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5562de62_c7d73996",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-04-11T09:03:26Z",
+      "side": 1,
+      "message": "nit: I find this inheritance system overkill. What about you just have v4 signature and optional and you have a switch in the `serialize` method based on that? This would save you many lines of code.",
+      "range": {
+        "startLine": 70,
+        "startChar": 30,
+        "endLine": 70,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ad97947e_ad0d710a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "// Used to be sent as arguments via install-incremental, to describe the\n// IncrementalServer database.\nstruct ISDatabaseEntry {\n    std::string filename;\n    size_t size;\n    int file_id;\n    std::optional\u003cstd::string\u003e signature;\n    std::optional\u003cstd::string\u003e path;\n    std::optional\u003cunique_fd\u003e fd;\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "    // Convert the database entry to a string that can be sent to `pm` as a\n    // command-line parameter.\n    std::string serialize() const {\n        if (signature) {\n            return StringPrintf(\"%s:%zu:%d:%s:%d\", filename.c_str(), size, file_id,\n                                signature-\u003ec_str(), kProtocolVersion);\n        } else {\n            return StringPrintf(\"%s:%zu:%d\", filename.c_str(), size, file_id);\n        }\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": "    bool is_v4_signed() const { return signature.has_value(); }\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 184,
+                "startChar": 0,
+                "endLine": 185,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 212,
+                "startChar": 0,
+                "endLine": 215,
+                "endChar": 0
+              },
+              "replacement": "        database.push_back(std::make_unique\u003cISDatabaseEntry\u003e(\n                ISDatabaseEntry{.filename \u003d android::base::Basename(file),\n                                .size \u003d file_size,\n                                .file_id \u003d file_id++,\n                                .signature \u003d OR_RETURN(encode_signature(signature)),\n                                .path \u003d file}));\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 225,
+                "startChar": 0,
+                "endLine": 227,
+                "endChar": 0
+              },
+              "replacement": "        database.push_back(std::make_unique\u003cISDatabaseEntry\u003e(\n                ISDatabaseEntry{.filename \u003d android::base::Basename(file),\n                                .size \u003d file_size,\n                                .file_id \u003d file_id++,\n                                .fd \u003d std::move(fd)}));\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 281,
+                "startChar": 0,
+                "endLine": 282,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 286,
+                "startChar": 0,
+                "endLine": 287,
+                "endChar": 0
+              },
+              "replacement": "        if (!copy_to_file(entry-\u003efd.value().get(), connection_fd.get())) {\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 353,
+                "startChar": 0,
+                "endLine": 355,
+                "endChar": 0
+              },
+              "replacement": "        args.push_back(entry-\u003epath.value());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "35e34a2d9d87896042b1e698b6dc04b90142f0d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a421749c_41dd11a0",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-04-11T09:03:26Z",
+      "side": 1,
+      "message": "Use std::format. This avoid calls to `c_str` and obscure `%zu` stuff",
+      "range": {
+        "startLine": 81,
+        "startChar": 15,
+        "endLine": 81,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f7386048_1b9b284b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "#include \u003cformat\u003e\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "        return std::format(\"{}:{}:{}:{}\", filename_, size_, file_id_, signature_,\n                           kProtocolVersion);\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "        return std::format(\"{}:{}:{}\", filename_, size_, file_id_);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "35e34a2d9d87896042b1e698b6dc04b90142f0d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49c442fb_98eba3a5",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-04-11T09:03:26Z",
+      "side": 1,
+      "message": "nit: I am not clear why you take ownership of the fd only to let it be borrowed. It seems to be a case of premature optmization to avoid a call to `open`. But I don\u0027t think it is a perf bottleneck. You will have to deal with 10 files max? I would remove this caching to allow simpler code.",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "188fdd06_5357c639",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "    ISUnsignedDatabaseEntry(std::string filename, int64_t size, int file_id, std::string path)\n        : ISDatabaseEntry(std::move(filename), size, file_id), path_(std::move(path)) {}\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "    std::string path() const { return path_; }\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "    std::string path_;\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 224,
+                "startChar": 0,
+                "endLine": 225,
+                "endChar": 0
+              },
+              "replacement": "        auto [_, file_size] \u003d OR_RETURN(open_and_get_size(file));\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 226,
+                "startChar": 0,
+                "endLine": 227,
+                "endChar": 0
+              },
+              "replacement": "                android::base::Basename(file), file_size, file_id++, file));\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 286,
+                "startChar": 0,
+                "endLine": 287,
+                "endChar": 0
+              },
+              "replacement": "        unique_fd fd(adb_open(unsigned_entry-\u003epath().c_str(), O_RDONLY));\n        if (fd \u003c 0) {\n            return ErrnoErrorf(\"Failed to open input file \u0027{}\u0027\", unsigned_entry-\u003epath());\n        }\n        if (!copy_to_file(fd.get(), connection_fd.get())) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "35e34a2d9d87896042b1e698b6dc04b90142f0d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccc2a908_62ad72ef",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-04-11T09:03:26Z",
+      "side": 1,
+      "message": "Have we had cases of extension being weird? If not I would just use `ends_with` and drop that dependency on `android:base`.",
+      "range": {
+        "startLine": 114,
+        "startChar": 11,
+        "endLine": 114,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a30588f1_513ba24f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "#include \u003candroid-base/strings.h\u003e\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "    return android::base::EndsWith(file, \".apk\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "35e34a2d9d87896042b1e698b6dc04b90142f0d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33ae8147_63019589",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-04-11T09:03:26Z",
+      "side": 1,
+      "message": "Just use `ISDatabaseEntry`. The struct is small enough and it is not performance critical. A bit of perf impact is well worth making this TL more readable.",
+      "range": {
+        "startLine": 236,
+        "startChar": 26,
+        "endLine": 236,
+        "endChar": 58
+      },
+      "revId": "35e34a2d9d87896042b1e698b6dc04b90142f0d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9c21c33_0f519c97",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-04-11T09:03:26Z",
+      "side": 1,
+      "message": "{}",
+      "range": {
+        "startLine": 387,
+        "startChar": 15,
+        "endLine": 387,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4ef410a8_b04dee65",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 387,
+                "startChar": 0,
+                "endLine": 388,
+                "endChar": 0
+              },
+              "replacement": "        return {};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "35e34a2d9d87896042b1e698b6dc04b90142f0d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "39dc5b94_efe0dcc6",
