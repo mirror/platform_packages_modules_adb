@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0f4838ba_28e65a4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-04-11T08:38:32Z",
+      "side": 1,
+      "message": "Friendly ping.",
+      "revId": "35e34a2d9d87896042b1e698b6dc04b90142f0d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "39dc5b94_efe0dcc6",
         "filename": "client/incremental.h",
         "patchSetId": 8
