@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f13ae61b_d4a16efd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-04-19T19:58:51Z",
+      "side": 1,
+      "message": "+1 since AOSP is read-only. Our need to cherry-pick to git_main.",
+      "revId": "08da413baea8eb3e2e2d5a886e7bea675f6a9297",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9db43a80_7eff5395",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-04-19T19:58:51Z",
+      "side": 1,
+      "message": "nit: Delete :P !",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "82d0bae0_211288a6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "08da413baea8eb3e2e2d5a886e7bea675f6a9297",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2305022d_3c1d71e8",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-04-19T19:58:51Z",
+      "side": 1,
+      "message": "nit: You could also use `std::call_once`.",
+      "range": {
+        "startLine": 306,
+        "startChar": 4,
+        "endLine": 306,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7bdb27be_0635d017",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "#include \u003cmutex\u003e\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 306,
+                "startChar": 0,
+                "endLine": 307,
+                "endChar": 0
+              },
+              "replacement": "    std::once_flag print_once;\n"
+            },
+            {
+              "path": "client/incremental.cpp",
+              "range": {
+                "startLine": 312,
+                "startChar": 0,
+                "endLine": 316,
+                "endChar": 0
+              },
+              "replacement": "        std::call_once(print_once, [] { printf(\"Sending unsigned files...\\n\"); });\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08da413baea8eb3e2e2d5a886e7bea675f6a9297",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
