@@ -118,6 +118,30 @@
       ],
       "revId": "08da413baea8eb3e2e2d5a886e7bea675f6a9297",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fd7fd95_326c7411",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2025-04-21T13:23:19Z",
+      "side": 1,
+      "message": "(this have_seen isn\u0027t static ... it\u0027s once per call to the function (that is: \"not every time round the loop\"), not once per process.)",
+      "parentUuid": "2305022d_3c1d71e8",
+      "range": {
+        "startLine": 306,
+        "startChar": 4,
+        "endLine": 306,
+        "endChar": 27
+      },
+      "revId": "08da413baea8eb3e2e2d5a886e7bea675f6a9297",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
