@@ -142,6 +142,30 @@
       },
       "revId": "08da413baea8eb3e2e2d5a886e7bea675f6a9297",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6639706_e52e9364",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-04-22T23:26:09Z",
+      "side": 1,
+      "message": "But with `std::once_flag` on the stack (and outside the loop), the flag is cleared on each method call right?",
+      "parentUuid": "9fd7fd95_326c7411",
+      "range": {
+        "startLine": 306,
+        "startChar": 4,
+        "endLine": 306,
+        "endChar": 27
+      },
+      "revId": "08da413baea8eb3e2e2d5a886e7bea675f6a9297",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
