@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "623b4ef1_0c0a6994",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-04-23T09:51:45Z",
+      "side": 1,
+      "message": "Will change in the internal CL.",
+      "parentUuid": "9db43a80_7eff5395",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 26
+      },
+      "revId": "08da413baea8eb3e2e2d5a886e7bea675f6a9297",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2305022d_3c1d71e8",
@@ -158,6 +182,30 @@
       "side": 1,
       "message": "But with `std::once_flag` on the stack (and outside the loop), the flag is cleared on each method call right?",
       "parentUuid": "9fd7fd95_326c7411",
+      "range": {
+        "startLine": 306,
+        "startChar": 4,
+        "endLine": 306,
+        "endChar": 27
+      },
+      "revId": "08da413baea8eb3e2e2d5a886e7bea675f6a9297",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74f18fc0_dc71dc7b",
+        "filename": "client/incremental.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-04-23T09:51:45Z",
+      "side": 1,
+      "message": "Right! I tested it: https://coliru.stacked-crooked.com/view?id\u003dd113b23e47dac1f1\n\nWill change in the internal CL.",
+      "parentUuid": "e6639706_e52e9364",
       "range": {
         "startLine": 306,
         "startChar": 4,
