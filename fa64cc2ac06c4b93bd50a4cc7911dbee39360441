@@ -16,6 +16,23 @@
       "message": "اسم الرمز : Android 13",
       "revId": "fa64cc2ac06c4b93bd50a4cc7911dbee39360441",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44adeefb_7fe249ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4221094
+      },
+      "writtenOn": "2025-07-14T07:37:33Z",
+      "side": 1,
+      "message": "2921910: Fix return code of `adb shell` when device disconnects | https://android-review.googlesource.com/c/platform/packages/modules/adb/+/2921910",
+      "revId": "fa64cc2ac06c4b93bd50a4cc7911dbee39360441",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
