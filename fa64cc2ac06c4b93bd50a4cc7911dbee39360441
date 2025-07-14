@@ -33,6 +33,23 @@
       "message": "2921910: Fix return code of `adb shell` when device disconnects | https://android-review.googlesource.com/c/platform/packages/modules/adb/+/2921910",
       "revId": "fa64cc2ac06c4b93bd50a4cc7911dbee39360441",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f67d4cf6_a999669a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4221094
+      },
+      "writtenOn": "2025-07-14T07:38:27Z",
+      "side": 1,
+      "message": "fa64cc2ac06c4b93bd50a4cc7911dbee39360441",
+      "revId": "fa64cc2ac06c4b93bd50a4cc7911dbee39360441",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
