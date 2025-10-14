@@ -123,7 +123,7 @@ static void drop_privileges() {
         const bool should_drop_caps = !__android_log_is_debuggable();
 
         if (should_drop_caps) {
-            // CAP_SETUI and CAP_SETGID are required for change_uid and change_gid calls below.
+            // CAP_SETUID and CAP_SETGID are required for change_uid and change_gid calls below.
             // CAP_SYS_NICE needs to be in the bounding set of adbd for sh spawned from `adb shell`
             // to also have it in the bounding set. This in turn is required to be able to launch
             // VMs from shell (e.g. adb shell /apex/com.android.virt/bin/vm run-microdroid).
