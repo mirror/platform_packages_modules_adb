@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bcd191d6_64127d2b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-31T08:00:26Z",
+      "side": 1,
+      "message": "a year had passed and I still think of this commit occasionally, but still I cannot think of a better solution....",
+      "parentUuid": "45e16d20_a819e80c",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 68
+      },
+      "revId": "614fe6b285c6831b1065ca5cdda7639ef57127d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25f5dc92_2f8335b3",
         "filename": "client/commandline.cpp",
         "patchSetId": 2
