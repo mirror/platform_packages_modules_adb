@@ -19,7 +19,8 @@ syntax = "proto3";
 option java_package = "com.android.server.adb.protos";
 option java_outer_classname = "DevicesProto";
 
-package adb.proto;
+package adb.proto;https://developer.android.com/studio/debug/dev-options?hl=fr#enable
+
 
 // This mirrors adb.h's "enum ConnectionState"
 enum ConnectionState {
