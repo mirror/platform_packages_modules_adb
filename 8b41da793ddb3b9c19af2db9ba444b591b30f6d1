@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9dc3900_00186380",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2025-12-23T17:15:36Z",
+      "side": 1,
+      "message": "The class `LIBUSB_CLASS_PER_INTERFACE` looked up by `adb` is correct. An Android device must expose this class (it is part of CTS).\n\nWhy do you want to change it? What problem would that solve?",
+      "revId": "8b41da793ddb3b9c19af2db9ba444b591b30f6d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
