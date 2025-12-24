@@ -16,6 +16,24 @@
       "message": "The class `LIBUSB_CLASS_PER_INTERFACE` looked up by `adb` is correct. An Android device must expose this class (it is part of CTS).\n\nWhy do you want to change it? What problem would that solve?",
       "revId": "8b41da793ddb3b9c19af2db9ba444b591b30f6d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b8a3249_c1f543b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4553393
+      },
+      "writtenOn": "2025-12-24T08:10:41Z",
+      "side": 1,
+      "message": "I have a device which uses:\n```\n    ATTR{bDeviceClass}\u003d\u003d\"ef\"\n    ATTR{bDeviceProtocol}\u003d\u003d\"01\"\n    ATTR{bDeviceSubClass}\u003d\u003d\"02\"\n```\nwhich gets ignored by adb (host side).\nIs the priority CTS alignment over access to interfaces host side?\nIf it is, then another patch should be created, because there is an inconsistency\n\nRight now, if I do `adb kill-server \u0026\u0026 ADB_LIBUSB\u003d0 adb devices`, with the device having those properties, it works. If I set ADB_LIBUSB\u003d1, it does not work.\nThis misalignment needs to be fixed, one way or another. This is my proposal.",
+      "parentUuid": "f9dc3900_00186380",
+      "revId": "8b41da793ddb3b9c19af2db9ba444b591b30f6d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
