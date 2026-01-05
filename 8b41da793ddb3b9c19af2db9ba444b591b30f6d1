@@ -74,6 +74,24 @@
       "message": "See also: https://github.com/nmeum/android-tools/issues/153",
       "revId": "8b41da793ddb3b9c19af2db9ba444b591b30f6d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9fdbc2d_8be90521",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2026-01-05T14:07:55Z",
+      "side": 1,
+      "message": "\u003e Is the priority CTS alignment over access to interfaces host side?\n\nif you don\u0027t pass cts, you\u0027re not an android device, so by definition \"not our problem\" :-)\n\nwhat is the device in question, and why does it report the wrong things?",
+      "parentUuid": "9b8a3249_c1f543b0",
+      "revId": "8b41da793ddb3b9c19af2db9ba444b591b30f6d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
