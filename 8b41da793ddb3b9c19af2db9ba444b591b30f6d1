@@ -92,6 +92,24 @@
       "parentUuid": "9b8a3249_c1f543b0",
       "revId": "8b41da793ddb3b9c19af2db9ba444b591b30f6d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bd4c477_4d3a450b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2026-01-05T18:12:15Z",
+      "side": 1,
+      "message": "The CTS mentioned by enh is [here](https://cs.android.com/android/platform/superproject/+/android-latest-release:packages/modules/adb/tools/check_ms_os_desc.cpp;l\u003d30?q\u003dcheck_ms_os_desc). It was created roughly 6.5 years ago.\n\nAn Android device must expose LIBUSB_CLASS_PER_INTERFACE to be called an Android device, as of 2019. There are two ways to fix this.\n\n1. Align the behavior of legacy USB backend with libusb to comply with the latest CTS. This requires to *add* the filtering in `usb_linux.cpp` instead of removing it from `libusb`. This is non-backward compatible and requires users to use older version of ADB to connect with pre-2019 Android devices.\n\n2. We factor in pre-2019 lack of requirements in libusb to accept pre-2019 devices. But that raises the question of how much and especially do we have the capacity to maintain backward compatibility. This also raises the question that there was no requirements so we must take pretty much any class.",
+      "parentUuid": "a9fdbc2d_8be90521",
+      "revId": "8b41da793ddb3b9c19af2db9ba444b591b30f6d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
