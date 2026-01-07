@@ -152,6 +152,24 @@
       "parentUuid": "7bd4c477_4d3a450b",
       "revId": "8b41da793ddb3b9c19af2db9ba444b591b30f6d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c40a83f9_3d0d871e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2026-01-07T01:53:30Z",
+      "side": 1,
+      "message": "We introduced this CTS test for many reasons, one of them was to limit how many USB devices we inspect and reduce risks of doing something that upset this notoriously unstable tech. In the name of backward compatibility I think we should have gone for #2 but it is way safer to go with #1 (add filtering to legacy backend).",
+      "parentUuid": "e38e94c1_7770a8d9",
+      "revId": "8b41da793ddb3b9c19af2db9ba444b591b30f6d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
