@@ -170,6 +170,24 @@
       "parentUuid": "e38e94c1_7770a8d9",
       "revId": "8b41da793ddb3b9c19af2db9ba444b591b30f6d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "469a2489_1e47da51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4553393
+      },
+      "writtenOn": "2026-01-07T13:06:50Z",
+      "side": 1,
+      "message": "Alright but since I don\u0027t support this decision, I won\u0027t be the one to do that.\nFeel free to abandon this change if the decision is final.",
+      "parentUuid": "c40a83f9_3d0d871e",
+      "revId": "8b41da793ddb3b9c19af2db9ba444b591b30f6d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
