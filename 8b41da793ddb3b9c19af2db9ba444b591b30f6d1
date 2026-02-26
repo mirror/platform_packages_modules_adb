@@ -206,6 +206,24 @@
       "parentUuid": "469a2489_1e47da51",
       "revId": "8b41da793ddb3b9c19af2db9ba444b591b30f6d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b33bebef_3513a86d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2026-02-26T18:54:26Z",
+      "side": 1,
+      "message": "I took a look at the UVC specs and read the following.\n\n```\nFor devices that contain a video function that only exposes a VideoControl Interface, the device\ndescriptor must indicate that class information is to be found at the interface level. Therefore, the\nbDeviceClass field of the device descriptor must contain zero so that enumeration software\nlooks down at the interface level to determine the Interface Class. \n```\n\nThis means that an UVC device would have its device descriptor class set to `0x00` and `adb` would detect it.",
+      "parentUuid": "da929368_b78b1238",
+      "revId": "8b41da793ddb3b9c19af2db9ba444b591b30f6d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
