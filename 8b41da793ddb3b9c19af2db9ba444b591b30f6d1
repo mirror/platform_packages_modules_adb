@@ -188,6 +188,24 @@
       "parentUuid": "c40a83f9_3d0d871e",
       "revId": "8b41da793ddb3b9c19af2db9ba444b591b30f6d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da929368_b78b1238",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4656819
+      },
+      "writtenOn": "2026-02-26T16:42:37Z",
+      "side": 1,
+      "message": "Hi @sanglardf@google.com and @enh@google.com, I\u0027m a colleague of @dorinbombea@gmail.com. The USB UVC 1.5 specification (video over USB) states that the bDeviceClass must be 0xEF. It is for example needed to pass the USB3CV-UVC compliance tests. However if we use 0xEF to satisfy UVC, we cannot use ADB, because of the problem talked about above, that ADB doesn\u0027t find devices with bDeviceClass !\u003d 0x00. This is a case that we would like to have, with both UVC and ADB at the same time. Do you have any comments on that? Are you saying that that is not possible? If ADB were more flexible like is proposed in this commit, then we could use UVC and ADB at the same time.",
+      "parentUuid": "469a2489_1e47da51",
+      "revId": "8b41da793ddb3b9c19af2db9ba444b591b30f6d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
