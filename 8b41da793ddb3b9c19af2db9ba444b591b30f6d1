@@ -224,6 +224,24 @@
       "parentUuid": "da929368_b78b1238",
       "revId": "8b41da793ddb3b9c19af2db9ba444b591b30f6d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c06b08_71dfdab9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4656819
+      },
+      "writtenOn": "2026-02-27T08:55:21Z",
+      "side": 1,
+      "message": "Hi again @sanglardf@google.com. I didn\u0027t personally drive the bDeviceClass change that we did and I realize that I left out some important details. Sorry about that, I have discussed with a colleague and have more information.\n\nJust to make sure we are looking at the same thing, we are referring to the \"UVC 1.5 Class specification.pdf\" document, which can be found here:\nhttps://www.usb.org/document-library/video-class-v15-document-set\nBut since you cited a paragraph in this document, I assume that that is also the one you are looking at. Right below the paragraph that you refer to, there is another paragraph that says the following:\n\n\"\"\"\"\"\nDevices that expose one or more Video Interface Collections also indicate that class information is to be found at the interface level. However, since the device uses an Interface Association Descriptor in order to describe the Video Interface Collection, it must set the bDeviceClass, bDeviceSubClass and bDeviceProtocol fields 0xEF, 0x02 and 0x01 respectively. This set of\nclass codes is defined as the Multi-interface Function Class codes.\n\"\"\"\"\"\n\nAnd it\u0027s actually this section that our device falls under. The explanation is the following:\nOur device includes both a VideoControl Interface (UVC) and an AudioControl Interface (UAC), and is configured with an Interface Association Descriptor (IAD). In addition, our device supports switching between 1 and 5 VideoControl Interfaces. For these reasons, the device descriptors must be set to 0xEF/0x02/0x01, not 0x00/0x00/0x00.\n\nAnd further proof that 0xEF is what is required for us, is that the UVC Descriptor Tests for USB3CV fail for us with 0x00. Given the configuration of our device, the test requires us to use 0xEF.\n\nI should have put all of this in the first message, sorry about that, I hope this makes it more clear. With this in mind, the original questions I had in my first message still stands. What do you think?",
+      "parentUuid": "b33bebef_3513a86d",
+      "revId": "8b41da793ddb3b9c19af2db9ba444b591b30f6d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
