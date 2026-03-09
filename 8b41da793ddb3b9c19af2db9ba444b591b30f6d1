@@ -242,6 +242,24 @@
       "parentUuid": "b33bebef_3513a86d",
       "revId": "8b41da793ddb3b9c19af2db9ba444b591b30f6d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd34ce7a_e65458a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1083168
+      },
+      "writtenOn": "2026-03-09T23:37:27Z",
+      "side": 1,
+      "message": "I am confused by this device.\n\n1/ If your device is an Android device, it will have to advertise a device descriptor class set to `0x00` in order to pass CTS. There is a test [here](https://cs.android.com/android/platform/superproject/+/android-latest-release:packages/modules/adb/tools/check_ms_os_desc.cpp;l\u003d30;drc\u003d4ff90faecd68ef60ec98785eb1930fc5df288d6f).\n\n2/ We added this device desc class check to avoid poking into each interface of each devices because some OS proved quite unstable. If we were to remove that check adb will be much more invasive.\n\nCan you tell me more about your device?",
+      "parentUuid": "b5c06b08_71dfdab9",
+      "revId": "8b41da793ddb3b9c19af2db9ba444b591b30f6d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
